@@ -60,7 +60,7 @@
 ## 홈 화면에 추가 (PWA)
 - `manifest.webmanifest` — name `한·일 포카 시세표`, short_name `포카 시세표`, `start_url /`, `display standalone`, 배경·테마 `#0b1220`, 아이콘 `icon-192.png`·`icon-512.png`(purpose `any maskable`).
 - `apple-touch-icon.png`(180×180) + `apple-mobile-web-app-capable` / `apple-mobile-web-app-title` 메타.
-- `sw.js` — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옷 캐시에 갘히지 않음.
+- `sw.js` (v6) — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옛 캐시에 갇히지 않음. 방어 규칙: `/thumbs/*` 썸네일은 가로채지 않고 브라우저 HTTP 캐시에 맡김 · `Response.error()`를 돌려주지 않음(캐시 → 없으면 원래 오류 전달) · `res.ok && res.type === 'basic'` 만 캐시 · `activate`에서 옛 캐시 전부 삭제·`skipWaiting`+`clients.claim`.
 - 하단 슬림 버튼 `홈 화면에 추가`: 앱 모드(standalone)에서는 숨김 · Android/Chrome `beforeinstallprompt`는 네이티브 설치 팝업 · iOS Safari는 2줄 안내 모달 · 그 외 브라우저는 토스트 안내.
 
 ## 링크

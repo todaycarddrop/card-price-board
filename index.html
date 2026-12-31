@@ -1202,6 +1202,13 @@ function makeRowHTML(c) {
 function bindImgFallback(root) {
   root.querySelectorAll('img.thumb, img.sheet-img, img.tcg-img').forEach(im => {
     im.addEventListener('error', () => {
+      if (im.classList && im.classList.contains('tcg-img')) {
+        // TCGdex 이미지 로드 실패 → 깔끔한 안내 박스로 교체 (크림·SNK·이베이 링크는 그대로 유지)
+        const ph = document.createElement('div');
+        ph.className = 'tcg-noimg';
+        ph.textContent = '외부 DB에 이미지 없음';
+        if (im.parentNode && im.parentNode.replaceChild) { im.parentNode.replaceChild(ph, im); return; }
+      }
       if (im.src !== PLACEHOLDER) im.src = PLACEHOLDER;
     });
   });
@@ -1889,6 +1896,35 @@ function tcgPriceText(d) {
 }
 function tcgNormName(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
 
+/* TCGdex 결과 정렬: 1순위 사진 있는 카드(이미지 없음 카드가 상위 슬롯을 차지하지 않도록) → 2순위 이름 근접도 → 3순위 id */
+function tcgRelCmp(qlow) {
+  const relScore = function (x) {
+    const xn = tcgNormName(x.name);
+    return xn === qlow ? 0 : (xn.indexOf(qlow) === 0 ? 1 : 2);
+  };
+  return function (a, b) {
+    const ai = a.image ? 1 : 0, bi = b.image ? 1 : 0;
+    if (ai !== bi) return bi - ai;
+    const ae = relScore(a), be = relScore(b);
+    if (ae !== be) return ae - be;
+    return String(a.id).localeCompare(String(b.id));
+  };
+}
+/* 16장 추리기: 사진 있는 카드(일본판↔영문판 교차)를 먼저 꽉 채우고, 남는 슬롯만 사진 없는 카드로 채움 */
+function tcgBuildLimited(jaList, enList, max) {
+  const out = [];
+  function interleave(a, b) {
+    let i = 0, j = 0;
+    while (out.length < max && (i < a.length || j < b.length)) {
+      if (i < a.length) out.push(a[i++]);
+      if (out.length < max && j < b.length) out.push(b[j++]);
+    }
+  }
+  interleave(jaList.filter(function (x) { return !!x.image; }), enList.filter(function (x) { return !!x.image; }));
+  interleave(jaList.filter(function (x) { return !x.image; }), enList.filter(function (x) { return !x.image; }));
+  return out;
+}
+
 function runTcgSearch() {
   const raw = document.getElementById('searchInput').value.trim();
   const box = document.getElementById('tcgResults');
@@ -1933,23 +1969,11 @@ function runTcgSearch() {
       if (f.length) filtered = f;
     }
     const qlow = tcgNormName(qs.en) || '';
-    const relScore = function (x) {
-      const xn = tcgNormName(x.name);
-      return xn === qlow ? 0 : (xn.indexOf(qlow) === 0 ? 1 : 2);
-    };
-    const relCmp = function (a, b) {
-      const ae = relScore(a), be = relScore(b);
-      if (ae !== be) return ae - be;
-      return String(a.id).localeCompare(String(b.id));
-    };
+    // 1순위: 이미지 있는 카드(Boolean(b.image) - Boolean(a.image)) → 2순위: 검색어 근접도 → id순
+    const relCmp = tcgRelCmp(qlow);
     const jaList = filtered.filter(function (x) { return x.lang === 'ja'; }).sort(relCmp);
     const enList = filtered.filter(function (x) { return x.lang === 'en'; }).sort(relCmp);
-    const limited = [];
-    let ji = 0, ei = 0;
-    while (limited.length < 16 && (ji < jaList.length || ei < enList.length)) {
-      if (ji < jaList.length) limited.push(jaList[ji++]);
-      if (limited.length < 16 && ei < enList.length) limited.push(enList[ei++]);
-    }
+    const limited = tcgBuildLimited(jaList, enList, 16);
     TCG.total = filtered.length;
     const detailReqs = limited.map(function (it) {
       return tcgFetchJson('https://api.tcgdex.net/v2/' + it.lang + '/cards/' + encodeURIComponent(it.id))
@@ -2003,7 +2027,7 @@ function renderTcgResults(details, total, raw) {
     const pTxt = tcgPriceText(d);
     return `
       <div class="tcg-card">
-        <div class="tcg-photo">${img ? '<img class="tcg-img" src="' + esc(img) + '/low.webp" alt="' + esc(name) + '" loading="lazy" width="72" height="100">' : '<div class="tcg-noimg">이미지 없음</div>'}</div>
+        <div class="tcg-photo">${img ? '<img class="tcg-img" src="' + esc(img) + '/low.webp" alt="' + esc(name) + '" loading="lazy" width="72" height="100">' : '<div class="tcg-noimg">외부 DB에 이미지 없음</div>'}</div>
         <div class="tcg-info">
           <div class="tcg-name">${esc(name)} <span class="tcg-lang">${langTxt}</span></div>
           <div class="tcg-meta">${esc(setName || '—')} · ${esc(numTxt || '—')} · ${esc(rarity)}</div>
