@@ -819,16 +819,16 @@ body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
       </div>
       <div class="chips" id="groupChips">
         <button class="chip active" data-group="all">전체 <span class="cnt">339</span></button>
+        <button class="chip" data-group="hot30">인기 30 <span class="cnt">30</span></button>
         <button class="chip" data-group="invest30">핵심 30 <span class="cnt">30</span></button>
+        <button class="chip" data-group="pikachu25">피카츄 25 <span class="cnt">25</span></button>
+        <button class="chip" data-group="charizard_eevee22">리자몽·이브이 22 <span class="cnt">22</span></button>
         <button class="chip" data-group="tagteam">태그팀 GX <span class="cnt">104</span></button>
-        <button class="chip" data-group="cand">재채점 후보 <span class="cnt">4</span></button>
-        <button class="chip" data-group="promo">프로모·확장 <span class="cnt">10</span></button>
         <button class="chip" data-group="mewtwo">뮤츠 55 <span class="cnt">45</span></button>
         <button class="chip" data-group="mew">뮤 51 <span class="cnt">44</span></button>
         <button class="chip" data-group="legacy25">구판 인기 25 <span class="cnt">25</span></button>
-        <button class="chip" data-group="pikachu25">피카츄 25 <span class="cnt">25</span></button>
-        <button class="chip" data-group="charizard_eevee22">리자몽·이브이 22 <span class="cnt">22</span></button>
-        <button class="chip" data-group="hot30">인기 30 <span class="cnt">30</span></button>
+        <button class="chip" data-group="promo">프로모·확장 <span class="cnt">10</span></button>
+        <button class="chip" data-group="cand">재채점 후보 <span class="cnt">4</span></button>
       </div>
       <div class="chips" id="gradeChips">
         <button class="chip active" data-grade="all">전체 등급</button>
@@ -1042,7 +1042,7 @@ const GROUP_TAG = {
   charizard_eevee22: { cls:'ext', txt:'이브이' },
   hot30: { cls:'ext', txt:'인기 30' }
 };
-const GROUP_ORDER = { invest30:0, tagteam:1, cand:2, promo:3, mewtwo:4, mew:5, legacy25:6, pikachu25:7, charizard_eevee22:8, hot30:9 };
+const GROUP_ORDER = { hot30:0, invest30:1, pikachu25:2, charizard_eevee22:3, tagteam:4, mewtwo:5, mew:6, legacy25:7, promo:8, cand:9 };
 const TIER_LABEL = { A:'A급 −15%', B:'B급 −20%', C:'C급 −30%' };
 const TIER_SHORT = { A:'A급', B:'B급', C:'C급' };
 const TIER_DESC = { A:'대표 인기·고유동성', B:'보통 유동성', C:'저유동성·체결 공백' };
@@ -1207,7 +1207,7 @@ function cmpCards(a, b) {
     if (b.pop == null) return -1;
     return (a.pop - b.pop) || ((a.ord || 0) - (b.ord || 0));
   }
-  if (a.group !== b.group) return (GROUP_ORDER[a.group] != null ? GROUP_ORDER[a.group] : 9) - (GROUP_ORDER[b.group] != null ? GROUP_ORDER[b.group] : 9);
+  if (a.group !== b.group) return (GROUP_ORDER[a.group] != null ? GROUP_ORDER[a.group] : 99) - (GROUP_ORDER[b.group] != null ? GROUP_ORDER[b.group] : 99);
   return (a.ord || 0) - (b.ord || 0);
 }
 

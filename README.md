@@ -1,6 +1,10 @@
-# 한·일 포카 시세표 — 정적 웹 v8
+# 한·일 포카 시세표 — 정적 웹 v9
 
 일본판 포켓몬 카드 PSA 10 통합 시세 DB **339종** + 전 세계 포켓몬 카드 **TCGdex 실시간 검색** + 계산기.
+
+## v9 갱신 (2026-12-31 · 그룹 칩 순서 변경)
+- 🔀 그룹 칩 순서를 `전체 → 인기 30 → 핵심 30 → 피카츄 25 → 리자몽·이브이 22 → 태그팀 GX → 뮤츠 55 → 뮤 51 → 구판 인기 25 → 프로모·확장 → 재채점 후보`로 변경(2026-12-31 사용자 지시 2번). 기본 정렬(`추천순`)도 같은 그룹 순서를 따름. 카드 데이터·썸네일·문구 변경 없음.
+- 🔄 PWA 캐시 `pcb-shell-v10`.
 
 ## v8 갱신 (2026-12-31 · 명칭 변경)
 - 🏷 그룹 `invest30` 표시명을 **`핵심 30`**으로 변경 — 그룹 칩·카드 배지(`핵심 30`)·상세 시트(배지·세트명·`핵심 점수`)·메타 설명·푸터·README 표기를 통일. 내부 그룹 키 `invest30`는 그대로 유지(호환). `오늘 매수권(☆☆☆) TOP 5` 등 다른 `TOP 5` 문구는 그대로.
@@ -102,7 +106,7 @@
 ## 홈 화면에 추가 (PWA)
 - `manifest.webmanifest` — name `한·일 포카 시세표`, short_name `포카 시세표`, `start_url /`, `display standalone`, 배경·테마 `#0b1220`, 아이콘 `icon-192.png`·`icon-512.png`(purpose `any maskable`).
 - `apple-touch-icon.png`(180×180) + `apple-mobile-web-app-capable` / `apple-mobile-web-app-title` 메타.
-- `sw.js` (v9) — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옛 캐시에 갇히지 않음. 방어 규칙: `/thumbs/*` 썸네일은 가로채지 않고 브라우저 HTTP 캐시에 맡김 · `Response.error()`를 돌려주지 않음(캐시 → 없으면 원래 오류 전달) · `res.ok && res.type === 'basic'` 만 캐시 · `activate`에서 옛 캐시 전부 삭제·`skipWaiting`+`clients.claim`.
+- `sw.js` (v10) — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옛 캐시에 갇히지 않음. 방어 규칙: `/thumbs/*` 썸네일은 가로채지 않고 브라우저 HTTP 캐시에 맡김 · `Response.error()`를 돌려주지 않음(캐시 → 없으면 원래 오류 전달) · `res.ok && res.type === 'basic'` 만 캐시 · `activate`에서 옛 캐시 전부 삭제·`skipWaiting`+`clients.claim`.
 - 하단 슬림 버튼 `홈 화면에 추가`: 앱 모드(standalone)에서는 숨김 · Android/Chrome `beforeinstallprompt`는 네이티브 설치 팝업 · iOS Safari는 2줄 안내 모달 · 그 외 브라우저는 토스트 안내.
 
 ## 링크
