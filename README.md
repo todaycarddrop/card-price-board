@@ -3,12 +3,11 @@
 일본판 포켓몬 카드 PSA 10 통합 시세 DB **339종** + 전 세계 포켓몬 카드 **TCGdex 실시간 검색** + 계산기.
 
 ## v7 갱신 (2026-12-31 · 신규 30종 병합 → 총 339종)
-- 🆕 **SNK 인기 10** — SNKRDUNK 포켓몬 싱글 인기순 상위에서 고른 신세트 카드 10종(피카츄 ex SAR M6A 126/103 · 메가 망나뇽 ex SAR · 릴리에의 결심 SAR · 메가 레쿠쟈 ex SAR · 블래키 V CSR · 메가 팬텀 ex SAR · 따라큐 CHR · 제크로무 ex BWR · 메가 리자몽 X ex SAR · 메가 개굴닌자 ex SAR). 그룹 칩 `SNK 인기 10`(`data-group="snk_hot10"`).
-- 🆕 **크림 인기 20** — 비서2(@jeongibong2) 피클 전달 크림(KREAM) 인기 일본판 PSA 10 20종(VSTAR 유니버스 UR 4 · 패러다임 트리거 루기아 V SA · 테라스탈 페스타 ex SAR 9 · 초전브레이커 피카츄 ex SAR · 메가 드림 ex 2 · 인페르노 X 2 · 메가 루카리오 ex SAR). 그룹 칩 `크림 인기 20`(`data-group="kream_hot20"`).
-- 🖼 썸네일 신규 30/30 — SNK 인기 10은 `downloads/card_expand_new10_snk_imgs/{kid}.jpg`, 크림 인기 20은 TCGdex 일본판 이미지 우선(15종) → 미공개 신세트 5종은 크림 상품 이미지(`downloads/card_expand_hot20_imgs/{kid}.jpg`) → `thumbs/ext_{kid}.jpg`. 전체 **339종** · `kid`/`sid` 중복 0.
+- 🆕 **인기 30** — SNKRDUNK 인기순 신세트 10종(피카츄 ex SAR M6A 126/103 · 메가 망나뇽 ex SAR · 릴리에의 결심 SAR · 메가 레쿠쟈 ex SAR · 블래키 V CSR · 메가 팬텀 ex SAR · 따라큐 CHR · 제크로무 ex BWR · 메가 리자몽 X ex SAR · 메가 개굴닌자 ex SAR)과 비서2(@jeongibong2) 피클 전달 크림(KREAM) 인기 일본판 PSA 10 20종(VSTAR 유니버스 UR 4 · 패러다임 트리거 루기아 V SA · 테라스탈 페스타 ex SAR 9 · 초전브레이커 피카츄 ex SAR · 메가 드림 ex 2 · 인페르노 X 2 · 메가 루카리오 ex SAR)을 하나의 그룹 칩 `인기 30`(`data-group="hot30"`, 30종)으로 통합(2026-12-31 사용자 지시). 카드 내부 배지 `SNK` / `크림`으로 출처 표시(`src` 필드) · `ord` 1~30(SNK 1~10 · 크림 11~30).
+- 🖼 썸네일 신규 30/30 — SNK 10종은 `downloads/card_expand_new10_snk_imgs/{kid}.jpg`, 크림 20종은 TCGdex 일본판 이미지 우선(15종) → 미공개 신세트 5종은 크림 상품 이미지(`downloads/card_expand_hot20_imgs/{kid}.jpg`) → `thumbs/ext_{kid}.jpg`. 전체 **339종** · `kid`/`sid` 중복 0.
 - 📝 신규 30종은 실측 JSON(`work/db_expand_new10_snk_20261231.json` · 비서2 전달 `0-poca_research_kream_hot20_20261231.json`)의 `rec`·`tier`(liq_grade)·`snkSettle`(snk_settle_krw)을 그대로 고정(lockRec·lockTier) · 크림 일반배송만(빠른배송 0).
 - ⏳ 판매호가 미확인 30종(`ask: null`): 상세 시트 `호가 확인 대기` 표기(NaN 없음).
-- 🔄 PWA 캐시 `pcb-shell-v7` · 히어로·제목·메타·OG·manifest·README 339종.
+- 🔄 PWA 캐시 `pcb-shell-v8` · 히어로·제목·메타·OG·manifest·README 339종.
 
 ## v6 갱신 (2026-12-31 · 1·2번 실측 DB 병합)
 - 🆕 **피카츄 25** — 반 고흐 뮤지엄 그레이 펠트 햇(영문판)·뭉크전·요코하마·마리오/루이지·판초·명탐정·시부야·우표 박스·프레셔스 컬렉터 박스·마스터볼 미러 등 25종. 그룹 칩 `피카츄 25`(`data-group="pikachu25"`).
@@ -51,8 +50,7 @@
 | 구판 인기 25 | 25 (레쿠쟈 11 · 루기아 8 · 팬텀 6 · 2011~2019 BW·XY·SM) | 2026-12-31 | `work/db_expand_3_4_20261231.json` (expand3) · `downloads/card_expand_imgs/` |
 | 피카츄 25 | 25 (프로모·뭉크·요코하마·마리오/루이지·판초·명탐정·시부야·우표·프레셔스·25주년·그레이 펠트 햇·151 마스터볼/AR 등) | 2026-12-31 | `work/db_expand_1_2_clean_20261231.json` (expand1) · `downloads/card_expand_1_2_imgs/` |
 | 리자몽·이브이 22 | 22 (이브이 히어로즈 SA 16 + 151/흑염/샤이니/테라스탈 SAR 6) | 2026-12-31 | `work/db_expand_1_2_clean_20261231.json` (expand2) · `downloads/card_expand_1_2_imgs/` |
-| SNK 인기 10 | 10 (SNKRDUNK 인기순 신세트 · M6A/M2A/M1L/M6/S8B/SM11B/SV11B/M2/M4) | 2026-12-31 | `work/db_expand_new10_snk_20261231.json` · `downloads/card_expand_new10_snk_imgs/` |
-| 크림 인기 20 | 20 (KREAM 인기 일본판 PSA 10 · 비서2 피클 전달) | 2026-12-31 | `0-poca_research_kream_hot20_20261231.json` · TCGdex/크림 이미지 |
+| 인기 30 | 30 (SNKRDUNK 인기순 신세트 10종 + KREAM 인기 일본판 PSA 10 20종 · 비서2 피클 전달) | 2026-12-31 | `work/db_expand_new10_snk_20261231.json` · `0-poca_research_kream_hot20_20261231.json` · TCGdex/크림 이미지 |
 
 - **추천 매입가(☆☆☆) 유동성 3단계 등급** (2026-12-31 확정):
   - **A급 −15%**: 최근 2개월 내 크림 체결 + 대표 인기 캐릭터(리자몽·피카츄·뮤츠·뮤·레쿠쟈·블래키·팬텀) 또는 SA·특일 등급 / SNK 실착지 200만 원 이상 고가 프로모
@@ -62,7 +60,7 @@
   - SNK 실착지가 없는 카드(뮤츠·뮤 확장 DB 중 4종)는 등급만 표시하고 추천가는 산출하지 않음(시세 자료 없음).
 - **태그팀 55번(657525)·62번(657804)**: SNK PSA10 최저호가가 없어(SNK 페이지 PSA10 `hasListing=false`) 추천가 산출 불가. CSV에도 값 없음. 대신 SNK PSA10 최근 체결 실측(657525 ¥18,500 / 26-12-20, 657804 ¥18,000 / 26-11-02)을 상세 시트에 표시.
 - **뮤츠·뮤 89종**: 2026-12-31 실측 기준. 크림 일반배송 전용(빠른배송·보관판매 제외), SNK 실착지 = (¥가격 + 2,500) × 1.035 × 1.10 × 1.01 × 8.207351. `rec_snk`/`rec`/`rec_capped`는 실측 JSON 값을 그대로 고정(크림 체결가 상한 시 1만 원 단위 내림).
-- 데이터 기준일은 카드별 `dataDate`로 구분. TOP 30·후보·프로모(일부)는 2026-12-29, 태그팀·프로모는 2026-12-26, 뮤츠·뮤·구판 인기 25·피카츄 25·리자몽·이브이 22·SNK 인기 10·크림 인기 20은 2026-12-31.
+- 데이터 기준일은 카드별 `dataDate`로 구분. TOP 30·후보·프로모(일부)는 2026-12-29, 태그팀·프로모는 2026-12-26, 뮤츠·뮤·구판 인기 25·피카츄 25·리자몽·이브이 22·인기 30은 2026-12-31.
 
 ## 파일
 - `index.html` — 앱 본체 (시세표·계산기·관심/보유·TCGdex 전체 카드 검색), 외부 CDN 없음
@@ -81,7 +79,7 @@
 - 재채점 후보 10종(661752·662130·661751·661750·662323·663486·661749·663244·661840·664067) + 프로모 4종(662757·662743·660759·662586)은 KREAM 상품 대표 이미지(투명 배경 1120×1120)에서 카드 영역만 크롭해 216×300 JPEG로 저장. 물마크·핸들 없음.
 - 구판 인기 25종(레쿠쟈 11·루기아 8·팬텀 6)은 `downloads/card_expand_imgs/{kid}.jpg`(216×300 JPEG, 크림 대표 이미지에서 카드 영역 크롭·흰 배경 합성)를 `thumbs/ext_{kid}.jpg`로 복사.
 - 피카츄 25 · 리자몽·이브이 22(47종)는 `downloads/card_expand_1_2_imgs/{kid}.jpg`(216×300 JPEG)를 `thumbs/ext_{kid}.jpg`로 복사.
-- SNK 인기 10(10종)은 `downloads/card_expand_new10_snk_imgs/{kid}.jpg`(216×300 JPEG)를 복사. 크림 인기 20(20종)은 TCGdex 일본판 `assets.tcgdex.net/ja/.../high.webp`(600×825, 15종) → 미공개 세트 5종(754375·754383·647571·647567·647660)은 크림 상품 대표 이미지(1120×1120 투명배경 크롭·흰 배경 합성)를 216×300 JPEG로 저장 후 복사.
+- 인기 30 중 SNK 10종은 `downloads/card_expand_new10_snk_imgs/{kid}.jpg`(216×300 JPEG)를 복사. 크림 20종은 TCGdex 일본판 `assets.tcgdex.net/ja/.../high.webp`(600×825, 15종) → 미공개 세트 5종(754375·754383·647571·647567·647660)은 크림 상품 대표 이미지(1120×1120 투명배경 크롭·흰 배경 합성)를 216×300 JPEG로 저장 후 복사.
 
 ## 전체 카드 실시간 검색 (TCGdex)
 - `https://api.tcgdex.net/v2/{en|ja}/cards?name=...` — CORS `*` 확인. 한국어판(`/ko`)은 239장만 있어 영문·일본판을 사용.
@@ -100,7 +98,7 @@
 ## 홈 화면에 추가 (PWA)
 - `manifest.webmanifest` — name `한·일 포카 시세표`, short_name `포카 시세표`, `start_url /`, `display standalone`, 배경·테마 `#0b1220`, 아이콘 `icon-192.png`·`icon-512.png`(purpose `any maskable`).
 - `apple-touch-icon.png`(180×180) + `apple-mobile-web-app-capable` / `apple-mobile-web-app-title` 메타.
-- `sw.js` (v7) — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옛 캐시에 갇히지 않음. 방어 규칙: `/thumbs/*` 썸네일은 가로채지 않고 브라우저 HTTP 캐시에 맡김 · `Response.error()`를 돌려주지 않음(캐시 → 없으면 원래 오류 전달) · `res.ok && res.type === 'basic'` 만 캐시 · `activate`에서 옛 캐시 전부 삭제·`skipWaiting`+`clients.claim`.
+- `sw.js` (v8) — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옛 캐시에 갇히지 않음. 방어 규칙: `/thumbs/*` 썸네일은 가로채지 않고 브라우저 HTTP 캐시에 맡김 · `Response.error()`를 돌려주지 않음(캐시 → 없으면 원래 오류 전달) · `res.ok && res.type === 'basic'` 만 캐시 · `activate`에서 옛 캐시 전부 삭제·`skipWaiting`+`clients.claim`.
 - 하단 슬림 버튼 `홈 화면에 추가`: 앱 모드(standalone)에서는 숨김 · Android/Chrome `beforeinstallprompt`는 네이티브 설치 팝업 · iOS Safari는 2줄 안내 모달 · 그 외 브라우저는 토스트 안내.
 
 ## 링크
