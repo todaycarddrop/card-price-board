@@ -1476,15 +1476,23 @@ function runTcgSearch() {
       if (f.length) filtered = f;
     }
     const qlow = tcgNormName(qs.en) || '';
-    filtered.sort(function (a, b) {
-      const an = tcgNormName(a.name), bn = tcgNormName(b.name);
-      const ae = an === qlow ? 0 : (an.indexOf(qlow) === 0 ? 1 : 2);
-      const be = bn === qlow ? 0 : (bn.indexOf(qlow) === 0 ? 1 : 2);
+    const relScore = function (x) {
+      const xn = tcgNormName(x.name);
+      return xn === qlow ? 0 : (xn.indexOf(qlow) === 0 ? 1 : 2);
+    };
+    const relCmp = function (a, b) {
+      const ae = relScore(a), be = relScore(b);
       if (ae !== be) return ae - be;
-      if (a.lang !== b.lang) return a.lang === 'ja' ? -1 : 1;
       return String(a.id).localeCompare(String(b.id));
-    });
-    const limited = filtered.slice(0, 16);
+    };
+    const jaList = filtered.filter(function (x) { return x.lang === 'ja'; }).sort(relCmp);
+    const enList = filtered.filter(function (x) { return x.lang === 'en'; }).sort(relCmp);
+    const limited = [];
+    let ji = 0, ei = 0;
+    while (limited.length < 16 && (ji < jaList.length || ei < enList.length)) {
+      if (ji < jaList.length) limited.push(jaList[ji++]);
+      if (limited.length < 16 && ei < enList.length) limited.push(enList[ei++]);
+    }
     TCG.total = filtered.length;
     const detailReqs = limited.map(function (it) {
       return tcgFetchJson('https://api.tcgdex.net/v2/' + it.lang + '/cards/' + encodeURIComponent(it.id))
