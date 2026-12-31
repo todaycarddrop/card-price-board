@@ -31,7 +31,7 @@
 - `index.html` — 앱 본체 (시세표·계산기·관심/보유·TCGdex 전체 카드 검색), 외부 CDN 없음
 - `og-image.png` — 카톡·카페 공유 미리보기 (1200×630 PNG, `thumbs/` 인기 4장 팬 배치)
 - `thumbs/card_01~22.jpg` — TOP 22, `thumbs/tt_{kid}.jpg` — 태그팀 GX, `thumbs/ext_{kid}.jpg` — 병합 카드(237종 전부 실제 썸네일 보유, 폴백 0건)
-- `_headers` — CSP(img-src assets.tcgdex.net, connect-src api.tcgdex.net 포함) · 캐시
+- `_headers` — CSP(img-src assets.tcgdex.net, worker-src 'self', connect-src 'self' + api.tcgdex.net 포함 — Service Worker의 동일 출처 fetch 허용) · 캐시
 - `robots.txt`
 
 ## 화면 안내 문구 · 갱신 주기
