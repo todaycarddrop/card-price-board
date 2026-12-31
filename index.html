@@ -9,6 +9,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="포카 시세표">
+<meta name="mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한·일 포카 시세표">
 <meta property="og:locale" content="ko_KR">
@@ -647,6 +652,29 @@ a { color: inherit; text-decoration: none; }
 .hero-actions { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .hero-share { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.14); color: #FFFFFF; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .hero-share:active { opacity: 0.8; }
+.hero-ad { display: inline-flex; align-items: center; background: transparent; color: rgba(255,255,255,0.82); border: 1px solid rgba(255,255,255,0.26); border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.hero-ad:active { opacity: 0.7; }
+.partner-bar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border-radius: 14px; padding: 10px 10px 10px 14px; }
+.partner-bar .pb-txt { min-width: 0; }
+.partner-bar .pb-t { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.partner-bar .pb-s { margin-top: 2px; font-size: 11.5px; color: var(--quiet); line-height: 1.35; }
+.partner-bar .pb-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.partner-bar .pb-btn::after { content: "\2197"; font-size: 10.5px; font-weight: 600; color: var(--quiet); }
+.partner-bar .pb-btn:active { opacity: 0.7; }
+.install-row { margin-top: 10px; display: flex; justify-content: center; }
+.install-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--quiet); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.install-btn .plus { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 5px; background: var(--fill); color: var(--quiet); font-size: 12px; font-weight: 700; line-height: 1; }
+.install-btn:active { opacity: 0.7; }
+.ios-guide { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 120; background: rgba(10, 14, 22, 0.52); display: flex; align-items: flex-end; justify-content: center; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .ios-guide { align-items: center; } }
+.ios-guide-card { width: 100%; max-width: 360px; background: var(--card); color: var(--text); border-radius: 20px; padding: 18px 18px 14px; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26); }
+.ios-guide-title { font-size: 15px; font-weight: 700; }
+.ios-guide-body { margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+.ios-guide-body b { color: var(--text); font-weight: 700; }
+.ios-guide-close { margin-top: 14px; width: 100%; min-height: 44px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 700; }
+.ios-guide-close:active { opacity: 0.7; }
+.tcg-req { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--fill); font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+.tcg-req a { font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 .top5 { margin-top: 12px; background: var(--card); border-radius: 18px; padding: 12px 12px 10px; }
 .top5-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .top5-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
@@ -657,7 +685,7 @@ a { color: inherit; text-decoration: none; }
 .top5-card .t5-img { width: 100%; aspect-ratio: 216 / 300; height: auto; object-fit: cover; border-radius: 8px; background: var(--card); display: block; }
 .top5-card .t5-name { font-size: 12px; font-weight: 700; line-height: 1.25; height: 2.5em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .top5-card .t5-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.top5-card .t5-pct { font-size: 12px; font-weight: 800; color: var(--green); letter-spacing: -0.01em; }
+.top5-card .t5-pct { font-size: 12px; font-weight: 800; color: var(--green); letter-spacing: -0.01em; white-space: nowrap; }
 .top5-card .t5-pct.zero { color: var(--quiet); }
 .top5-card .t5-price { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
 .top5-card .t5-lbl { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.25; }
@@ -668,6 +696,7 @@ a { color: inherit; text-decoration: none; }
   .hero-meta { font-size: 11.5px; margin-top: 3px; }
   .hero-yt { font-size: 11px; padding: 6px 10px; }
   .hero-share { font-size: 11px; padding: 6px 10px; }
+  .hero-ad { font-size: 10.5px; padding: 4px 9px; }
   .hero-actions { gap: 5px; }
   .hero-updated { margin-top: 8px; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
   .hero-stats { margin-top: 10px; gap: 6px; }
@@ -681,7 +710,7 @@ a { color: inherit; text-decoration: none; }
   .top5-title { font-size: 14px; }
   .top5-card { flex-basis: 104px; padding: 7px; }
   .top5-card .t5-name { font-size: 11.5px; }
-  .top5-card .t5-pct { font-size: 11.5px; }
+  .top5-card .t5-pct { font-size: 10.5px; letter-spacing: -0.02em; }
   .top5-card .t5-price { font-size: 13px; }
   .top5-card .t5-lbl { font-size: 10px; }
 }
@@ -716,6 +745,7 @@ a { color: inherit; text-decoration: none; }
       <div class="hero-actions">
         <a class="hero-yt" href="https://www.youtube.com/@todaycarddrop" target="_blank" rel="noopener noreferrer">▶ 오늘의 카드 드롭</a>
         <button class="hero-share" id="siteShareBtn" type="button" aria-label="시세표 링크 공유">🔗 공유</button>
+        <a class="hero-ad" id="heroAdBtn" href="https://open.kakao.com/o/sk2oZR3i" target="_blank" rel="noopener noreferrer" aria-label="제휴·협찬 문의 (오픈카톡)">제휴·문의</a>
       </div>
     </div>
     <div class="hero-updated">최근 업데이트: 2026-12-31 · 매일 오전 9시·오후 9시 자동 갱신 (실제 거래가와 다를 수 있음)</div>
@@ -754,7 +784,7 @@ a { color: inherit; text-decoration: none; }
     <section id="top5Strip" class="top5" aria-label="오늘 매수권 TOP 5">
       <div class="top5-head">
         <div class="top5-title">🔥 오늘 매수권(☆☆☆) TOP 5</div>
-        <div class="top5-sub">추천가 대비 할인율 순</div>
+        <div class="top5-sub">SNK 대비 할인 폭 순</div>
       </div>
       <div class="top5-scroll" id="top5Scroll"></div>
     </section>
@@ -822,6 +852,7 @@ a { color: inherit; text-decoration: none; }
       </div>
       <div class="tcg-sub" id="tcgSub">TCGdex 실시간 검색 · 카드를 누르면 계산기로 연동돼요</div>
       <div class="tcg-grid" id="tcgResults"></div>
+      <div class="tcg-req" id="tcgReq">찾는 카드의 PSA 10 시세가 궁금하면? <a href="https://open.kakao.com/o/sk2oZR3i" target="_blank" rel="noopener noreferrer">제휴·요청 톡</a></div>
     </section>
   </section>
 
@@ -840,9 +871,9 @@ a { color: inherit; text-decoration: none; }
         <div class="fgroup">
           <label for="calcRate">유동성 등급 비율</label>
           <select id="calcRate" class="field">
-            <option value="0.85" selected>A급 −15% (SNK 실착지 ×85%)</option>
-            <option value="0.80">B급 −20% (SNK 실착지 ×80%)</option>
-            <option value="0.70">C급 −30% (SNK 실착지 ×70%)</option>
+            <option value="0.85" selected>A급 −15% (×85%)</option>
+            <option value="0.80">B급 −20% (×80%)</option>
+            <option value="0.70">C급 −30% (×70%)</option>
           </select>
         </div>
       </div>
@@ -927,6 +958,18 @@ a { color: inherit; text-decoration: none; }
     <div class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
   </section>
 
+  <section class="partner-bar" id="partnerBar" aria-label="제휴 · 협찬 문의">
+    <div class="pb-txt">
+      <div class="pb-t">제휴 · 협찬 문의</div>
+      <div class="pb-s">카드샵·브랜드·이벤트 문의</div>
+    </div>
+    <a class="pb-btn" id="partnerKakaoBtn" href="https://open.kakao.com/o/sk2oZR3i" target="_blank" rel="noopener noreferrer">오픈카톡 열기</a>
+  </section>
+
+  <div class="install-row" id="installRow">
+    <button class="install-btn" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="plus" aria-hidden="true">＋</span>홈 화면에 추가</button>
+  </div>
+
   <div class="foot-note">
     <div class="foot-updated">매일 오전 9시·오후 9시 자동 갱신 · 투자 판단 참고용</div>
     데이터 기준: 2026-12-29 (장기투자 TOP 22 · 재채점 후보 14) · 2026-12-26 (태그팀 GX 104 · 프로모·확장 8) · 2026-11-27 (뮤츠 55) · 2026-12-07 (뮤 51) · 투자 판단 참고용<br>
@@ -941,6 +984,13 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ios-guide hidden" id="iosGuide" role="dialog" aria-modal="true" aria-label="홈 화면에 추가 안내">
+  <div class="ios-guide-card">
+    <div class="ios-guide-title">홈 화면에 추가</div>
+    <div class="ios-guide-body">Safari 하단 <b>공유</b> 버튼(⬆)을 누르고<br><b>[홈 화면에 추가]</b>를 선택하세요</div>
+    <button class="ios-guide-close" id="iosGuideClose" type="button">확인</button>
+  </div>
+</div>
 
 <script>
 
@@ -1302,12 +1352,11 @@ function top5List() {
     const price = (c.sig === 'buy_ask') ? c.askSettle : c.rn;
     if (!price || !c.rec) continue;
     const disc = Math.max(0, 100 - price / c.rec * 100);
-    const base = c.recSnk || c.rec;
-    const discSnk = Math.max(0, 100 - price / base * 100);
+    const discSnk = c.snkSettle ? Math.max(0, 100 - price / c.snkSettle * 100) : 0;
     out.push({ c: c, price: price, disc: disc, discSnk: discSnk });
   }
   out.sort(function (a, b) {
-    return (b.disc - a.disc) || ((b.c.rec || 0) - (a.c.rec || 0)) || (b.discSnk - a.discSnk) || ((a.c.ord || 0) - (b.c.ord || 0));
+    return (b.disc - a.disc) || (b.discSnk - a.discSnk) || ((b.c.rec || 0) - (a.c.rec || 0)) || ((a.c.ord || 0) - (b.c.ord || 0));
   });
   return out.slice(0, 5);
 }
@@ -1315,13 +1364,15 @@ function top5Data() { if (!TOP5_CACHE) TOP5_CACHE = top5List(); return TOP5_CACH
 function makeTop5HTML(it) {
   const c = it.c;
   const isAsk = c.sig === 'buy_ask';
-  const pctTxt = it.disc >= 0.05 ? '추천가 −' + it.disc.toFixed(1) + '%' : '추천가 0.0%';
+  const showSnk = it.discSnk >= 0.05;
+  const showRec = !showSnk && it.disc >= 0.05;
+  const pctTxt = showSnk ? ('SNK 대비 −' + it.discSnk.toFixed(1) + '%') : (showRec ? ('추천가 −' + it.disc.toFixed(1) + '%') : '추천가 이하');
   const priceLbl = isAsk ? '최저 판매 ' + man(c.askSettle) : '최근 체결 ' + man(c.rn);
   return `
     <button type="button" class="top5-card tap" data-topkid="${esc(c.kid)}" aria-label="${esc(c.name)} 상세 보기">
       <img class="t5-img" src="${esc(thumbSrc(c))}" alt="${esc(c.name)}" width="216" height="300">
       <div class="t5-name">${esc(c.name)}</div>
-      <div class="t5-row"><span class="pill t${c.tier}">${TIER_SHORT[c.tier]}</span><span class="t5-pct ${it.disc >= 0.05 ? '' : 'zero'}">${pctTxt}</span></div>
+      <div class="t5-row"><span class="pill t${c.tier}">${TIER_SHORT[c.tier]}</span><span class="t5-pct ${(showSnk || showRec) ? '' : 'zero'}">${pctTxt}</span></div>
       <div class="t5-price">${man(it.price)}</div>
       <div class="t5-lbl">${priceLbl}${c.bid ? ' · 입찰 ' + man(c.bid) : ''}</div>
     </button>`;
@@ -1959,7 +2010,7 @@ function renderTcgResults(details, total, raw) {
           <div class="tcg-meta2">${hp ? 'HP ' + esc(hp) : 'HP —'}${types ? ' · ' + esc(types) : ''}${pTxt ? ' · ' + esc(pTxt) : ''}</div>
           <div class="tcg-links">
             <a href="${esc(kUrl)}" target="_blank" rel="noopener noreferrer">크림</a>
-            <a href="${esc(sUrl)}" target="_blank" rel="noopener noreferrer">스니커덩크</a>
+            <a href="${esc(sUrl)}" target="_blank" rel="noopener noreferrer">SNK</a>
             <a href="${esc(eUrl)}" target="_blank" rel="noopener noreferrer">이베이</a>
             <a href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">메루카리</a>
           </div>
@@ -2085,6 +2136,60 @@ document.getElementById('backupFile').addEventListener('change', function (e) {
     setBackupMsg('파일을 읽지 못했어요.', 'err');
   }
 });
+
+/* =====================  v5: 홈 화면에 추가 (PWA)  ===================== */
+let installDeferred = null;
+function isStandaloneMode() {
+  try {
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    if (navigator.standalone === true) return true;
+  } catch (e) {}
+  return false;
+}
+function isIosDevice() {
+  const ua = String(navigator.userAgent || '');
+  if (/iPhone|iPad|iPod/i.test(ua)) return true;
+  return /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+}
+function hideInstallRow() {
+  const row = document.getElementById('installRow');
+  if (row) row.classList.add('hidden');
+}
+function syncInstallUI() { if (isStandaloneMode()) hideInstallRow(); }
+function setIosGuide(show) {
+  const g = document.getElementById('iosGuide');
+  if (!g) return;
+  g.classList.toggle('hidden', !show);
+}
+function onInstallClick() {
+  if (installDeferred) {
+    const p = installDeferred;
+    installDeferred = null;
+    try {
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) {
+        p.userChoice.then(function (choice) { if (choice && choice.outcome === 'accepted') hideInstallRow(); }, function () {});
+      }
+    } catch (e) {}
+    return;
+  }
+  if (isIosDevice()) { setIosGuide(true); return; }
+  showToast('브라우저 메뉴에서 홈 화면에 추가를 눌러 주세요.');
+}
+window.addEventListener('beforeinstallprompt', function (e) {
+  try { e.preventDefault(); } catch (err) {}
+  installDeferred = e;
+});
+window.addEventListener('appinstalled', function () { installDeferred = null; hideInstallRow(); });
+document.getElementById('installBtn').addEventListener('click', onInstallClick);
+document.getElementById('iosGuideClose').addEventListener('click', function () { setIosGuide(false); });
+document.getElementById('iosGuide').addEventListener('click', function (e) { if (e.target === e.currentTarget) setIosGuide(false); });
+syncInstallUI();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
+  });
+}
 
 renderAll();
 renderCalc();

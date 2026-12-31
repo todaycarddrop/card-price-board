@@ -3,7 +3,7 @@
 일본판 포켓몬 카드 PSA 10 통합 시세 DB **237종** + 전 세계 포켓몬 카드 **TCGdex 실시간 검색** + 계산기.
 
 ## v4 추가 기능 (2026-12-31)
-- 🔥 **오늘 매수권(☆☆☆) TOP 5 스트립** — 시세표 탭 상단, `CARDS`에서 ☆☆☆ 매수권(판매 실결제 ≤ 추천가 또는 최근 체결 ≤ 추천가) 상위 5종 자동 추출. 추천가 대비 할인율 → 추천가 → SNK 목표 대비 순. 썸네일·카드명·등급 배지·추천가 대비 %·현재가(최저 판매 실결제/최근 체결)·구매입찰 표시. 누르면 상세 시트(`pushState`). 검색어·필터 적용 중이거나 다른 탭에서는 자동 숨김.
+- 🔥 **오늘 매수권(☆☆☆) TOP 5 스트립** — 시세표 탭 상단, `CARDS`에서 ☆☆☆ 매수권(판매 실결제 ≤ 추천가 또는 최근 체결 ≤ 추천가) 상위 5종 자동 추출. 실질 할인 매력도 순(추천가 대비 할인율 → SNK 실착지 대비 할인율 → 추천가 높은 순). 썸네일·카드명·등급 배지·`SNK 대비 −XX.X%`(SNK 실착지 대비 할인 폭) 또는 `추천가 −X.X%` / `추천가 이하`·현재가(최저 판매 실결제/최근 체결)·구매입찰 표시. 누르면 상세 시트(`pushState`). 검색어·필터 적용 중이거나 다른 탭에서는 자동 숨김.
 - 📱 **모바일(≤640px) 히어로·탭 간격 압축** — 첫 화면에서 TOP 5가 바로 보이도록 여백·폰트·패딩을 타이트하게 조정(가독성 유지).
 - 🔗 **공유** — `og-image.png`(1200×630 PNG, Pillow 생성)을 `og:image`·`twitter:image`(`twitter:card=summary_large_image`)에 연결. 카드별 공유 링크 `?card={kid}`로 접속하면 해당 카드 상세 시트가 자동으로 열리고(닫거나 뒤로가면 쿼리 없이 board로 정리), 시트의 `🔗 링크 복사/공유`·히어로의 `🔗 공유` 버튼은 `navigator.share`를 우선 사용하고 미지원·취소 시 클립보드 복사 + 토스트(`링크가 복사됐어요!`).
 - 💾 **관심·보유 백업 / 복원**(관심·보유 탭) — `star_{kid}`·`own_{kid}`·`buy_{kid}` 키만 `PCB1:` + Base64(UTF-8 JSON) 코드로 복사하거나 `.json` 파일로 저장, 붙여넣기 또는 `.json` 파일로 복원. 형식 오류·빈 데이터는 거부하고 기존 데이터를 보호한다.
@@ -49,6 +49,7 @@
 - 결과 카드: 사진(`assets.tcgdex.net ... /low.webp`) · 이름 · 세트 · 번호 · 희귀도 · HP · 타입 · TCGdex 해외 참고 시세.
 - 버튼: 크림 검색 / 스니커덩크 검색 / 이베이 검색 / 메루카리 검색(새 탭), 계산기로 가져오기(계산기 탭 + 카드 컨텍스트).
 - 유저 검색마다 크림·SNK를 크롤링하지 않음(Cloudflare IP 차단).
+- 결과 하단에 은은한 요청 링크 `찾는 카드의 PSA 10 시세가 궁금하면? 제휴·요청 톡`(오픈카톡) — 237종 DB 외 카드 수요 수집용.
 
 ## 모바일 뒤로가기 (history/popstate)
 - 카드 상세 시트를 열면 `history.pushState({view:'sheet'})` → 뒤로가기 시 시트만 닫힘.
@@ -56,8 +57,15 @@
 - 시세표 기본 화면(board)·시트 닫힘일 때만 페이지를 이탈.
 - 닫기 버튼/배경 클릭은 `history.back()`으로 히스토리를 비워 중복을 남기지 않음.
 
+## 홈 화면에 추가 (PWA)
+- `manifest.webmanifest` — name `한·일 포카 시세표`, short_name `포카 시세표`, `start_url /`, `display standalone`, 배경·테마 `#0b1220`, 아이콘 `icon-192.png`·`icon-512.png`(purpose `any maskable`).
+- `apple-touch-icon.png`(180×180) + `apple-mobile-web-app-capable` / `apple-mobile-web-app-title` 메타.
+- `sw.js` — **network-first**: 항상 네트워크에서 먼저 받고(실패 시에만 캐시 폴백) 캐시는 갱신용으로만 사용. 오전 9시·오후 9시 시세 갱신이 옷 캐시에 갘히지 않음.
+- 하단 슬림 버튼 `홈 화면에 추가`: 앱 모드(standalone)에서는 숨김 · Android/Chrome `beforeinstallprompt`는 네이티브 설치 팝업 · iOS Safari는 2줄 안내 모달 · 그 외 브라우저는 토스트 안내.
+
 ## 링크
 - 유튜브: https://www.youtube.com/@todaycarddrop
+- 제휴·협찬 문의(오픈카톡): https://open.kakao.com/o/sk2oZR3i — 히어로 `제휴·문의` 칩 + 하단 `제휴 · 협찬 문의` 슬림 바
 - 쿠팡 파트너스: 카드 슬리브 https://link.coupang.com/a/jRR7SXaGFU · 탑로더 https://link.coupang.com/a/jRR8UDvtx7 · 자석케이스 https://link.coupang.com/a/jRSal5FwbY
 - 대가성 문구: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
