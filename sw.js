@@ -1,8 +1,8 @@
-/* 한·일 포카 시세표 — Service Worker v14 (network-first, 오프라인 시에만 캐시 폴백)
+/* 한·일 포카 시세표 — Service Worker v15 (network-first, 오프라인 시에만 캐시 폴백)
    원칙: 이 워커 때문에 페이지·이미지가 막히면 안 된다.
    - 썸네일(/thumbs/*)은 가로채지 않고 브라우저 HTTP 캐시에 맡김
    - 실패 시 Response.error 를 돌려주지 않음: 캐시 → 없으면 원래 네트워크 오류를 그대로 전달 */
-const CACHE = 'pcb-shell-v14';
+const CACHE = 'pcb-shell-v15';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
-  if (url.origin !== self.location.origin) return;      // TCGdex API·이미지 등 외부는 브라우저 기본 처리
+  if (url.origin !== self.location.origin) return;      // 외부 카드 사전 API·이미지 등 외부는 브라우저 기본 처리
   if (url.pathname === '/sw.js') return;
   if (url.pathname.indexOf('/thumbs/') === 0) return;   // 카드 썸네일은 HTTP 캐시에 맡김(SW 미개입)
   e.respondWith(networkFirst(req));
