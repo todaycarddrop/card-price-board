@@ -1,7 +1,7 @@
 {
   "name": "한·일 포카 시세표",
   "short_name": "포카 시세표",
-  "description": "일본판 포켓몬 카드 PSA 10 시세 347종 · 전 세계 카드 실시간 검색 · 실결제 계산기",
+  "description": "일본판 포켓몬 카드 PSA 10 시세 363종 · 전 세계 카드 실시간 검색 · 실결제 계산기",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
