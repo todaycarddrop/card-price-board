@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://card-price-board.todaycarddrop.workers.dev/sitemap.xml
