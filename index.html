@@ -916,7 +916,7 @@ body.menu-open { overflow: hidden; }
 .lang-btn.active { background: var(--key); color: var(--on-key); font-weight: 700; }
 .lang-btn.active .lc { opacity: 0.95; }
 @media (max-width: 360px) { .lang-btn { font-size: 11.5px; gap: 3px; } .lang-btn .lc { font-size: 10px; } }
-.mkt-guide { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; background: var(--card); border-radius: 14px; padding: 10px 12px; font-size: 11.5px; font-weight: 500; line-height: 1.4; color: var(--quiet); }
+.mkt-guide { margin-top: 10px; display: block; background: var(--card); border-radius: 14px; padding: 10px 12px; font-size: 11.5px; font-weight: 500; line-height: 1.45; color: var(--quiet); }
 .mkt-guide b { color: var(--text); font-weight: 800; }
 .mkt-guide .gdot { flex: none; width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
 body.ed-kr #top5Strip, body.ed-en #top5Strip,
@@ -925,7 +925,8 @@ body.ed-kr #gradeChips, body.ed-en #gradeChips,
 body.ed-kr #tierChips, body.ed-en #tierChips,
 body.ed-kr #budgetChips, body.ed-en #budgetChips,
 body.ed-kr .tier-help, body.ed-en .tier-help,
-body.ed-kr .hero-more, body.ed-en .hero-more { display: none !important; }
+body.ed-kr .hero-more, body.ed-en .hero-more,
+body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
 </style>
 </head>
 <body>
@@ -2894,13 +2895,13 @@ let ED_FX_USD = 0;
 const ED_COUNTS = { jp: 500, kr: 9, en: 9 };
 const ED_CACHE = {};
 function heroMetaText(ed) {
-  if (ed === 'kr') return '한글판 PSA 10 시세 DB ' + (ED_COUNTS.kr || 0) + '종 · 크림 일반배송 기준';
-  if (ed === 'en') return '북미판 PSA 10 시세 DB ' + (ED_COUNTS.en || 0) + '종 · 크림 + eBay 실착지 기준';
+  if (ed === 'kr') return '한글판 PSA 10 ' + (ED_COUNTS.kr || 0) + '종 · 크림 일반배송 기준';
+  if (ed === 'en') return '북미판 PSA 10 ' + (ED_COUNTS.en || 0) + '종 · 크림 + eBay 실착지 기준';
   return '일본판 PSA 10 시세 DB ' + (ED_COUNTS.jp || 0) + '종 + 전 세계 카드 실시간 검색';
 }
 const ED_GUIDE = {
-  kr: '<b>크림 기준</b><span class="gdot"></span>크림 최근 일반 체결가 · 구매입찰 · 최저 판매 실결제',
-  en: '<b>크림 + eBay 실착지</b><span class="gdot"></span>eBay $200 이하 면세 / $200 초과 부가세 10% · 해외결제 1%'
+  kr: '<b>크림 기준</b> · 크림 최근 일반 체결가 · 구매입찰 · 최저 판매 실결제',
+  en: '<b>크림 + eBay 실착지</b> · eBay $200 이하 면세 / $200 초과 부가세 10% (+해외결제 1%)'
 };
 function setLangCounts(map) {
   Object.keys(map).forEach(function (k) {

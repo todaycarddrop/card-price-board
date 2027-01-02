@@ -12,6 +12,7 @@
   {
    "id": "kr1",
    "lang": "kr",
+   "group": "kr",
    "ord": 1,
    "kid": "70080",
    "name": "블래키 VMAX (SA)",
@@ -43,6 +44,7 @@
   {
    "id": "kr2",
    "lang": "kr",
+   "group": "kr",
    "ord": 2,
    "kid": "70076",
    "name": "레쿠쟈 VMAX HR",
@@ -74,6 +76,7 @@
   {
    "id": "kr3",
    "lang": "kr",
+   "group": "kr",
    "ord": 3,
    "kid": "79041",
    "name": "기라티나 V SR (SA)",
@@ -105,6 +108,7 @@
   {
    "id": "kr4",
    "lang": "kr",
+   "group": "kr",
    "ord": 4,
    "kid": "804308",
    "name": "뮤 ex SAR (샤이니 트레저 ex)",
@@ -136,6 +140,7 @@
   {
    "id": "kr5",
    "lang": "kr",
+   "group": "kr",
    "ord": 5,
    "kid": "804751",
    "name": "리자몽 ex SAR (151)",
@@ -167,6 +172,7 @@
   {
    "id": "kr6",
    "lang": "kr",
+   "group": "kr",
    "ord": 6,
    "kid": "70078",
    "name": "뮤 VMAX HR",
@@ -198,6 +204,7 @@
   {
    "id": "kr7",
    "lang": "kr",
+   "group": "kr",
    "ord": 7,
    "kid": "961705",
    "name": "피카츄 ex SAR (초전브레이커)",
@@ -229,6 +236,7 @@
   {
    "id": "kr8",
    "lang": "kr",
+   "group": "kr",
    "ord": 8,
    "kid": "804754",
    "name": "뮤 ex SAR (151)",
@@ -260,6 +268,7 @@
   {
    "id": "kr9",
    "lang": "kr",
+   "group": "kr",
    "ord": 9,
    "kid": "907010",
    "name": "피카츄 ex SAR (메가 드림 ex)",
