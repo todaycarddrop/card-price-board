@@ -936,6 +936,59 @@ body.ed-kr #budgetChips, body.ed-en #budgetChips,
 body.ed-kr .tier-help, body.ed-en .tier-help,
 body.ed-kr .hero-more, body.ed-en .hero-more,
 body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
+/* ===== v35: 3판본 비교 · 최저가 배지 · 컬렉션 PNG · 예산 조합기 · 2장 비교 · 테마 칩 ===== */
+.bestbuy { display:flex; align-items:center; justify-content:center; gap:6px; margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--green-bg); color:var(--green); font-size:13px; font-weight:800; line-height:1.3; text-align:center; letter-spacing:-.01em; }
+.bestbuy.alt { background:rgba(28,100,200,.12); color:var(--blue); }
+@media (prefers-color-scheme: dark) { .bestbuy.alt { background:rgba(111,168,255,.16); } }
+.bestbuy.muted { background:var(--fill); color:var(--quiet); font-weight:700; }
+.xed-list { margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+.xed-row { display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:var(--fill); border-radius:12px; padding:9px 10px; }
+.xed-row.cur { background:var(--card); box-shadow:inset 0 0 0 1.5px var(--key); }
+.xed-row.xed-none { opacity:.72; }
+button.xed-row:active { opacity:.72; }
+.xed-ed { flex:0 0 auto; width:32px; height:24px; border-radius:6px; background:var(--card); color:var(--quiet); font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; letter-spacing:.02em; }
+.xed-row.cur .xed-ed { background:var(--key); color:var(--on-key); }
+.xed-mid { flex:1 1 auto; min-width:0; }
+.xed-name { font-size:12.5px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.xed-sub { margin-top:2px; font-size:10.5px; color:var(--quiet); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.xed-price { flex:0 0 auto; text-align:right; }
+.xed-rec { font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+.xed-go { font-size:10.5px; font-weight:700; color:var(--blue); margin-top:2px; white-space:nowrap; }
+.xed-row.cur .xed-go { color:var(--quiet); }
+.xed-note { margin-top:6px; font-size:10.5px; line-height:1.45; color:var(--faint); word-break:keep-all; }
+.xed-load { margin-top:8px; font-size:12px; color:var(--quiet); padding:8px 0; }
+.coll-acts { display:flex; gap:6px; flex-shrink:0; }
+.coll-acts .coll-share { padding:0 11px; font-size:12px; }
+.calc-tabs { margin-top:12px; }
+.calc-tabs button { min-height:36px; font-size:12.5px; }
+.bg-quick { margin-top:8px; }
+.bg-hint { margin-top:8px; font-size:12.5px; color:var(--quiet); line-height:1.5; }
+.bg-combo { margin-top:10px; background:var(--card); border-radius:12px; padding:10px 12px; }
+.bg-combo-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.bg-combo-t { font-size:12.5px; font-weight:800; }
+.bg-combo-save { font-size:12.5px; font-weight:800; color:var(--green); white-space:nowrap; }
+.bg-item { display:flex; align-items:center; gap:6px; width:100%; text-align:left; padding:7px 0; border-bottom:1px solid var(--fill); }
+.bg-item-n { flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bg-item-p { flex:0 0 auto; font-size:12.5px; font-weight:800; white-space:nowrap; }
+.bg-item .pill { flex:0 0 auto; font-size:10px; padding:2px 6px; }
+.bg-total { margin-top:8px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; color:var(--quiet); }
+.bg-total b { color:var(--text); font-size:13px; }
+.bg-total2 { margin-top:3px; font-size:11.5px; color:var(--faint); }
+.cmp-sel { font-size:13px; padding:0 10px; text-overflow:ellipsis; }
+.cmp-row { display:grid; grid-template-columns:68px minmax(0,1fr) minmax(0,1fr); gap:6px; align-items:start; padding:7px 0; border-bottom:1px solid var(--fill); font-size:12px; }
+.cmp-row:last-child { border-bottom:0; }
+.cmp-row .k { color:var(--quiet); font-size:11.5px; line-height:1.35; }
+.cmp-row .v { font-weight:600; text-align:right; min-width:0; line-height:1.35; overflow-wrap:anywhere; }
+.cmp-row.cmp-head .v { font-weight:800; font-size:12.5px; }
+.cmp-row.big .v { font-weight:800; font-size:13.5px; }
+.cmp-name { font-size:12.5px; font-weight:800; text-align:right; line-height:1.3; word-break:keep-all; overflow-wrap:anywhere; }
+.cmp-code { margin-top:2px; font-size:10.5px; font-weight:500; color:var(--quiet); }
+.rf-ics { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 10px; border-radius:12px; border:0; background:var(--fill); color:var(--text); font-size:12px; font-weight:700; white-space:nowrap; cursor:pointer; }
+.rf-ics:active { opacity:.7; }
+.rf-share { padding:0 10px; }
+.chip.theme-chip .cnt { opacity:.6; }
+.menu-theme .mt-cnt { margin-left:auto; font-size:10.5px; font-weight:700; color:var(--quiet); white-space:nowrap; }
+.menu-theme.active .mt-cnt { color:inherit; opacity:.85; }
 </style>
 </head>
 <body>
@@ -1058,6 +1111,11 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
         <button class="chip" data-group="promo">프로모·확장 <span class="cnt">26</span></button>
         <button class="chip" data-group="popular500">인기 확장 <span class="cnt">94</span></button>
         <button class="chip" data-group="cand">재채점 후보 <span class="cnt">4</span></button>
+        <button class="chip theme-chip" type="button" data-theme="charizard">🔥 리자몽 <span class="cnt" id="thCnt_charizard"></span></button>
+        <button class="chip theme-chip" type="button" data-theme="pikachu">⚡ 피카츄 <span class="cnt" id="thCnt_pikachu"></span></button>
+        <button class="chip theme-chip" type="button" data-theme="eevee">🌿 이브이즈 <span class="cnt" id="thCnt_eevee"></span></button>
+        <button class="chip theme-chip" type="button" data-theme="mew">🔮 뮤·뮤츠 <span class="cnt" id="thCnt_mew"></span></button>
+        <button class="chip theme-chip" type="button" data-theme="trainers">🎓 트레이너즈 <span class="cnt" id="thCnt_trainers"></span></button>
       </div>
       <div class="chips" id="gradeChips">
         <button class="chip active" data-grade="all">전체 등급</button>
@@ -1107,6 +1165,12 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
 
   <!-- TAB 2: CALCULATOR -->
   <section id="tab-calc" class="hidden">
+    <div class="budget-seg calc-tabs" id="calcTabs" role="tablist" aria-label="계산기 도구">
+      <button type="button" class="active" data-ctab="calc" role="tab" aria-selected="true">실결제 계산기</button>
+      <button type="button" data-ctab="budget" role="tab" aria-selected="false">예산 조합기</button>
+      <button type="button" data-ctab="compare" role="tab" aria-selected="false">2장 비교</button>
+    </div>
+    <div id="calcMain">
     <div class="panel">
       <h2>실결제 · 관부가세 · 차익 계산기</h2>
       <div class="desc">크림 입찰가/역산과 스니커덩크 실착지 원가를 바로 비교해요. 카드 상세의 "계산기에 이 카드 넣기"로 값이 자동 입력됩니다.</div>
@@ -1151,6 +1215,45 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
       </div>
       <div class="result-box" id="revOut"></div>
     </div>
+    </div>
+
+    <div class="panel hidden" id="calcBudget">
+      <h2>예산 조합기</h2>
+      <div class="desc">예산을 넣으면 지금 판본에서 추천가 이하(☆☆☆)·근접 매물 중 최대 효율 2~3장 조합을 짜 드려요.</div>
+      <div class="fgroup">
+        <label for="bgBudget">예산 (원)</label>
+        <input id="bgBudget" class="field" type="number" step="10000" inputmode="numeric" placeholder="예: 1000000">
+      </div>
+      <div class="budget-seg bg-quick" id="bgQuick" role="group" aria-label="예산 빠른 입력">
+        <button type="button" data-amt="500000">50만</button>
+        <button type="button" data-amt="1000000">100만</button>
+        <button type="button" data-amt="2000000">200만</button>
+        <button type="button" data-amt="3000000">300만</button>
+      </div>
+      <div class="result-box" id="bgOut"></div>
+      <div class="calc-note">※ 구매 비용은 크림 실결제·스니커덩크 실착지·eBay 실착지·구매입찰 중 가장 낮은 금액을 쓰고, 추천가 대비 +15%(근접 상한) 안의 카드만 담아요. 실제 결제 가능 여부는 상세 창에서 확인하세요.</div>
+    </div>
+
+    <div class="panel hidden" id="calcCompare">
+      <h2>카드 2장 맞비교</h2>
+      <div class="desc">두 카드를 골라 추천가·시세·등급·할인율·팝수를 나란히 봐요.</div>
+      <div class="fgroup">
+        <label for="cmpSearch">카드 검색 (고를 목록 줄이기)</label>
+        <input id="cmpSearch" class="field" type="search" placeholder="카드명·번호로 검색" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="grid2">
+        <div class="fgroup">
+          <label for="cmpA">카드 A</label>
+          <select id="cmpA" class="field cmp-sel"></select>
+        </div>
+        <div class="fgroup">
+          <label for="cmpB">카드 B</label>
+          <select id="cmpB" class="field cmp-sel"></select>
+        </div>
+      </div>
+      <div class="result-box" id="cmpOut"></div>
+      <div class="calc-note">※ 카드명을 누르면 상세 창이 열려요. 할인율(근접도)은 현재가 ÷ 추천가예요.</div>
+    </div>
   </section>
 
   <!-- TAB 3: MINE -->
@@ -1158,7 +1261,10 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
     <section class="panel coll-card" id="mineCollection" aria-label="내 컬렉션 시세 합계">
       <div class="coll-head">
         <div class="coll-title">내 컬렉션 시세 합계</div>
-        <button class="coll-share" id="collShareBtn" type="button" disabled>합계 공유</button>
+        <div class="coll-acts">
+          <button class="coll-share" id="collShareBtn" type="button" disabled>합계 공유</button>
+          <button class="coll-share" id="collPngBtn" type="button" disabled>이미지 공유</button>
+        </div>
       </div>
       <div class="coll-main">
         <div class="coll-num" id="collTotal">—</div>
@@ -1349,6 +1455,15 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
     <button class="menu-item" type="button" data-menu-tab="mine">관심·보유</button>
   </nav>
   <div class="menu-sep"></div>
+  <div class="menu-sec">인기 캐릭터 테마관</div>
+  <nav class="menu-nav" id="menuThemes" aria-label="인기 캐릭터 테마관">
+    <button class="menu-item menu-theme" type="button" data-menu-theme="charizard">🔥 리자몽 <span class="mt-cnt" data-th-cnt="charizard"></span></button>
+    <button class="menu-item menu-theme" type="button" data-menu-theme="pikachu">⚡ 피카츄 <span class="mt-cnt" data-th-cnt="pikachu"></span></button>
+    <button class="menu-item menu-theme" type="button" data-menu-theme="eevee">🌿 이브이즈 <span class="mt-cnt" data-th-cnt="eevee"></span></button>
+    <button class="menu-item menu-theme" type="button" data-menu-theme="mew">🔮 뮤·뮤츠 <span class="mt-cnt" data-th-cnt="mew"></span></button>
+    <button class="menu-item menu-theme" type="button" data-menu-theme="trainers">🎓 트레이너즈 <span class="mt-cnt" data-th-cnt="trainers"></span></button>
+  </nav>
+  <div class="menu-sep"></div>
   <div class="menu-sec">도구·안내</div>
   <nav class="menu-nav" aria-label="도구·안내">
     <button class="menu-item" id="menuGuideBtn" type="button"><span class="q" aria-hidden="true">?</span> 이용 가이드</button>
@@ -1356,7 +1471,7 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
     <a class="menu-item" href="https://www.youtube.com/@todaycarddrop" target="_blank" rel="noopener noreferrer">▶ 오늘의 카드 드롭</a>
     <a class="menu-item" href="https://open.kakao.com/o/sk2oZR3i" target="_blank" rel="noopener noreferrer">제휴·문의</a>
   </nav>
-  <div class="menu-foot">v34 · 시세 DB <span id="menuCardCount">521종</span><br>매일 09:00 · 21:00 자동 갱신</div>
+  <div class="menu-foot">v35 · 시세 DB <span id="menuCardCount">521종</span><br>매일 09:00 · 21:00 자동 갱신</div>
 </aside>
 
 <!-- DETAIL SHEET -->
@@ -1528,6 +1643,42 @@ function snkTradeOf(c) {
 }
 const FX_JPY_BOARD = 8.17;
 const snkTradeKrw = j => (j == null ? null : Math.round(j * FX_JPY_BOARD));
+
+/* ===== v35: 어디서 살까? 자동 최저가 판정 (상세 창 최상단 1줄 배지) ===== */
+function approxWon(d) {
+  d = Math.abs(Math.round(d));
+  if (d >= 100000) return man(d) + ' 원';
+  const r = Math.round(d / 1000) * 1000;
+  return nfmt(r > 0 ? r : d) + '원';
+}
+function bestBuyHTML(c) {
+  const ed = c.lang === 'en' ? 'en' : (c.lang === 'kr' ? 'kr' : 'jp');
+  if (ed === 'jp') {
+    const a = Number(c.askSettle) || 0, s = Number(c.snkSettle) || 0;
+    if (a && s) {
+      const d = a - s;
+      if (Math.abs(d) <= Math.max(5000, Math.min(a, s) * 0.01)) return '<div class="bestbuy muted">크림과 스니커덩크 실착지가 비슷해요</div>';
+      if (d < 0) return '<div class="bestbuy">✅ 크림이 약 ' + approxWon(-d) + ' 더 싸요</div>';
+      return '<div class="bestbuy alt">🇯🇵 스니커덩크가 약 ' + approxWon(d) + ' 더 싸요</div>';
+    }
+    if (a) return '<div class="bestbuy muted">크림 판매 실결제 ' + won(a) + ' · 스니커덩크 호가 없음</div>';
+    if (s) return '<div class="bestbuy muted">🇯🇵 스니커덩크 실착지 ' + won(s) + ' · 크림 판매 호가 없음</div>';
+    return '';
+  }
+  if (ed === 'en') {
+    const a = Number(c.askSettle) || 0, e = Number(c.ebayLandedKrw) || 0;
+    if (a && e) {
+      const d = a - e;
+      if (Math.abs(d) <= Math.max(5000, Math.min(a, e) * 0.01)) return '<div class="bestbuy muted">크림과 eBay 실착지가 비슷해요</div>';
+      if (d < 0) return '<div class="bestbuy">✅ 크림이 약 ' + approxWon(-d) + ' 더 싸요</div>';
+      return '<div class="bestbuy alt">🇺🇸 eBay가 약 ' + approxWon(d) + ' 더 싸요</div>';
+    }
+    if (a) return '<div class="bestbuy muted">크림 판매 실결제 ' + won(a) + ' · eBay 매물 없음</div>';
+    if (e) return '<div class="bestbuy muted">🇺🇸 eBay 실착지 ' + won(e) + ' · 크림 판매 호가 없음</div>';
+    return '';
+  }
+  return '';
+}
 const rowMain = c => {
   if (c.rec != null) return { txt: man(c.rec), lbl: '추천' };
   if (c.askSettle) return { txt: man(c.askSettle), lbl: '판매' };
@@ -1578,6 +1729,7 @@ function renderHero() {
   document.getElementById('statBuy').textContent = buy;
   document.getElementById('statNear').textContent = near;
   document.getElementById('statStar').textContent = star;
+  renderThemeChips();
 }
 
 /* v27: 예산별 빠른 필터 — 크림 최저 판매 실결제(askSettle) 우선, 없으면 추천 매입가(rec). 둘 다 없으면 예산 필터에서만 제외. */
@@ -1598,7 +1750,82 @@ function budgetMatch(c, b) {
 }
 const PAGE_SIZE = 20;
 let boardSig = null;
-const state = { group: 'all', grade: 'all', tier: 'all', budget: 'all', recOnly: false, sort: 'rank', limit: PAGE_SIZE };
+const state = { group: 'all', grade: 'all', tier: 'all', budget: 'all', recOnly: false, sort: 'rank', limit: PAGE_SIZE, theme: null };
+
+/* ===== v35: 인기 캐릭터 테마관 (이름 키워드 매칭) ===== */
+const THEMES = [
+  { id:'charizard', label:'리자몽', emoji:'🔥', kw:['리자몽','charizard'] },
+  { id:'pikachu', label:'피카츄', emoji:'⚡', kw:['피카츄','pikachu'] },
+  { id:'eevee', label:'이브이즈', emoji:'🌿', kw:['이브이','샤미드','쥬피썬더','부스터','에브이','블래키','리피아','글레이시아','님피아','eevee','vaporeon','jolteon','flareon','espeon','umbreon','leafeon','glaceon','sylveon'] },
+  { id:'mew', label:'뮤·뮤츠', emoji:'🔮', kw:['뮤츠','뮤','mew','mewtwo'], drop:['뮤지엄'] },
+  { id:'trainers', label:'트레이너즈', emoji:'🎓', group:'trainers' }
+];
+const THEME_BY_ID = {};
+THEMES.forEach(function (t) { THEME_BY_ID[t.id] = t; });
+function themeMatch(c, id) {
+  const t = THEME_BY_ID[id];
+  if (!t) return true;
+  if (t.group) return c.group === t.group;
+  let n = String(c.name || '').toLowerCase();
+  if (t.drop) t.drop.forEach(function (d) { n = n.split(d).join(''); });
+  for (let i = 0; i < t.kw.length; i++) { if (n.indexOf(t.kw[i]) !== -1) return true; }
+  return false;
+}
+function themeCountsFor(list, id) {
+  let n = 0;
+  for (let i = 0; i < list.length; i++) { if (themeMatch(list[i], id)) n++; }
+  return n;
+}
+function renderThemeChips() {
+  const cached = {};
+  ['jp', 'kr', 'en'].forEach(function (ed) {
+    const raw = ED_CACHE[ed];
+    if (raw && Array.isArray(raw.cards)) cached[ed] = raw.cards;
+  });
+  if (DATA_STATE === 'ready' && CARDS.length) cached[EDITION] = CARDS;
+  THEMES.forEach(function (t) {
+    const n = DATA_STATE === 'ready' ? themeCountsFor(CARDS, t.id) : null;
+    const el = document.getElementById('thCnt_' + t.id);
+    if (el) el.textContent = n == null ? '' : String(n);
+    document.querySelectorAll('[data-th-cnt="' + t.id + '"]').forEach(function (m) {
+      const parts = [];
+      ['jp', 'kr', 'en'].forEach(function (ed) {
+        if (cached[ed]) parts.push(ed.toUpperCase() + ' ' + themeCountsFor(cached[ed], t.id));
+      });
+      m.textContent = parts.length ? parts.join(' · ') : (n == null ? '' : n + '종');
+    });
+  });
+  const mt = document.querySelectorAll('#menuThemes .menu-theme');
+  if (mt && mt.forEach) mt.forEach(function (b) { b.classList.toggle('active', b.dataset.menuTheme === state.theme); });
+}
+function syncThemeChips() {
+  const box = document.getElementById('groupChips');
+  if (!box) return;
+  box.querySelectorAll('.chip').forEach(function (x) {
+    if (x.dataset.theme) x.classList.toggle('active', x.dataset.theme === state.theme);
+    else if (x.dataset.group) x.classList.toggle('active', !state.theme && x.dataset.group === state.group);
+  });
+}
+function setThemeFilter(id) {
+  if (!THEME_BY_ID[id]) return;
+  state.theme = (state.theme === id) ? null : id;
+  state.group = 'all';
+  state.limit = PAGE_SIZE;
+  syncThemeChips();
+  renderBoard();
+  renderThemeChips();
+}
+function applyThemeFromMenu(id) {
+  if (!THEME_BY_ID[id]) return;
+  if (ui.view !== 'board') switchTab('board');
+  state.theme = id;
+  state.group = 'all';
+  state.limit = PAGE_SIZE;
+  syncThemeChips();
+  renderBoard();
+  renderThemeChips();
+  try { const c = document.querySelector('#tab-board .controls'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
 
 function cmpCards(a, b) {
   if (state.sort === 'prox') {
@@ -1710,6 +1937,7 @@ function renderBoard() {
   if (DATA_STATE !== 'ready') { renderDataState(); return; }
   const q = norm(document.getElementById('searchInput').value);
   const list = CARDS.filter(c => {
+    if (state.theme && !themeMatch(c, state.theme)) return false;
     if (state.group !== 'all' && c.group !== state.group) return false;
     if (state.grade !== 'all' && c.gradeGroup !== state.grade) return false;
     if (state.tier !== 'all' && c.tier !== state.tier) return false;
@@ -1720,7 +1948,8 @@ function renderBoard() {
   }).sort(cmpCards);
 
   const rc = document.getElementById('resultCount');
-  if (rc) rc.textContent = list.length + '종 / 전체 ' + CARDS.length + '종';
+  const themeOn = state.theme ? THEME_BY_ID[state.theme] : null;
+  if (rc) rc.textContent = (themeOn ? themeOn.label + ' ' : '') + list.length + '종 / 전체 ' + CARDS.length + '종';
 
   // 검색어·필터·정렬이 바뀔 때만 첫 페이지(30종)로 되돌림 (더 보기 클릭은 유지)
   const sig = boardSigNow();
@@ -1757,7 +1986,7 @@ function renderBoard() {
 /* =====================  v6: 목록 30종 페이지네이션  ===================== */
 function boardSigNow() {
   const inp = document.getElementById('searchInput');
-  return [inp ? inp.value : '', state.group, state.grade, state.tier, state.budget, state.recOnly, state.sort].join('|');
+  return [inp ? inp.value : '', state.group, state.grade, state.tier, state.budget, state.recOnly, state.sort, state.theme || ''].join('|');
 }
 function renderBoardMore(shown, total) {
   const row = document.getElementById('boardMore');
@@ -1845,6 +2074,205 @@ function collShare() {
   } catch (e) {}
   fallback();
 }
+/* ===== v35: 내 컬렉션 수익률 PNG 공유 이미지 (1080×1350) ===== */
+function canvasRoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function canvasFitFont(ctx, text, maxW, startPx, weight, family) {
+  let px = startPx;
+  while (px > 24) {
+    ctx.font = weight + ' ' + px + 'px ' + family;
+    if (ctx.measureText(text).width <= maxW) break;
+    px -= 2;
+  }
+  ctx.font = weight + ' ' + px + 'px ' + family;
+  return px;
+}
+function canvasEllipsis(ctx, text, maxW) {
+  let t = String(text || '');
+  if (ctx.measureText(t).width <= maxW) return t;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function buildCollectionCanvas() {
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const FAM = '"Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", system-ui, sans-serif';
+  const s = collStats();
+  const owned = CARDS.filter(function (c) { return isOwned(c.kid); }).map(function (c) {
+    const a = Number(c.askSettle), r = Number(c.rec);
+    const price = (isFinite(a) && a > 0) ? a : ((isFinite(r) && r > 0) ? r : 0);
+    return { c: c, price: price, buy: getBuyPrice(c.kid) || 0 };
+  }).sort(function (x, y) { return y.price - x.price; });
+  const totalBuy = owned.reduce(function (sum, x) { return sum + x.buy; }, 0);
+  /* 손익·수익률은 매입가를 입력한 카드만으로 계산한다 (미입력 카드는 제외) */
+  const bought = owned.filter(function (x) { return x.buy > 0; });
+  const profit = bought.reduce(function (sum, x) { return sum + (x.price - x.buy); }, 0);
+  const pct = totalBuy > 0 ? (profit / totalBuy * 100) : 0;
+
+  ctx.fillStyle = '#F6F7F9';
+  ctx.fillRect(0, 0, W, H);
+
+  const hg = ctx.createLinearGradient(0, 0, W, 470);
+  hg.addColorStop(0, '#121722'); hg.addColorStop(0.55, '#1A2233'); hg.addColorStop(1, '#1C2434');
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, 0, W, 470);
+  let rg = ctx.createRadialGradient(900, 80, 10, 900, 80, 420);
+  rg.addColorStop(0, 'rgba(62,130,246,0.34)'); rg.addColorStop(1, 'rgba(62,130,246,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 470);
+  rg = ctx.createRadialGradient(120, 430, 10, 120, 430, 360);
+  rg.addColorStop(0, 'rgba(20,184,166,0.24)'); rg.addColorStop(1, 'rgba(20,184,166,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 470);
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,255,255,0.78)';
+  ctx.font = '700 30px ' + FAM;
+  ctx.fillText('한·일 포카 시세표', 72, 104);
+  const edLabel = EDITION === 'kr' ? 'KR 한글판' : (EDITION === 'en' ? 'EN 북미판' : 'JP 일반');
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  ctx.font = '700 26px ' + FAM;
+  ctx.fillText(edLabel, W - 72, 102);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,255,255,0.78)';
+  ctx.font = '700 40px ' + FAM;
+  ctx.fillText('내 포카 컬렉션', 72, 204);
+
+  const amtTxt = nfmt(s.askTotal) + '원';
+  ctx.fillStyle = '#FFFFFF';
+  canvasFitFont(ctx, amtTxt, 936, 96, '800', FAM);
+  ctx.fillText(amtTxt, 72, 320);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  ctx.font = '600 30px ' + FAM;
+  ctx.fillText('보유 ' + s.count + '종 · 추천 매입가 합계 ' + nfmt(s.recTotal) + '원', 72, 392);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.font = '500 22px ' + FAM;
+  ctx.fillText('크림 최저 판매 실결제 기준' + (s.missAsk ? ' · 실결제 미등록 ' + s.missAsk + '종은 추천가 기준' : ''), 72, 432);
+
+  const bx = 56, by = 500, bw = 968, bh = 660;
+  ctx.save();
+  ctx.shadowColor = 'rgba(17,18,20,0.10)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+  ctx.fillStyle = '#FFFFFF';
+  canvasRoundRect(ctx, bx, by, bw, bh, 40);
+  ctx.fill();
+  ctx.restore();
+
+  let y = by + 78;
+  if (totalBuy > 0) {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#6B7078';
+    ctx.font = '700 28px ' + FAM;
+    ctx.fillText('내 매입가 합계', bx + 56, y);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#111214';
+    ctx.font = '800 34px ' + FAM;
+    ctx.fillText(nfmt(totalBuy) + '원', bx + bw - 56, y + 2);
+    ctx.textAlign = 'left';
+    y += 80;
+    ctx.fillStyle = '#6B7078';
+    ctx.font = '700 28px ' + FAM;
+    ctx.fillText('평가 손익 · 수익률' + (bought.length < owned.length ? ' (매입가 입력 ' + bought.length + '종)' : ''), bx + 56, y);
+    const pos = profit >= 0;
+    const pTxt = (pos ? '+' : '−') + nfmt(Math.abs(Math.round(profit))) + '원 (' + (pos ? '+' : '−') + Math.abs(pct).toFixed(1) + '%)';
+    ctx.textAlign = 'right';
+    ctx.fillStyle = pos ? '#147A4B' : '#C82828';
+    canvasFitFont(ctx, pTxt, 560, 40, '800', FAM);
+    ctx.fillText(pTxt, bx + bw - 56, y + 4);
+    ctx.textAlign = 'left';
+  } else {
+    ctx.fillStyle = '#6B7078';
+    ctx.font = '700 30px ' + FAM;
+    ctx.fillText('매입가를 입력하면 손익·수익률이 표시돼요', bx + 56, y + 4);
+  }
+  y += 56;
+  ctx.fillStyle = '#F1F3F6';
+  ctx.fillRect(bx + 56, y, bw - 112, 2);
+  y += 66;
+  ctx.fillStyle = '#6B7078';
+  ctx.font = '800 28px ' + FAM;
+  ctx.fillText('대표 카드 TOP ' + Math.min(3, owned.length), bx + 56, y);
+  y += 38;
+  owned.slice(0, 3).forEach(function (x, i) {
+    const cy = y + i * 96;
+    ctx.fillStyle = '#111214';
+    canvasRoundRect(ctx, bx + 56, cy, 56, 56, 28); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 28px ' + FAM;
+    ctx.textAlign = 'center';
+    ctx.fillText(String(i + 1), bx + 84, cy + 38);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#111214';
+    ctx.font = '700 31px ' + FAM;
+    ctx.fillText(canvasEllipsis(ctx, x.c.name, 590), bx + 132, cy + 29);
+    ctx.fillStyle = '#9AA0A8';
+    ctx.font = '500 22px ' + FAM;
+    ctx.fillText(canvasEllipsis(ctx, x.c.code || '', 590), bx + 132, cy + 58);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#111214';
+    ctx.font = '800 30px ' + FAM;
+    ctx.fillText(x.price ? nfmt(x.price) + '원' : '—', bx + bw - 56, cy + 38);
+    ctx.textAlign = 'left';
+  });
+  if (!owned.length) {
+    ctx.fillStyle = '#9AA0A8';
+    ctx.font = '600 30px ' + FAM;
+    ctx.fillText('보유 체크한 카드가 없어요', bx + 56, y + 60);
+  }
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#6B7078';
+  ctx.font = '800 32px ' + FAM;
+  ctx.fillText('card-price-board.todaycarddrop.workers.dev', W / 2, 1250);
+  ctx.fillStyle = '#9AA0A8';
+  ctx.font = '600 24px ' + FAM;
+  ctx.fillText('오늘의 카드 드롭 · 한·일 포카 시세표', W / 2, 1296);
+  ctx.textAlign = 'left';
+  return cv;
+}
+function downloadBlobFile(blob, name, okMsg) {
+  try {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    showToast(okMsg || '파일을 저장했어요');
+  } catch (e) { showToast('파일을 저장하지 못했어요.'); }
+}
+function collImageShare() {
+  const s = collStats();
+  if (!s.count) { showToast('보유 체크한 카드가 없어요.'); return; }
+  let canvas;
+  try { canvas = buildCollectionCanvas(); } catch (e) { showToast('이미지를 만들지 못했어요.'); return; }
+  const fname = 'my_collection_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.png';
+  function send(blob) {
+    if (!blob) { showToast('이미지를 만들지 못했어요.'); return; }
+    let shared = false;
+    try {
+      const file = (typeof File === 'function') ? new File([blob], fname, { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        const res = navigator.share({ files: [file], title: '내 포카 컬렉션', text: '내 포카 컬렉션 · 한·일 포카 시세표' });
+        if (res && res.then) { shared = true; res.then(function () {}, function (err) { if (!(err && err.name === 'AbortError')) downloadBlobFile(blob, fname, '컬렉션 이미지를 저장했어요'); }); }
+        else shared = true;
+      }
+    } catch (e) {}
+    if (!shared) downloadBlobFile(blob, fname, '컬렉션 이미지를 저장했어요');
+  }
+  if (canvas.toBlob) canvas.toBlob(send, 'image/png');
+  else send(null);
+}
 function renderMineCollection() {
   const numEl = document.getElementById('collTotal');
   if (!numEl) return;
@@ -1852,10 +2280,12 @@ function renderMineCollection() {
   const recEl = document.getElementById('collRec');
   const noteEl = document.getElementById('collNote');
   const btn = document.getElementById('collShareBtn');
+  const pngBtn = document.getElementById('collPngBtn');
   if (DATA_STATE !== 'ready') {
     numEl.textContent = '—'; cntEl.textContent = '보유 0종'; recEl.textContent = '—';
     noteEl.textContent = DATA_STATE === 'error' ? '카드 데이터를 불러오지 못했어요.' : '카드 데이터를 불러오는 중이에요.';
     if (btn) btn.disabled = true;
+    if (pngBtn) pngBtn.disabled = true;
     return;
   }
   const s = collStats();
@@ -1870,6 +2300,7 @@ function renderMineCollection() {
   recEl.textContent = s.count && s.recTotal ? nfmt(s.recTotal) + '원' : '—';
   noteEl.textContent = note;
   if (btn) btn.disabled = !s.count;
+  if (pngBtn) pngBtn.disabled = !s.count;
 }
 
 function renderMine() {
@@ -2311,7 +2742,7 @@ function setTabRaw(tab) {
   document.getElementById('tab-mine').classList.toggle('hidden', tab !== 'mine');
   SS.set('active_tab', tab);
   if (tab === 'mine') renderMine();
-  if (tab === 'calc') renderCalc();
+  if (tab === 'calc') { renderCalc(); try { renderCalcTools(); } catch (e) {} }
   if (tab === 'raffles') { if (RAFFLES_STATE === 'idle') loadRaffles(); else renderRaffles(); }
 }
 function showTcgSection(v) {
@@ -2452,6 +2883,7 @@ function showSheet(kid) {
   }
 
   document.getElementById('sheetBody').innerHTML = `
+    ${bestBuyHTML(c)}
     <div class="sheet-photo">
       <a href="${esc(thumbSrc(c))}" target="_blank" rel="noopener" title="원본 이미지 크게 보기">
         <img class="sheet-img" src="${esc(thumbSrc(c))}" alt="${esc(c.name)}" width="156" height="217">
@@ -2488,6 +2920,7 @@ function showSheet(kid) {
       ${tiles.join('')}
     </div>
     <div class="snk-note">실착지 = 스니커덩크 최저호가 + 배송비 ¥2,500 · 수수료 3.5% · 부가세 10%를 포함해 한국까지 받을 때 내는 최종 총액이에요(1JPY = 8.17원 기준). 스니커덩크 최근 체결가는 PSA 10 최근 체결가(엔)와 그 엔화 금액을 관부가세 없이 원화로 단순 환산한 금액이에요.</div>
+    <div id="xedSec"></div>
     ${scoreHTML}
     <div class="sec-title">바로가기</div>
     <div class="link-row">
@@ -2515,6 +2948,7 @@ function showSheet(kid) {
   document.getElementById('overlay').classList.add('open');
   ui.sheetKid = kid;
   bindImgFallback(document.getElementById('sheetBody'));
+  xedShow(kid);
   document.getElementById('sheetStarBtn').onclick = () => { toggleStar(kid); showSheet(kid); };
   document.getElementById('sheetOwnBtn').onclick = () => { toggleOwned(kid); showSheet(kid); };
   document.getElementById('sheetBuy').addEventListener('change', e => setBuyPrice(kid, e.target.value));
@@ -2571,6 +3005,7 @@ function showEditionSheet(c) {
     ? 'eBay 실착지 = (BIN가 + 미국 배송비) + $200 초과 시 부가세 10% → ×1.01(해외결제 수수료) → 원화(1USD = ' + (ED_FX_USD ? (Math.round(ED_FX_USD * 100) / 100) : '—') + '원). 크림 실결제 = 최저 판매입찰 × 1.03 + 3,000원.'
     : '크림 실결제 = 최저 판매입찰 × 1.03 + 3,000원(수수료 3% + 배송 3,000원). 추천가는 크림 최근 일반 체결가 기준이에요.';
   document.getElementById('sheetBody').innerHTML = `
+    ${bestBuyHTML(c)}
     <div class="sheet-photo">
       <a href="${esc(thumbSrc(c))}" target="_blank" rel="noopener" title="원본 이미지 크게 보기">
         <img class="sheet-img" src="${esc(thumbSrc(c))}" alt="${esc(c.name)}" width="156" height="217">
@@ -2602,6 +3037,7 @@ function showEditionSheet(c) {
     <div class="sec-title">시세 비교</div>
     <div class="s-grid">${tiles.join('')}</div>
     <div class="snk-note">${esc(note)}</div>
+    <div id="xedSec"></div>
     <div class="sec-title">바로가기</div>
     <div class="link-row">
       <a class="btn soft" href="${esc(kUrl)}" target="_blank" rel="noopener noreferrer">크림 보기</a>
@@ -2625,6 +3061,7 @@ function showEditionSheet(c) {
   document.getElementById('overlay').classList.add('open');
   ui.sheetKid = c.kid;
   bindImgFallback(document.getElementById('sheetBody'));
+  xedShow(c.kid);
   document.getElementById('sheetStarBtn').onclick = () => { toggleStar(c.kid); showSheet(c.kid); };
   document.getElementById('sheetOwnBtn').onclick = () => { toggleOwned(c.kid); showSheet(c.kid); };
   document.getElementById('sheetBuy').addEventListener('change', e => setBuyPrice(c.kid, e.target.value));
@@ -2634,6 +3071,11 @@ function showEditionSheet(c) {
 
 document.getElementById('overlay').addEventListener('click', e => {
   if (e.target && e.target.id === 'overlay') closeSheet(true);
+});
+document.getElementById('sheetBody').addEventListener('click', function (e) {
+  const b = e.target && e.target.closest ? e.target.closest('[data-xed-go]') : null;
+  if (!b) return;
+  xedGo(b.getAttribute('data-xed-go'), b.getAttribute('data-xed-kid'));
 });
 
 function renderCalc() {
@@ -2671,6 +3113,165 @@ function renderCalc() {
     <div class="rline big"><span class="k">입력할 판매·구매 입찰가</span><span class="v">${revBid ? won(revBid) : '—'}</span></div>
     <div class="rline"><span class="k">실제 결제 예상액</span><span class="v">${revBid ? won(revBid * 1.03 + 3000) : '—'}</span></div>
   `;
+}
+
+/* ===== v35: 계산기 탭 서브 도구 — 예산 조합기 · 카드 2장 맞비교 ===== */
+let CALC_TAB = 'calc';
+function renderCalcTools() {
+  renderBudget();
+  const cmp = document.getElementById('calcCompare');
+  if (cmp && !cmp.classList.contains('hidden')) renderCompareOptions();
+}
+function setCalcTab(tab) {
+  if (tab !== 'calc' && tab !== 'budget' && tab !== 'compare') tab = 'calc';
+  CALC_TAB = tab;
+  const map = { calc: 'calcMain', budget: 'calcBudget', compare: 'calcCompare' };
+  Object.keys(map).forEach(function (k) { const el = document.getElementById(map[k]); if (el) el.classList.toggle('hidden', k !== tab); });
+  const box = document.getElementById('calcTabs');
+  if (box) box.querySelectorAll('button').forEach(function (b) { const on = b.dataset.ctab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  if (tab === 'budget') renderBudget();
+  if (tab === 'compare') renderCompareOptions();
+}
+function buyCostOf(c) {
+  /* 실제로 살 수 있는 판매 호가(크림 실결제·스니커덩크 실착지·eBay 실착지) 중 가장 낮은 금액.
+     판매 호가가 없을 때만 구매입찰을 쓰되, 추천가의 절반 미만인 싼 입찰은 제외한다. */
+  const vals = [Number(c.askSettle) || 0, Number(c.snkSettle) || 0, Number(c.ebayLandedKrw) || 0].filter(function (v) { return v > 0; });
+  if (vals.length) return Math.min.apply(null, vals);
+  const b = Number(c.bid) || 0, r = Number(c.rec) || 0;
+  if (b > 0 && r > 0 && b >= r * 0.5) return b;
+  return 0;
+}
+function budgetPool() {
+  const out = [];
+  CARDS.forEach(function (c) {
+    if (c.rec == null) return;
+    const rec = Number(c.rec) || 0; if (!rec) return;
+    const cost = buyCostOf(c); if (!cost) return;
+    const rate = (rec - cost) / rec;
+    if (rate < -0.15) return;
+    out.push({ c: c, cost: cost, rec: rec, save: rec - cost, rate: rate });
+  });
+  out.sort(function (a, b) { return (b.rate - a.rate) || (b.save - a.save); });
+  return out;
+}
+function bestCombos(pool, budget) {
+  const cand = pool.filter(function (x) { return x.cost <= budget; }).slice(0, 50);
+  const n = cand.length;
+  let best2 = null, best3 = null;
+  for (let i = 0; i < n; i++) {
+    const a = cand[i];
+    for (let j = i + 1; j < n; j++) {
+      const b = cand[j]; const s2 = a.cost + b.cost;
+      if (s2 > budget) continue;
+      const sc2 = a.save + b.save;
+      if (!best2 || sc2 > best2.save) best2 = { items: [a, b], cost: s2, rec: a.rec + b.rec, save: sc2 };
+      for (let k = j + 1; k < n; k++) {
+        const c3 = cand[k]; const s3 = s2 + c3.cost;
+        if (s3 > budget) continue;
+        const sc3 = sc2 + c3.save;
+        if (!best3 || sc3 > best3.save) best3 = { items: [a, b, c3], cost: s3, rec: a.rec + b.rec + c3.rec, save: sc3 };
+      }
+    }
+  }
+  const list = [];
+  if (best2) list.push(best2);
+  if (best3) list.push(best3);
+  list.sort(function (x, y) { return y.save - x.save; });
+  return list;
+}
+function bgComboHTML(cb, idx, budget) {
+  const avg = cb.rec ? (cb.save / cb.rec * 100) : 0;
+  let h = '<div class="bg-combo"><div class="bg-combo-head"><span class="bg-combo-t">' + (idx === 0 ? '추천 조합' : '대안 조합') + ' · ' + cb.items.length + '장</span><span class="bg-combo-save">약 ' + nfmt(Math.round(cb.save)) + '원 절약</span></div>';
+  cb.items.forEach(function (it) {
+    const tag = it.save >= 0 ? '☆☆☆' : '근접 +' + Math.round(-it.rate * 100) + '%';
+    h += '<button type="button" class="bg-item" data-bg-kid="' + esc(String(it.c.kid)) + '"><span class="bg-item-n">' + esc(it.c.name) + '</span><span class="bg-item-p">' + nfmt(it.cost) + '원</span><span class="pill ' + (it.save >= 0 ? 'buy' : 'near') + '">' + tag + '</span></button>';
+  });
+  h += '<div class="bg-total"><span>총 구매 비용 <b>' + nfmt(cb.cost) + '원</b></span><span>추천가 합계 ' + nfmt(cb.rec) + '원</span></div>';
+  h += '<div class="bg-total2">예산의 ' + Math.round(cb.cost / budget * 100) + '% 사용 · 추천가 대비 평균 ' + (avg >= 0 ? '−' : '+') + Math.abs(avg).toFixed(1) + '%</div></div>';
+  return h;
+}
+function renderBudget() {
+  const inp = document.getElementById('bgBudget'), out = document.getElementById('bgOut');
+  if (!inp || !out) return;
+  if (DATA_STATE !== 'ready') { out.innerHTML = '<div class="rline"><span class="k">카드 데이터</span><span class="v">불러오는 중…</span></div>'; return; }
+  const budget = Math.max(0, Math.floor(Number(inp.value) || 0));
+  const pool = budgetPool();
+  if (!budget) {
+    out.innerHTML = '<div class="rline"><span class="k">지금 판본에서 조합 가능한 매물</span><span class="v">' + pool.length + '종</span></div><div class="bg-hint">예산을 입력하면 추천가 이하(☆☆☆)·근접 매물 중 2~3장 조합을 자동으로 짜 드려요.</div>';
+    return;
+  }
+  const combos = bestCombos(pool, budget);
+  if (!combos.length) {
+    const single = pool.filter(function (x) { return x.cost <= budget; })[0];
+    if (single) {
+      out.innerHTML = '<div class="rline big"><span class="k">예산</span><span class="v">' + nfmt(budget) + '원</span></div><div class="bg-hint">2장 이상 조합은 예산을 넘어요. 이 예산에서 가장 좋은 1장을 골라 봤어요.</div>' +
+        '<div class="bg-combo"><div class="bg-combo-head"><span class="bg-combo-t">추천 1장</span><span class="bg-combo-save">약 ' + nfmt(Math.round(single.save)) + '원 절약</span></div>' +
+        '<button type="button" class="bg-item" data-bg-kid="' + esc(String(single.c.kid)) + '"><span class="bg-item-n">' + esc(single.c.name) + '</span><span class="bg-item-p">' + nfmt(single.cost) + '원</span><span class="pill buy">☆☆☆</span></button></div>';
+    } else {
+      out.innerHTML = '<div class="rline big"><span class="k">예산</span><span class="v">' + nfmt(budget) + '원</span></div><div class="bg-hint">' + nfmt(budget) + '원 예산에 맞는 추천·근접 매물이 없어요. 예산을 조금 늘려 보세요.</div>';
+    }
+    return;
+  }
+  let h = '<div class="rline big"><span class="k">예산</span><span class="v">' + nfmt(budget) + '원</span></div>';
+  combos.slice(0, 2).forEach(function (cb, i) { h += bgComboHTML(cb, i, budget); });
+  out.innerHTML = h;
+}
+function renderCompareOptions() {
+  const a = document.getElementById('cmpA'), b = document.getElementById('cmpB');
+  if (!a || !b) return;
+  if (DATA_STATE !== 'ready') {
+    a.innerHTML = '<option value="">불러오는 중…</option>'; b.innerHTML = a.innerHTML; return;
+  }
+  const qEl = document.getElementById('cmpSearch');
+  const q = norm(qEl ? qEl.value : '');
+  const list = CARDS.filter(function (c) { return !q || hay(c).indexOf(q) !== -1; }).slice().sort(function (x, y) {
+    const gx = GROUP_ORDER[x.group] != null ? GROUP_ORDER[x.group] : 99, gy = GROUP_ORDER[y.group] != null ? GROUP_ORDER[y.group] : 99;
+    return (gx - gy) || ((x.ord || 0) - (y.ord || 0));
+  });
+  const curA = a.value, curB = b.value;
+  const html = '<option value="">' + (q ? '검색 결과 ' + list.length + '종' : '카드 선택 (' + CARDS.length + '종)') + '</option>' +
+    list.map(function (c) { return '<option value="' + esc(String(c.kid)) + '">' + esc(c.name + ' · ' + c.code) + '</option>'; }).join('');
+  a.innerHTML = html; b.innerHTML = html;
+  if (curA && list.some(function (c) { return String(c.kid) === curA; })) a.value = curA; else a.value = '';
+  if (curB && list.some(function (c) { return String(c.kid) === curB; })) b.value = curB; else b.value = '';
+  renderCompare();
+}
+function renderCompare() {
+  const out = document.getElementById('cmpOut');
+  if (!out) return;
+  if (DATA_STATE !== 'ready') { out.innerHTML = '<div class="bg-hint">카드 데이터를 불러오는 중…</div>'; return; }
+  const a = document.getElementById('cmpA'), b = document.getElementById('cmpB');
+  const ca = CARDS.find(function (x) { return String(x.kid) === (a ? a.value : ''); });
+  const cb = CARDS.find(function (x) { return String(x.kid) === (b ? b.value : ''); });
+  if (!ca || !cb) {
+    out.innerHTML = '<div class="bg-hint">' + (ca || cb ? '나머지 한 장도 골라 주세요.' : '두 카드를 고르면 추천가·시세·등급·할인율·팝수를 나란히 비교해요.') + '</div>';
+    return;
+  }
+  function diffTxt(c) {
+    const p = proxOf(c);
+    if (p == null) return '—';
+    if (p <= 100) return p.toFixed(1) + '% (추천가 이하)';
+    if (p <= 115) return p.toFixed(1) + '% (근접)';
+    return p.toFixed(1) + '%';
+  }
+  function recTxt(c) { return c.rec != null ? won(c.rec) : '—'; }
+  function headCell(c) {
+    return '<button type="button" class="cmp-name" data-cmp-kid="' + esc(String(c.kid)) + '">' + esc(c.name) + '</button><div class="cmp-code">' + esc(c.code || '') + '</div>';
+  }
+  const rows = [];
+  rows.push('<div class="cmp-row cmp-head"><span class="k"></span><span class="v">' + headCell(ca) + '</span><span class="v">' + headCell(cb) + '</span></div>');
+  function row(k, va, vb, cls) { rows.push('<div class="cmp-row ' + (cls || '') + '"><span class="k">' + k + '</span><span class="v">' + va + '</span><span class="v">' + vb + '</span></div>'); }
+  row('추천가', recTxt(ca), recTxt(cb), 'big');
+  row('유동성 등급', ca.tier ? ca.tier + '급 (' + ca.tierPct + '%)' : '—', cb.tier ? cb.tier + '급 (' + cb.tierPct + '%)' : '—');
+  row('할인율 (현재가÷추천가)', diffTxt(ca), diffTxt(cb));
+  row('크림 판매 실결제', ca.askSettle ? won(ca.askSettle) : '—', cb.askSettle ? won(cb.askSettle) : '—');
+  row('크림 최근 체결', ca.rn ? won(ca.rn) + (ca.rd ? ' (' + esc(ca.rd) + ')' : '') : '—', cb.rn ? won(cb.rn) + (cb.rd ? ' (' + esc(cb.rd) + ')' : '') : '—');
+  row('크림 최고 구매입찰', ca.bid ? won(ca.bid) : '—', cb.bid ? won(cb.bid) : '—');
+  if (EDITION === 'jp') row('스니커덩크 실착지', ca.snkSettle ? won(ca.snkSettle) : '—', cb.snkSettle ? won(cb.snkSettle) : '—');
+  if (EDITION === 'en') row('eBay 실착지', ca.ebayLandedKrw ? won(ca.ebayLandedKrw) : '—', cb.ebayLandedKrw ? won(cb.ebayLandedKrw) : '—');
+  row('PSA 10 Pop', ca.pop ? nfmt(ca.pop) + '장' : '—', cb.pop ? nfmt(cb.pop) + '장' : '—');
+  row('등급', esc(ca.grade || '—'), esc(cb.grade || '—'));
+  out.innerHTML = rows.join('');
 }
 
 /* =====================  전 세계 포켓몬 카드 사전 검색  ===================== */
@@ -2998,7 +3599,19 @@ function applyEdition(ed, data) {
   setLangCounts(ED_COUNTS);
   renderAll();
   renderCalc();
+  try { renderCalcTools(); } catch (e) {}
   initHistoryOnce();
+  if (XED_PENDING.ed === ed) {
+    const pk = XED_PENDING.kid;
+    XED_PENDING.ed = null; XED_PENDING.kid = null;
+    if (CARDS.some(function (x) { return String(x.kid) === String(pk); })) {
+      ui.sheetUnder = ui.sheetUnder || 'board';
+      ui.view = 'sheet';
+      histReplace({ view: 'sheet', kid: pk, under: ui.sheetUnder }, boardUrl() + '?card=' + encodeURIComponent(pk));
+      showSheet(pk);
+      const sh = document.getElementById('sheet'); if (sh) sh.scrollTop = 0;
+    }
+  }
 }
 function setEdition(ed, opts) {
   if (!ED_CFG[ed]) return;
@@ -3014,11 +3627,14 @@ function setEdition(ed, opts) {
   if (g) { if (ED_GUIDE[ed]) { g.innerHTML = ED_GUIDE[ed]; g.classList.remove('hidden'); } else { g.innerHTML = ''; g.classList.add('hidden'); } }
   const lead = document.getElementById('heroMetaLead');
   if (lead) lead.textContent = heroMetaText(ed);
-  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.budget = 'all'; state.recOnly = false; state.limit = PAGE_SIZE;
+  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.budget = 'all'; state.recOnly = false; state.limit = PAGE_SIZE; state.theme = null;
   const rc = document.getElementById('recOnly'); if (rc) rc.setAttribute('aria-pressed', 'false');
   const inp = document.getElementById('searchInput'); if (inp) inp.value = '';
   if (typeof syncSearchClear === 'function') syncSearchClear();
-  document.querySelectorAll('#groupChips .chip').forEach(function (x) { x.classList.toggle('active', x.dataset.group === 'all'); });
+  document.querySelectorAll('#groupChips .chip').forEach(function (x) {
+    if (x.dataset.theme) x.classList.remove('active');
+    else x.classList.toggle('active', x.dataset.group === 'all');
+  });
   document.querySelectorAll('#gradeChips .chip').forEach(function (x) { x.classList.toggle('active', x.dataset.grade === 'all'); });
   document.querySelectorAll('#tierChips .chip').forEach(function (x) { x.classList.toggle('active', x.dataset.tier === 'all'); });
   document.querySelectorAll('#budgetChips button').forEach(function (x) { const on = (x.dataset.budget || 'all') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -3042,7 +3658,7 @@ function loadCards(ed) {
   DATA_STATE = 'loading';
   DATA_ERROR = '';
   renderDataState();
-  fetch(ED_CFG[ed].file + '?v=35')
+  fetch(ED_CFG[ed].file + '?v=36')
     .then(function (res) {
       if (!res.ok) throw new Error('데이터 응답 오류 (' + res.status + ')');
       return res.json();
@@ -3061,6 +3677,317 @@ function loadCards(ed) {
     });
 }
 
+/* =====================  v35: 한·일·북미 3판본 나란히 비교 =====================
+   - 코드 정규화(세트+번호) → 같은 kid → 이름+번호 → EN은 큐레이션 매핑 + 규칙 폴백 순으로 대조
+   - KR은 JP와 코드 체계가 같아 코드 정규화로 34/38이 바로 맞고, EN은 JP 대응을 거쳐 KR까지 이어준다. */
+const XED = { idx: null, promise: null };
+const XED_PENDING = { ed: null, kid: null };
+/* EN 카드(kid) → JP 대응(kid) — 같은 카드임을 확인한 것만. XED_EN_NONE은 JP DB에 대응 카드가 없는 카드 */
+const XED_EN_JP = {
+  '731323':'659733', '722663':'649360', '727173':'654696', '724806':'651838', '726020':'653134',
+  '723887':'650608', '725225':'725225', '727176':'654504', '729404':'658340', '809552':'647566',
+  '722658':'649355', '725775':'652868', '724365':'651551', '727152':'654497', '722923':'649512',
+  '726569':'70004', '723889':'650610', '724596':'651037', '727170':'654694', '725588':'652757',
+  '727167':'654692', '726899':'654411', '70168':'69950', '724601':'651042'
+};
+const XED_EN_NONE = {
+  '726901':1, '728788':1, '70184':1, '728971':1, '723425':1, '726900':1, '728970':1, '728969':1,
+  '70158':1, '728082':1, '1094066':1, '1094065':1, '1086054':1, '1094064':1, '724349':1, '725728':1
+};
+const XED_EN_SET_XREF = {
+  'BUS':['SM3H','SM3N'], 'PRE':['SV8A'], 'EVS':['S6A','S7R','S7D'], 'PAL':['SV2D','SV2P','SV1A'],
+  'LOR':['S11'], 'PAF':['SV4A'], 'SVP':['SVP'], 'FST':['S8','S8B'], 'SWSH':['S-P','SWSH'],
+  'HIF':['SM8B'], 'CEL':['S8A'], 'PFL':['M2'], 'SIT':['S12','S11A'], 'MEW':['SV2A'],
+  'SSP':['SV8'], 'BRS':['S9'], 'TWM':['SV6'], 'OBF':['SV3'], 'CRZ':['S12A'], 'CPA':['S2','S2A'],
+  'SHF':['S4A'], 'SWSH262':['S-P'], 'SWSH260':['S-P'], 'SWSH261':['S-P']
+};
+const XED_FAM_ALIAS = { 'SAR':{'SAR':1}, 'SA':{'SA':1}, 'AR':{'AR':1}, 'PROMO':{'PROMO':1}, 'RR':{'RR':1,'SR':1}, 'UR':{'UR':1}, 'HR':{'HR':1}, 'SR':{'SR':1}, 'VSTAR':{'VSTAR':1,'HR':1,'UR':1}, 'HOLO':{'HOLO':1}, 'SSR':{'SSR':1} };
+let XED_SP_EN = null, XED_SP_KO = null;
+const XED_KO2EN = {};
+function xedInitSpecies() {
+  if (XED_SP_EN) return;
+  const enSet = {};
+  XED_SP_KO = [];
+  Object.keys(TCG_NAME_MAP).forEach(function (k) {
+    const v = TCG_NAME_MAP[k];
+    if (!v || !v[0]) return;
+    XED_SP_KO.push(k);
+    enSet[String(v[0]).toLowerCase()] = 1;
+    XED_KO2EN[k] = String(v[0]).toLowerCase();
+  });
+  XED_SP_EN = Object.keys(enSet).sort(function (a, b) { return b.length - a.length; });
+  XED_SP_KO.sort(function (a, b) { return b.length - a.length; });
+}
+function xedSpecies(name, korean) {
+  xedInitSpecies();
+  const s = String(name || '');
+  if (korean) {
+    for (let i = 0; i < XED_SP_KO.length; i++) { if (s.indexOf(XED_SP_KO[i]) !== -1) return XED_KO2EN[XED_SP_KO[i]]; }
+    return null;
+  }
+  const low = s.toLowerCase();
+  for (let i = 0; i < XED_SP_EN.length; i++) {
+    const sp = XED_SP_EN[i];
+    let from = 0, at;
+    while ((at = low.indexOf(sp, from)) !== -1) {
+      const before = at > 0 ? low.charAt(at - 1) : '';
+      const after = low.charAt(at + sp.length);
+      if (!/[a-z]/.test(before) && !/[a-z]/.test(after)) return sp;
+      from = at + 1;
+    }
+  }
+  return null;
+}
+function xedForms(name, korean) {
+  const s = String(name || '');
+  const base = s.replace(/\([^)]*\)/g, ' ');
+  const up = base.toUpperCase();
+  const toks = {};
+  if (base.indexOf('메가') !== -1 || /(^|[^A-Z])MEGA([^A-Z]|$)/.test(up) || (korean && /(^|\s)M(?![A-Z])/.test(base))) toks.MEGA = 1;
+  if (/(^|[^A-Z])EX([^A-Z]|$)/.test(up) || /\bex\b/.test(base)) toks.EX = 1;
+  ['VMAX', 'VSTAR', 'V', 'GX', 'BREAK', 'V-UNION'].forEach(function (t) {
+    if (toks.VMAX && t === 'V') return;
+    if (toks.VSTAR && t === 'V') return;
+    if (new RegExp('(^|[^A-Z])' + t.replace('-', '\\-') + '([^A-Z]|$)').test(up)) toks[t] = 1;
+  });
+  if (toks.MEGA) {
+    if (/(^|[^A-Z])X([^A-Z]|$)/.test(up)) toks.X = 1;
+    if (/(^|[^A-Z])Y([^A-Z]|$)/.test(up)) toks.Y = 1;
+  }
+  if (up.indexOf('SPECIAL DELIVERY') !== -1) toks.SPECIAL = 1;
+  if (up.indexOf('GREY FELT') !== -1 || s.indexOf('그레이 펠트') !== -1) toks.GREYFELT = 1;
+  if (s.indexOf('뭉크') !== -1) toks.MUNK = 1;
+  return Object.keys(toks).sort().join(',');
+}
+function xedFam(grade, lang) {
+  const g = String(grade || '').trim();
+  if (lang === 'en') {
+    const m = { 'SIR':'SAR', 'Alt Art':'SA', 'IR':'AR', 'PROMO':'PROMO', 'RR':'RR', 'UR':'UR', 'HR':'HR', 'SR':'SR', 'VSTAR':'VSTAR', 'Holo':'HOLO', 'RH':'HOLO', 'SV':'SSR', 'SRV':'SSR' };
+    return m[g] || g.toUpperCase();
+  }
+  const g2 = g.replace(/\s+/g, '');
+  if (g2.indexOf('SAR') === 0) return 'SAR';
+  if (g2 === 'SA' || g2 === 'SR(SA/특일)' || g2 === 'SA/특일' || g2 === 'SR(특일)' || g2 === 'HR(SA/특일)') return 'SA';
+  if (g2.indexOf('SR') === 0) return 'SR';
+  if (g2.indexOf('UR') === 0) return 'UR';
+  if (g2.indexOf('HR') === 0) return 'HR';
+  if (g2.indexOf('SSR') === 0) return 'SSR';
+  if (g2.indexOf('CSR') === 0) return 'CSR';
+  if (g2 === 'P' || g2 === '프로모') return 'PROMO';
+  if (g2.indexOf('RR') === 0) return 'RR';
+  if (g2.indexOf('AR') === 0) return 'AR';
+  if (g2 === 'ex' || g2 === 'EX') return 'EX';
+  if (g2.indexOf('BWR') === 0) return 'BWR';
+  if (g2.indexOf('MUR') === 0) return 'MUR';
+  if (g2.indexOf('MA') === 0) return 'MA';
+  if (g2.indexOf('R') === 0) return 'HOLO';
+  return g2;
+}
+function xedEdOf(c) { return c && c.lang === 'en' ? 'en' : (c && c.lang === 'kr' ? 'kr' : 'jp'); }
+function xedCodeParts(code) {
+  let s = String(code || '').toUpperCase().trim();
+  s = s.replace(/\s*\(\d{4}\)\s*$/, '').replace(/\s*·.*$/, '').replace(/\s+/g, ' ').trim();
+  const i = s.indexOf(' ');
+  let set = i >= 0 ? s.slice(0, i) : s;
+  let num = i >= 0 ? s.slice(i + 1).replace(/\s+/g, '') : '';
+  if (!/[A-Z]/.test(set) && !num) { num = set; set = ''; }
+  num = num.replace(/\d+/g, function (d) { return d.length < 3 ? ('000' + d).slice(-3) : d; });
+  return { set: set, num: num };
+}
+function xedCodeKey(code) { const p = xedCodeParts(code); return p.set + '|' + p.num; }
+function xedBaseName(name) { return String(name || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/\s+/g, ''); }
+function xedDirect(c, toEd, I) {
+  if (!c) return null;
+  const tk = String(c.kid);
+  if (I.byKid[toEd][tk]) return I.byKid[toEd][tk];
+  const p = xedCodeParts(c.code);
+  if (p.set || p.num) {
+    const hit = I.byCode[toEd][p.set + '|' + p.num];
+    if (hit) return hit;
+  }
+  if (p.num && I.byNum[toEd][p.num]) {
+    const bn = xedBaseName(c.name);
+    const cands = I.byNum[toEd][p.num];
+    for (let i = 0; i < cands.length; i++) { if (xedBaseName(cands[i].name) === bn) return cands[i]; }
+  }
+  return null;
+}
+function xedHeurEnToJp(ec, I) {
+  const es = xedSpecies(ec.name, false);
+  if (!es) return null;
+  const ef = xedForms(ec.name, false);
+  const efam = xedFam(ec.grade, 'en');
+  const allowed = XED_FAM_ALIAS[efam] || {};
+  const p = xedCodeParts(ec.code);
+  const xr = XED_EN_SET_XREF[p.set] || [];
+  const ep = Number(ec.rec) || 0;
+  let best = null, second = null;
+  I.lists.jp.forEach(function (jc) {
+    if (xedSpecies(jc.name, true) !== es) return;
+    if (xedForms(jc.name, true) !== ef) return;
+    const jfam = xedFam(jc.grade, 'jp');
+    if (!allowed[jfam]) return;
+    const jp = xedCodeParts(jc.code);
+    const setm = xr.indexOf(jp.set) !== -1;
+    if (!setm) return;
+    const jr = Number(jc.rec) || 0;
+    if (ep && jr) { const ratio = Math.abs(ep - jr) / Math.max(ep, jr); if (ratio > 0.72) return; }
+    let sc = 10 + (jfam === efam ? 5 : 0) + 8;
+    if (p.num && jp.num === p.num) sc += 3;
+    if (ep && jr) sc += Math.max(0, 3 - Math.abs(ep - jr) / Math.max(ep, jr) * 3);
+    if (!best || sc > best.sc) { second = best; best = { c: jc, sc: sc }; }
+    else if (!second || sc > second.sc) second = { c: jc, sc: sc };
+  });
+  if (!best || best.sc < 22) return null;
+  if (second && best.sc - second.sc < 2) return null;
+  return best.c;
+}
+function xedEnToJp(ec, I) {
+  const k = String(ec.kid);
+  if (XED_EN_JP[k]) return I.byKid.jp[String(XED_EN_JP[k])] || null;
+  if (XED_EN_NONE[k]) return null;
+  return xedHeurEnToJp(ec, I);
+}
+function xedBuild() {
+  if (!ED_CACHE.jp || !ED_CACHE.kr || !ED_CACHE.en) return;
+  const I = {
+    lists: {}, byKid: { jp:{}, kr:{}, en:{} }, byCode: { jp:{}, kr:{}, en:{} }, byNum: { jp:{}, kr:{}, en:{} },
+    enToJp: {}, jpToEn: {}, enToKr: {}, krToEn: {}
+  };
+  ['jp', 'kr', 'en'].forEach(function (ed) {
+    const raw = ED_CACHE[ed];
+    const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.cards) ? raw.cards : []);
+    I.lists[ed] = arr;
+    arr.forEach(function (c) {
+      I.byKid[ed][String(c.kid)] = c;
+      const p = xedCodeParts(c.code);
+      const ck = p.set + '|' + p.num;
+      if (!I.byCode[ed][ck]) I.byCode[ed][ck] = c;
+      if (p.num) { if (!I.byNum[ed][p.num]) I.byNum[ed][p.num] = []; if (I.byNum[ed][p.num].indexOf(c) === -1) I.byNum[ed][p.num].push(c); }
+    });
+  });
+  I.lists.en.forEach(function (ec) {
+    const jc = xedEnToJp(ec, I);
+    if (!jc) return;
+    const ek = String(ec.kid), jk = String(jc.kid);
+    I.enToJp[ek] = jk;
+    if (!I.jpToEn[jk]) I.jpToEn[jk] = ek;
+    const kc = xedDirect(jc, 'kr', I);
+    if (kc) {
+      I.enToKr[ek] = String(kc.kid);
+      if (!I.krToEn[String(kc.kid)]) I.krToEn[String(kc.kid)] = ek;
+    }
+  });
+  /* JP↔KR 코드로 직접 못 닿는 EN↔KR도 JP를 거쳐 채운다 */
+  I.lists.kr.forEach(function (kc) {
+    const kk = String(kc.kid);
+    if (I.krToEn[kk]) return;
+    const jc = xedDirect(kc, 'jp', I);
+    if (jc && I.jpToEn[String(jc.kid)]) I.krToEn[kk] = I.jpToEn[String(jc.kid)];
+  });
+  XED.idx = I;
+}
+function xedEnsure() {
+  if (XED.idx) return Promise.resolve(XED.idx);
+  if (XED.promise) return XED.promise;
+  const need = ['jp', 'kr', 'en'].filter(function (ed) { return !ED_CACHE[ed]; });
+  XED.promise = Promise.all(need.map(function (ed) {
+    return fetch(ED_CFG[ed].file + '?v=36').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (d) { if (d && Array.isArray(d.cards)) ED_CACHE[ed] = d; }).catch(function () {});
+  })).then(function () {
+    XED.promise = null;
+    xedBuild();
+    try { renderThemeChips(); } catch (e) {}
+    return XED.idx;
+  });
+  return XED.promise;
+}
+function xedMatch(c, toEd) {
+  if (!c) return null;
+  const fromEd = xedEdOf(c);
+  if (fromEd === toEd) return c;
+  if (!XED.idx) return null;
+  const I = XED.idx, k = String(c.kid);
+  if (toEd === 'en') {
+    const ek = fromEd === 'jp' ? I.jpToEn[k] : I.krToEn[k];
+    return ek ? (I.byKid.en[String(ek)] || null) : null;
+  }
+  if (fromEd === 'en') {
+    const jk = I.enToJp[k];
+    if (toEd === 'jp') return jk ? (I.byKid.jp[String(jk)] || null) : xedEnToJp(c, I);
+    const kk = I.enToKr[k];
+    if (kk) return I.byKid.kr[String(kk)] || null;
+    const jc = xedMatch(c, 'jp');
+    return jc ? xedDirect(jc, 'kr', I) : null;
+  }
+  return xedDirect(c, toEd, I);
+}
+function xedNoneText(ed) {
+  if (ed === 'kr') return '한글판은 등록된 카드만 비교해요';
+  if (ed === 'en') return '북미판은 등록된 카드만 비교해요';
+  return '일본판 DB에 이 카드가 없어요';
+}
+function xedRowHTML(ed, card, curEd) {
+  const lab = ed.toUpperCase();
+  if (!card) {
+    return '<div class="xed-row xed-none"><span class="xed-ed">' + lab + '</span><div class="xed-mid"><div class="xed-name">등록된 카드 없음</div><div class="xed-sub">' + xedNoneText(ed) + '</div></div><div class="xed-price"><div class="xed-rec">—</div></div></div>';
+  }
+  const cur = ed === curEd;
+  const rec = card.rec != null ? man(card.rec) + ' 원' : '—';
+  const subs = [];
+  if (ed === 'jp') {
+    if (card.askSettle) subs.push('실결제 ' + man(card.askSettle) + ' 원');
+    if (card.snkSettle) subs.push('실착지 ' + man(card.snkSettle) + ' 원');
+  } else if (ed === 'kr') {
+    if (card.askSettle) subs.push('실결제 ' + man(card.askSettle) + ' 원');
+    if (card.rn) subs.push('체결 ' + man(card.rn) + ' 원');
+  } else {
+    if (card.askSettle) subs.push('실결제 ' + man(card.askSettle) + ' 원');
+    if (card.ebayLandedKrw) subs.push('eBay 실착지 ' + man(card.ebayLandedKrw) + ' 원');
+  }
+  const sub = subs.join(' · ') || (card.code || '');
+  const inner = '<span class="xed-ed">' + lab + '</span><div class="xed-mid"><div class="xed-name">' + esc(card.name) + '</div><div class="xed-sub">' + esc(sub) + '</div></div><div class="xed-price"><div class="xed-rec">' + rec + '</div><div class="xed-go">' + (cur ? '현재 판본' : '이 판본으로 이동 →') + '</div></div>';
+  if (cur) return '<div class="xed-row cur">' + inner + '</div>';
+  return '<button type="button" class="xed-row" data-xed-go="' + ed + '" data-xed-kid="' + esc(String(card.kid)) + '">' + inner + '</button>';
+}
+function xedSectionInner(c) {
+  const curEd = xedEdOf(c);
+  let rows = '';
+  ['jp', 'kr', 'en'].forEach(function (ed) {
+    const card = ed === curEd ? c : xedMatch(c, ed);
+    rows += xedRowHTML(ed, card, curEd);
+  });
+  return '<div class="sec-title">한·일·북미 3판본 비교</div><div class="xed-list">' + rows + '</div>' +
+    '<div class="xed-note">추천가는 판본마다 기준이 달라요(JP·KR은 크림, EN은 eBay 실착지 기준). 카드를 누르면 그 판본의 같은 카드로 이동해요.</div>';
+}
+function xedShow(kid) {
+  const c = CARDS.find(function (x) { return String(x.kid) === String(kid); });
+  const sec = document.getElementById('xedSec');
+  if (!c || !sec) return;
+  if (XED.idx) { sec.innerHTML = xedSectionInner(c); return; }
+  sec.innerHTML = '<div class="sec-title">한·일·북미 3판본 비교</div><div class="xed-load">다른 판본 시세를 불러오는 중…</div>';
+  xedEnsure().then(function () {
+    if (String(ui.sheetKid) !== String(kid)) return;
+    const cur = CARDS.find(function (x) { return String(x.kid) === String(kid); });
+    const el = document.getElementById('xedSec');
+    if (cur && el) el.innerHTML = xedSectionInner(cur);
+  });
+}
+function xedGo(ed, kid) {
+  if (!ED_CFG[ed]) return;
+  function openIt() {
+    const c = CARDS.find(function (x) { return String(x.kid) === String(kid); });
+    if (!c) { showToast('해당 판본에서 카드를 찾지 못했어요.'); return; }
+    ui.sheetUnder = ui.sheetUnder || 'board';
+    ui.view = 'sheet';
+    histReplace({ view: 'sheet', kid: kid, under: ui.sheetUnder }, boardUrl() + '?card=' + encodeURIComponent(kid));
+    showSheet(kid);
+    const sh = document.getElementById('sheet'); if (sh) sh.scrollTop = 0;
+  }
+  closeMenu();
+  if (EDITION === ed) { openIt(); return; }
+  XED_PENDING.ed = ed; XED_PENDING.kid = kid;
+  setEdition(ed); /* ED_CACHE가 있으면 동기적으로 applyEdition → XED_PENDING 처리, 없으면 fetch 후 처리 */
+}
 /* =====================  v23: 초보자용 이용 가이드  ===================== */
 /* v32: 현재 판본(JP/KR/EN)에 맞는 가이드 본문으로 교체 — JP 는 기본 guideBody, KR·EN 은 template */
 const GUIDE_TPL = {};
@@ -3190,6 +4117,71 @@ function rfDeadlineText(it, dl) {
   const p = n => (n < 10 ? '0' : '') + n;
   return '마감 ' + (k.getUTCMonth() + 1) + '/' + k.getUTCDate() + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes());
 }
+/* ===== v35: 일본 응모 .ics 원클릭 캘린더 추가 ===== */
+function icsEsc(s) {
+  return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+function icsFold(line) {
+  const str = String(line);
+  const enc = (typeof TextEncoder === 'function') ? new TextEncoder() : null;
+  function blen(ch) {
+    if (enc) { try { return enc.encode(ch).length; } catch (e) {} }
+    const code = ch.codePointAt(0) || 0;
+    return code < 0x80 ? 1 : (code < 0x800 ? 2 : (code < 0x10000 ? 3 : 4));
+  }
+  const out = [];
+  let cur = '', len = 0;
+  for (const ch of str) {
+    const b = blen(ch);
+    if (len + b > 75) { out.push(cur); cur = ' ' + ch; len = 1 + b; }
+    else { cur += ch; len += b; }
+  }
+  out.push(cur);
+  return out.join('\r\n');
+}
+function icsPad2(n) { return (n < 10 ? '0' : '') + n; }
+function icsUtc(d) {
+  return d.getUTCFullYear() + icsPad2(d.getUTCMonth() + 1) + icsPad2(d.getUTCDate()) + 'T' + icsPad2(d.getUTCHours()) + icsPad2(d.getUTCMinutes()) + icsPad2(d.getUTCSeconds()) + 'Z';
+}
+function rfIcsText(it) {
+  const dl = rfParseDeadline(it && it.deadline);
+  if (!dl) return null;
+  const title = String(it.title || '일본 응모');
+  const shop = it.shop ? String(it.shop) : '';
+  const summary = '[응모 마감] ' + (shop ? shop + ' · ' : '') + title;
+  const dlTxt = rfDeadlineText(it, dl);
+  const desc = [];
+  if (dlTxt) desc.push('마감: ' + dlTxt);
+  if (shop) desc.push('판매처: ' + shop);
+  if (it.priceJpy != null && it.priceJpy !== '' && !isNaN(Number(it.priceJpy))) desc.push('가격: ¥' + nfmt(Number(it.priceJpy)));
+  if (it.method) desc.push('접수: ' + String(it.method));
+  if (it.note) desc.push(String(it.note));
+  desc.push('응모 페이지: ' + String(it.url || ''));
+  desc.push('한·일 포카 시세표: ' + SITE_URL);
+  const dtEnd = new Date(dl.getTime() + 30 * 60000);
+  const uid = 'raffle-' + String(it.id || 'item').replace(/[^A-Za-z0-9_-]/g, '') + '@card-price-board.todaycarddrop.workers.dev';
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TodayCardDrop//CardPriceBoard//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:' + uid,
+    'DTSTAMP:' + icsUtc(new Date()),
+    'DTSTART:' + icsUtc(dl),
+    'DTEND:' + icsUtc(dtEnd),
+    'SUMMARY:' + icsEsc(summary),
+    'DESCRIPTION:' + icsEsc(desc.join('\n')),
+    'URL:' + icsEsc(String(it.url || '')),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('응모 마감 2시간 전 · ' + title), 'TRIGGER:-PT2H', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'
+  ];
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+function rfIcsDownload(it) {
+  const text = rfIcsText(it);
+  if (!text) { showToast('마감 시각이 있는 응모만 캘린더에 담을 수 있어요.'); return; }
+  const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+  const fname = 'raffle_' + String(it.id || 'deadline').replace(/[^A-Za-z0-9_-]/g, '') + '.ics';
+  downloadBlobFile(blob, fname, '캘린더 파일(.ics)을 저장했어요');
+}
 function rfCardHTML(it) {
   const dl = rfParseDeadline(it.deadline);
   const days = rfDaysLeft(dl);
@@ -3216,6 +4208,7 @@ function rfCardHTML(it) {
     (it.note ? '<div class="rf-note">' + esc(it.note) + '</div>' : '') +
     '<div class="rf-actions">' +
       '<a class="rf-go" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">응모 페이지 열기 →</a>' +
+      (dl ? '<button class="rf-ics" type="button" data-rf-ics="' + esc(String(it.id || '')) + '" aria-label="캘린더에 추가">📅 캘린더</button>' : '') +
       '<button class="rf-share" type="button" data-rf-share="' + esc(String(it.id || '')) + '" aria-label="응모 정보 공유">공유</button>' +
     '</div>' +
   '</article>';
@@ -3379,6 +4372,13 @@ if (raffleSearchInputEl) {
 const raffleListEl = document.getElementById('raffleList');
 if (raffleListEl) {
   raffleListEl.addEventListener('click', function (e) {
+    const icsBtn = e.target && e.target.closest ? e.target.closest('[data-rf-ics]') : null;
+    if (icsBtn) {
+      const icsId = icsBtn.getAttribute('data-rf-ics');
+      const icsIt = RAFFLES.filter(function (x) { return String(x.id || '') === icsId; })[0];
+      if (icsIt) rfIcsDownload(icsIt);
+      return;
+    }
     const btn = e.target && e.target.closest ? e.target.closest('[data-rf-share]') : null;
     if (!btn) return;
     const id = btn.getAttribute('data-rf-share');
@@ -3401,12 +4401,17 @@ if (budgetChipsEl) {
     });
   });
 }
-groupChipsEl.querySelectorAll('.chip').forEach(ch => {
+groupChipsEl.querySelectorAll('.chip[data-group]').forEach(ch => {
   ch.addEventListener('click', () => {
     state.group = ch.dataset.group;
+    state.theme = null;
+    state.limit = PAGE_SIZE;
     groupChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === ch));
     renderBoard();
   });
+});
+groupChipsEl.querySelectorAll('.chip[data-theme]').forEach(ch => {
+  ch.addEventListener('click', () => { setThemeFilter(ch.dataset.theme); });
 });
 const gradeChipsEl = document.getElementById('gradeChips');
 gradeChipsEl.querySelectorAll('.chip').forEach(ch => {
@@ -3444,8 +4449,11 @@ searchClearEl.addEventListener('click', () => {
 syncSearchClear();
 function resetBoardFilters() {
   searchInputEl.value = '';
-  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.budget = 'all'; state.recOnly = false; state.sort = 'rank';
-  groupChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.group === 'all'));
+  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.budget = 'all'; state.recOnly = false; state.sort = 'rank'; state.theme = null;
+  groupChipsEl.querySelectorAll('.chip').forEach(x => {
+    if (x.dataset.theme) x.classList.remove('active');
+    else x.classList.toggle('active', x.dataset.group === 'all');
+  });
   gradeChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.grade === 'all'));
   tierChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.tier === 'all'));
   if (budgetChipsEl) budgetChipsEl.querySelectorAll('button').forEach(x => { const on = (x.dataset.budget || 'all') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -3465,6 +4473,34 @@ document.getElementById('tcgCloseBtn').addEventListener('click', closeTcg);
 ['calcFx', 'calcRate', 'calcKreamBid', 'calcSnkJpy', 'revTarget'].forEach(id => {
   document.getElementById(id).addEventListener('input', renderCalc);
 });
+/* v35: 계산기 탭 서브 도구 바인딩 */
+(function initCalcTools() {
+  const ct = document.getElementById('calcTabs');
+  if (ct) ct.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { setCalcTab(b.dataset.ctab); }); });
+  const bg = document.getElementById('bgBudget');
+  if (bg) bg.addEventListener('input', renderBudget);
+  const bgQ = document.getElementById('bgQuick');
+  if (bgQ) bgQ.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (bg) { bg.value = b.dataset.amt || ''; renderBudget(); }
+      bgQ.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+    });
+  });
+  const bgOut = document.getElementById('bgOut');
+  if (bgOut) bgOut.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-bg-kid]') : null;
+    if (btn) openSheet(btn.getAttribute('data-bg-kid'));
+  });
+  const cs = document.getElementById('cmpSearch');
+  if (cs) cs.addEventListener('input', renderCompareOptions);
+  ['cmpA', 'cmpB'].forEach(function (id) { const el = document.getElementById(id); if (el) el.addEventListener('change', renderCompare); });
+  const co = document.getElementById('cmpOut');
+  if (co) co.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-cmp-kid]') : null;
+    if (btn) openSheet(btn.getAttribute('data-cmp-kid'));
+  });
+  setCalcTab('calc');
+})();
 
 // Default calculator preset: M Rayquaza UR (#1)
 document.getElementById('calcKreamBid').value = '3400000';
@@ -3473,6 +4509,7 @@ document.getElementById('calcSnkJpy').value = '535000';
 // v4: 사이트 공유 · 관심·보유 백업/복원 버튼
 document.getElementById('siteShareBtn').addEventListener('click', shareSite);
 document.getElementById('collShareBtn').addEventListener('click', collShare);
+document.getElementById('collPngBtn').addEventListener('click', collImageShare);
 // v6: 목록 더 보기 · 전체 펼치기 · 플로팅 이동 버튼
 document.getElementById('moreBtn').addEventListener('click', boardMore);
 document.getElementById('moreAllBtn').addEventListener('click', boardShowAll);
@@ -3564,6 +4601,8 @@ function openMenu() {
   if (btn) btn.setAttribute('aria-expanded', 'true');
   const cb = document.getElementById('menuCloseBtn');
   if (cb) { try { cb.focus(); } catch (e) {} }
+  if (!XED.idx) xedEnsure();
+  renderThemeChips();
 }
 function closeMenu() {
   const d = document.getElementById('menuDrawer');
@@ -3590,6 +4629,11 @@ function initMenu() {
     closeMenu();
     switchTab(t);
   }));
+  d.querySelectorAll('[data-menu-theme]').forEach(b => b.addEventListener('click', function () {
+    const t = b.dataset.menuTheme;
+    closeMenu();
+    applyThemeFromMenu(t);
+  }));
   const mg = document.getElementById('menuGuideBtn');
   if (mg) mg.addEventListener('click', function () { closeMenu(); openGuide(); });
   const ms = document.getElementById('menuShareBtn');
@@ -3612,6 +4656,7 @@ initLangSwitch();
 renderCalc();
 renderDataState();
 loadCards();
+setTimeout(function () { if (DATA_STATE === 'ready') xedEnsure(); }, 1200);
 
 function initHistoryOnce() {
   if (HISTORY_INITED) return;
