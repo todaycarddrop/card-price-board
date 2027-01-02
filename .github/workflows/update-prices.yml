@@ -1,1 +1,145 @@
 name: update-prices
+
+# 한·일 포카 시세표 — 자동 시세 갱신 (환율 · 스니커덩크 PSA10 최저호가/최근 체결 · 크림 공개 체결/구매입찰)
+# 매일 09:00 · 21:00 KST (UTC 00:00 · 12:00) + 수동 실행(workflow_dispatch)
+on:
+  schedule:
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '처리할 최대 카드 수 (비우면 전체/배치 크기만큼)'
+        required: false
+        default: ''
+      offset:
+        description: '시작 위치(offset)'
+        required: false
+        default: '0'
+      batch_size:
+        description: '배치 크기 (비우면 전체)'
+        required: false
+        default: ''
+      only_stale:
+        description: '갱신이 오래된 카드만 처리 (true/false)'
+        required: false
+        default: 'false'
+      kream_batch:
+        description: '한 실행에서 크림 공개 페이지를 조회할 카드 수'
+        required: false
+        default: '30'
+      dry_run:
+        description: '파일을 쓰지 않고 점검만 (true/false)'
+        required: false
+        default: 'false'
+
+# 저장소 쓰기 권한만 사용(외부 시크릿·유료 서비스 없음)
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run price updater
+        id: upd
+        env:
+          IN_LIMIT: ${{ inputs.limit }}
+          IN_OFFSET: ${{ inputs.offset }}
+          IN_BATCH_SIZE: ${{ inputs.batch_size }}
+          IN_ONLY_STALE: ${{ inputs.only_stale }}
+          IN_KREAM_BATCH: ${{ inputs.kream_batch }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          REPORT="$RUNNER_TEMP/update_report.json"
+          ARGS=(--report "$REPORT")
+          if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ]; then
+            if [ -n "${IN_LIMIT:-}" ]; then ARGS+=(--limit "$IN_LIMIT"); fi
+            if [ -n "${IN_OFFSET:-}" ] && [ "${IN_OFFSET:-0}" != "0" ]; then ARGS+=(--offset "$IN_OFFSET"); fi
+            if [ -n "${IN_BATCH_SIZE:-}" ]; then ARGS+=(--batch-size "$IN_BATCH_SIZE"); fi
+            if [ "${IN_ONLY_STALE:-false}" = "true" ]; then ARGS+=(--only-stale); fi
+            if [ -n "${IN_KREAM_BATCH:-}" ]; then ARGS+=(--kream-batch "$IN_KREAM_BATCH"); fi
+            if [ "${IN_DRY_RUN:-false}" = "true" ]; then ARGS+=(--dry-run); fi
+          fi
+          echo "python3 scripts/update_prices.py ${ARGS[*]}"
+          python3 scripts/update_prices.py "${ARGS[@]}"
+
+      - name: Write job summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          p = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'update_report.json')
+          try:
+              r = json.load(open(p, encoding='utf-8'))
+          except Exception as e:
+              print('## ⚠️ 시세 갱신 리포트 없음\n')
+              print('- 리포트를 읽지 못했습니다: `%s`' % e)
+              raise SystemExit(0)
+          fx = r.get('fx', {})
+          snk = r.get('snk', {})
+          kr = r.get('kream', {})
+          su = r.get('success', {})
+          mv = r.get('movers') or {}
+          san = r.get('sanity', {})
+          print('## 한·일 포카 시세표 자동 갱신 결과\n')
+          print('- 실행: %s `%s` · 소요 %.1fs' % ('dry-run' if r.get('dryRun') else '실행', r.get('startedAt'), r.get('durationSec', 0)))
+          print('- 결과: **changed=%s · safe=%s · 검산=%s** · 값 변경 카드 %s장' % (r.get('changed'), r.get('safe'), 'OK' if san.get('ok') else 'FAIL', r.get('changedCards')))
+          print('- 환율: **%s** (이전 %s, 출처 %s)' % (fx.get('used'), fx.get('previous'), fx.get('source')))
+          print('- 스니커덩크: 요청 %s · 성공 %s · 호가없음 %s · 실패 %s(차단 %s) · 중단 %s → jpy 변경 %s · 체결가 변경 %s' % (
+              snk.get('attempted'), snk.get('ok'), snk.get('noListing'), snk.get('failed'), snk.get('blocked'), snk.get('aborted'), snk.get('jpyChanged'), snk.get('tradeChanged')))
+          print('- 크림(공개): 요청 %s · 성공 %s · 실패 %s(차단 %s) · 중단 %s → 체결 변경 %s · 구매입찰 변경 %s' % (
+              kr.get('attempted'), kr.get('ok'), kr.get('failed'), kr.get('blocked'), kr.get('aborted'), kr.get('rnChanged'), kr.get('bidChanged')))
+          print('- 성공률: 전체 %s · 스니커덩크 %s · 크림 %s (최소 %s)' % (su.get('overallRate'), su.get('snkRate'), su.get('kreamRate'), su.get('minRate')))
+          if mv and not mv.get('kept'):
+              print('- 급등·급락: 직전 %s 대비 · 비교 %s종 · 신규 %s종 · 급등 %s · 급락 %s' % (mv.get('previousDate'), mv.get('compared'), mv.get('newCount'), mv.get('up'), mv.get('down')))
+          if r.get('anomalies'):
+              print('\n### ⚠️ 이상치 격리 (%d건, 덮어쓰지 않고 pendingAnomaly 로 보관)' % len(r['anomalies']))
+              for a in r['anomalies'][:15]:
+                  print('- `%s` %s: %s → %s (%+.1f%%, %s)' % (a.get('kid'), a.get('field'), a.get('prev'), a.get('new'), a.get('pct') or 0, a.get('src')))
+          if san.get('errors'):
+              print('\n### ❌ 검산 오류')
+              for e in san['errors'][:10]:
+                  print('- %s' % e)
+          if r.get('failures'):
+              print('\n### 실패 로그 (앞 8건)')
+              for f in r['failures'][:8]:
+                  print('- `%s`' % json.dumps(f, ensure_ascii=False))
+          print('\n- 변경 카드: %s' % ', '.join(r.get('cardsChanged', [])[:20]))
+          print('- 기록된 파일: %s' % ', '.join(r.get('written', []) or ['없음']))
+          PY
+
+      - name: Commit & push (변경 + 검산 통과 + 성공률 안전일 때만)
+        if: steps.upd.outputs.changed == 'true' && steps.upd.outputs.safe == 'true' && steps.upd.outputs.sanity == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json snapshots scripts/snk_catalog_ids.json
+          if git diff --cached --quiet; then
+            echo "스테이징할 변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          MSG="chore(prices): 자동 시세 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') KST"
+          git commit -m "$MSG"
+          git push
+
+      - name: Skip notice (변경 없음 또는 안전 보류)
+        if: always() && (steps.upd.outputs.changed != 'true' || steps.upd.outputs.safe != 'true')
+        run: |
+          echo "::warning::자동 커밋 생략 — changed=${{ steps.upd.outputs.changed }} safe=${{ steps.upd.outputs.safe }} sanity=${{ steps.upd.outputs.sanity }} (값 변경 없음 또는 성공률 70% 미만/검산 실패)"
