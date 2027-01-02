@@ -35,7 +35,9 @@
   · 전체 성공률 70% 미만이면 safe=false → 워크플로가 커밋을 건너뜀. changed = wouldChange AND safe
   · 값이 실제로 바뀐 것이 없으면 changed=false → 파일을 쓰지 않음(빈 커밋 방지)
   · catalogId 캐시(catalog_dirty)는 가격 변동이 없어도 새로 확보했으면 저장
-  · movers(급등·락 10)는 snapshots/YYYY-MM-DD.json 의 직전 날짜 스냅샷과 비교, 이상치 격리 카드는 제외
+  · movers(급등·락 10)는 snapshots/YYYY-MM-DD.json 의 직전 날짜부터 거슬러 올라가며 '같은 기준일 하나'와 비교,
+    유효 비교 표본(compared)이 MOVERS_MIN_COMPARED(20) 이상인 가장 최근 기준일을 채택(하루 변동이 적어 표본이
+    작으면 며칠 전 기준일로 넓힘 — 기준일은 모든 카드에 동일), 이상치 격리·NaN/0 이하 값 카드는 제외(v32)
 
 사용 예
   python3 scripts/update_prices.py --dry-run --limit 5
@@ -83,6 +85,8 @@ KREAM_PROXY = 'https://kream-co-kr.translate.goog/products/{pid}?_x_tr_sl=auto&_
 
 MOVERS_TOP_N = 10
 MOVERS_MIN_PCT = 1.0
+MOVERS_MIN_COMPARED = 20     # v32: 같은 기준일 비교 표본이 이보다 작으면 더 이전 기준일 스냅샷으로 넓힌다
+MOVERS_LOOKBACK_DAYS = 14    # v32: 기준일 탐색 최대 일수
 SAFE_SUCCESS_RATE = 0.70
 SNAP_FIELDS = ['rn', 'bid', 'jpy', 'rec', 'askSettle']   # snapshots/{date}.json 배열 순서
 CHECKED_KEYS = ('snkCheckedAt', 'kreamCheckedAt')         # 값 변경 판정에서 제외(단순 점검 시각)
@@ -767,6 +771,44 @@ def compute_movers(cards, base, today):
     }
 
 
+def select_movers_base(cards, snaps, today, min_compared=MOVERS_MIN_COMPARED, max_days=MOVERS_LOOKBACK_DAYS):
+    """v32: 급등·락 비교 기준일 선택 — '같은 기준일 스냅샷 하나'를 모든 카드에 똑같이 적용한다.
+    · 오늘 파일(같은 날 재실행)은 제외하고 직전 날짜부터 거슬러 올라가며,
+      그 기준일과 비교했을 때 유효 비교 표본(compute_movers 의 compared)이 min_compared 이상인
+      '가장 최근 기준일'을 채택한다(하루 변동이 거의 없어 표본이 작으면 며칠 전 기준일로 넓힘).
+    · 어느 후보도 min_compared 를 못 넘으면 가장 최근 날짜 스냅샷을 그대로 쓴다.
+    · max_days 보다 오래된 스냅샷은 후보에서 뺀다. → (base_doc|None, mv|None)"""
+    try:
+        tdate = datetime.date.fromisoformat(str(today)[:10])
+    except Exception:
+        tdate = None
+    cands = []
+    for d, path in reversed(snaps):
+        if d >= today:
+            continue  # 오늘 파일은 비교 기준에서 제외
+        if tdate is not None:
+            try:
+                if (tdate - datetime.date.fromisoformat(d)).days > max_days:
+                    continue
+            except Exception:
+                pass
+        base_doc = load_snapshot_file(path)
+        if not base_doc or not isinstance(base_doc.get('cards'), dict) or not base_doc['cards']:
+            continue
+        base_doc['date'] = base_doc.get('date') or d
+        cands.append(base_doc)
+    if not cands:
+        return None, None
+    fallback = None
+    for base_doc in cands:
+        mv = compute_movers(cards, base_doc, today)
+        if fallback is None:
+            fallback = (base_doc, mv)
+        if mv['compared'] >= min_compared:
+            return base_doc, mv
+    return fallback
+
+
 # ----------------------------------------------------------------------------- 검산
 def validate_doc(doc, orig_count, orig_jpy_n, orig_null=None, fx=None):
     errs = []
@@ -1252,18 +1294,12 @@ def main():
     # ---------- 6) movers + 스냅샷 (가격이 실제로 바뀐 경우에만 갱신)
     if price_changed:
         snaps = list_snapshots(args.snapshots_dir)
-        base_doc = None
-        for d, path in reversed(snaps):
-            if d < today:  # 오늘 파일(같은 날 재실행)은 비교 기준에서 제외 → 하루 기준 유지
-                base_doc = load_snapshot_file(path)
-                if base_doc:
-                    base_doc['date'] = base_doc.get('date') or d
-                    break
+        # v32: 직전 날짜 표본이 작으면 며칠 전 같은 기준일까지 넓혀 고른다(기준일은 모든 카드 동일)
+        base_doc, mv = select_movers_base(cards, snaps, today)
         if base_doc is None:
             # 스냅샷이 없으면 기존 movers 를 그대로 유지(비교 기준 없음)
             report['movers'] = {'kept': True, 'reason': '이전 날짜 스냅샷 없음'}
         else:
-            mv = compute_movers(cards, base_doc, today)
             doc['movers'] = mv
             report['movers'] = {'date': today, 'previousDate': base_doc.get('date'), 'compared': mv['compared'],
                                 'newCount': mv['newCount'], 'up': len(mv['up']), 'down': len(mv['down']),

@@ -21,15 +21,15 @@
 <meta property="og:title" content="한·일 포카 시세표 · 전체 카드 검색 + PSA 10 시세 500종 + 일본 응모">
 <meta property="og:description" content="일본판 포켓몬 카드 PSA 10 500종(핵심 30·태그팀 GX 104·뮤츠 45·뮤 44·구판 인기 25·피카츄 25·리자몽·이브이 22·인기 30·트레이너즈 16·입문·신탄 15·신탄 인기 20·프로모·확장 26·인기 확장 94·후보 4)의 유동성 등급별 추천 매입가(☆☆☆), 크림·스니커덩크 시세와 전 세계 포켓몬 카드 사전 검색, 실결제·역산 계산기, 일본판 포켓몬·원피스 카드 정가 추첨·초대 판매 응모 정보(마감 임박순)를 제공합니다.">
 <meta property="og:url" content="https://card-price-board.todaycarddrop.workers.dev/">
-<meta property="og:image" content="https://card-price-board.todaycarddrop.workers.dev/og-image.png">
+<meta property="og:image" content="https://card-price-board.todaycarddrop.workers.dev/og-image.png?v=32">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="한·일 포카 시세표 — 크림·스니커덩크 PSA 10 시세 비교">
+<meta property="og:image:alt" content="한·일·북미 포카 시세표 — JP 500종 · KR 한글판 · EN 북미판 · 일본 응모 38건">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="한·일 포카 시세표 · 전체 카드 검색 + PSA 10 시세 500종 + 일본 응모">
 <meta name="twitter:description" content="일본판 포켓몬 카드 PSA 10 500종(핵심 30·태그팀 GX 104·뮤츠 45·뮤 44·구판 인기 25·피카츄 25·리자몽·이브이 22·인기 30·트레이너즈 16·입문·신탄 15·신탄 인기 20·프로모·확장 26·인기 확장 94·후보 4)의 유동성 등급별 추천 매입가(☆☆☆), 크림·스니커덩크 시세와 전 세계 포켓몬 카드 사전 검색, 실결제·역산 계산기, 일본판 포켓몬·원피스 카드 정가 추첨·초대 판매 응모 정보(마감 임박순)를 제공합니다.">
-<meta name="twitter:image" content="https://card-price-board.todaycarddrop.workers.dev/og-image.png">
+<meta name="twitter:image" content="https://card-price-board.todaycarddrop.workers.dev/og-image.png?v=32">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181F'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%23F6F7F9'/%3E%3Ccircle cx='32' cy='27' r='9' fill='%23C82828'/%3E%3Crect x='23' y='40' width='18' height='4' rx='2' fill='%2314181F'/%3E%3Crect x='26' y='47' width='12' height='3' rx='1.5' fill='%236B7078'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -653,6 +653,15 @@ a { color: inherit; text-decoration: none; }
 .search-box .field::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 14px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
 .search-clear:active { opacity: 0.7; }
+/* v32: 검색창 시인성 — 흰 배경·진한 테두리·약한 그림자·돋보기 아이콘·진한 placeholder·포커스 링 */
+.search-box .field { padding-left: 42px; padding-right: 14px; background: #ffffff; color: #0f172a; border: 2px solid #1e293b; border-radius: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); font-weight: 600; }
+.search-box .field:not(:placeholder-shown) { padding-right: 42px; }
+.search-box .field::placeholder { color: #475569; opacity: 1; font-weight: 500; }
+.search-box .field:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.28), 0 2px 8px rgba(15, 23, 42, 0.08); }
+.search-box .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; color: #1e293b; pointer-events: none; }
+.search-box .search-ico svg { width: 18px; height: 18px; display: block; }
+.search-box .search-clear { right: 5px; background: #e2e8f0; color: #0f172a; }
+.search-box .search-clear:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
 .filter-row .result-count { flex: 1; text-align: right; }
 .reset-btn { flex-shrink: 0; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--fill); font-size: 13px; font-weight: 700; color: var(--text); }
 .reset-btn:active { opacity: 0.7; }
@@ -1005,8 +1014,8 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
       </div>
       <div class="mv-tabs" id="mvTabs" role="tablist" aria-label="매수권 · 급등 · 급락">
         <button type="button" class="mv-tab active" data-mv="buy" role="tab" aria-selected="true">🔥 매수권</button>
-        <button type="button" class="mv-tab" data-mv="up" role="tab" aria-selected="false">📈 급등 1</button>
-        <button type="button" class="mv-tab" data-mv="down" role="tab" aria-selected="false">📉 급락 1</button>
+        <button type="button" class="mv-tab" data-mv="up" role="tab" aria-selected="false">📈 급등 10</button>
+        <button type="button" class="mv-tab" data-mv="down" role="tab" aria-selected="false">📉 급락 10</button>
       </div>
       <div class="top5-scroll" id="top5Scroll"></div>
       <div class="mv-note hidden" id="mvNote"></div>
@@ -1014,7 +1023,8 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
     <div class="controls">
       <div class="search-row">
         <div class="search-box">
-          <input id="searchInput" class="field" type="search" placeholder="카드명·번호·세트·등급·크림 ID (예: 레쿠쟈, 056/054, 태그볼트, SA)" autocomplete="off" enterkeyhint="search">
+          <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></span>
+          <input id="searchInput" class="field" type="search" placeholder="카드명·번호·크림ID" autocomplete="off" enterkeyhint="search">
           <button id="searchClear" class="search-clear hidden" type="button" aria-label="검색어 지우기" title="검색어 지우기">✕</button>
         </div>
         <select id="sortSelect" class="sort-sel" aria-label="정렬">
@@ -1187,7 +1197,8 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
     <div class="rf-intro">일본판 <b>포켓몬·원피스 카드</b>의 <b>정가 추첨·초대 판매·예약 응모</b>만 모았어요. 마감 지난 항목은 자동으로 숨겨지고, 구매·당첨을 보장하지 않아요.</div>
     <div class="rf-search">
       <div class="search-box">
-        <input id="raffleSearchInput" class="field" type="search" placeholder="상품명·매장명·조건 검색 (예: 30th, 추첨, LivePocket)" autocomplete="off" enterkeyhint="search" aria-label="응모 검색">
+        <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></span>
+        <input id="raffleSearchInput" class="field" type="search" placeholder="응모 검색 (상품명·매장·조건)" autocomplete="off" enterkeyhint="search" aria-label="응모 검색">
         <button id="raffleSearchClear" class="search-clear hidden" type="button" aria-label="검색어 지우기" title="검색어 지우기">✕</button>
       </div>
     </div>
@@ -1261,7 +1272,7 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
       <div class="guide-title" id="guideTitle">이용 가이드</div>
       <button class="guide-close" id="guideCloseBtn" type="button" aria-label="이용 가이드 닫기">×</button>
     </div>
-    <div class="guide-body">
+    <div class="guide-body" id="guideBody">
       <p class="guide-intro">일본판 포켓몬 카드 <b>PSA 10</b>의 한(크림)·일(스니커덩크) 시세를 한눈에 비교하는 표예요. 매일 오전 9시·오후 9시에 자동으로 갱신돼요.</p>
       <div class="guide-sec-title">핵심 용어</div>
       <dl class="guide-terms">
@@ -1280,6 +1291,47 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
     </div>
   </div>
 </div>
+
+
+<!-- v32: 판본별(KR·EN) 이용 가이드 본문 — JP 는 기본 guideBody, KR·EN 은 아래 template 을 판본에 맞춰 끼워 넣는다 -->
+<template id="guideTplKR">
+  <p class="guide-intro">한글판 포켓몬 카드 <b>PSA 10</b>의 <b>크림 일반배송</b> 시세를 정리한 표예요. 매일 오전 9시·오후 9시에 자동으로 갱신돼요.</p>
+  <div class="guide-sec-title">핵심 용어</div>
+  <dl class="guide-terms">
+    <div class="guide-term"><dt>크림 최저 판매입찰</dt><dd>크림 일반배송 PSA 10 매물 중 가장 싼 판매 호가예요. 2호가까지 함께 보여 줘요.</dd></div>
+    <div class="guide-term"><dt>크림 실결제</dt><dd>최저 판매입찰에 수수료 3%와 배송비 3,000원을 더한 금액(입찰가 × 1.03 + 3,000원)이에요.</dd></div>
+    <div class="guide-term"><dt>최근 체결 · 구매입찰</dt><dd>최근 일반배송 PSA 10 체결 가격과, 지금 사겠다고 걸어 둔 가장 높은 구매 호가예요.</dd></div>
+    <div class="guide-term"><dt>유동성 등급 (A/B/C)</dt><dd>거래가 얼마나 활발한지예요. <span class="nw">A=활발</span> · <span class="nw">B=보통</span> · <span class="nw">C=느림</span>.</dd></div>
+    <div class="guide-term"><dt>추천 매입가</dt><dd>크림 최근 일반 체결가의 85%(A) · 80%(B) · 70%(C)예요. (1만 원 단위 내림)</dd></div>
+    <div class="guide-term"><dt>매수권(☆☆☆) / 근접</dt><dd>추천 매입가 이하면 매수권(☆☆☆), 추천가 +15% 이내면 근접이에요.</dd></div>
+  </dl>
+  <div class="guide-sec-title">사용법</div>
+  <ol class="guide-steps">
+    <li><b>카드 고르기</b> — 목록에서 카드를 눌러 크림 판매입찰·최근 체결·구매입찰을 한눈에 비교해요.</li>
+    <li><b>기록하기</b> — 관심·보유를 눌러 기록해요. 기록은 이 기기에 저장되고, 백업 코드로 다른 기기에 옮길 수 있어요.</li>
+    <li><b>판본 바꾸기</b> — 맨 위 JP | KR | EN 버튼으로 일본판·한글판·북미판을 오갈 수 있어요.</li>
+  </ol>
+  <div class="guide-foot-note">크림 시세는 일반배송 기준(수수료 3% + 배송 3,000원)이고, 화면의 시세는 참고용 정보예요. 실제 거래·결제 금액과 다를 수 있어요.</div>
+</template>
+<template id="guideTplEN">
+  <p class="guide-intro">북미판(영문) 포켓몬 카드 <b>PSA 10</b>의 <b>크림 + eBay</b> 시세를 함께 비교하는 표예요. 매일 오전 9시·오후 9시에 자동으로 갱신돼요.</p>
+  <div class="guide-sec-title">핵심 용어</div>
+  <dl class="guide-terms">
+    <div class="guide-term"><dt>eBay BIN 최저</dt><dd>eBay에서 바로 살 수 있는 PSA 10 매물 중 가장 싼 가격(달러)이에요.</dd></div>
+    <div class="guide-term"><dt>eBay 실착지</dt><dd>(BIN가 + 미국 배송비)에 <span class="nw">$200 초과 시 부가세 10%</span> → <span class="nw">×1.01(해외결제 1%)</span>을 반영해 원화로 바꾼 최종 총액이에요.</dd></div>
+    <div class="guide-term"><dt>크림 실결제</dt><dd>크림 최저 판매입찰에 수수료 3%와 배송비 3,000원을 더한 금액(입찰가 × 1.03 + 3,000원)이에요.</dd></div>
+    <div class="guide-term"><dt>유동성 등급 (A/B/C)</dt><dd>거래가 얼마나 활발한지예요. <span class="nw">A=활발</span> · <span class="nw">B=보통</span> · <span class="nw">C=느림</span>.</dd></div>
+    <div class="guide-term"><dt>추천 매입가</dt><dd>eBay 실착지의 85%(A) · 80%(B) · 70%(C)와 크림 최근 일반 체결가 중 낮은 금액이에요. (1만 원 단위 내림)</dd></div>
+    <div class="guide-term"><dt>매수권(☆☆☆) / 근접</dt><dd>추천 매입가 이하면 매수권(☆☆☆), 추천가 +15% 이내면 근접이에요.</dd></div>
+  </dl>
+  <div class="guide-sec-title">사용법</div>
+  <ol class="guide-steps">
+    <li><b>카드 고르기</b> — 목록에서 카드를 눌러 eBay 실착지·크림 시세를 한눈에 비교해요.</li>
+    <li><b>기록하기</b> — 관심·보유를 눌러 기록해요. 기록은 이 기기에 저장되고, 백업 코드로 다른 기기에 옮길 수 있어요.</li>
+    <li><b>판본 바꾸기</b> — 맨 위 JP | KR | EN 버튼으로 일본판·한글판·북미판을 오갈 수 있어요.</li>
+  </ol>
+  <div class="guide-foot-note">eBay 실착지 = (BIN가 + 미국 배송비) + $200 초과 시 부가세 10% → ×1.01(해외결제) → 원화. 크림 시세는 일반배송 기준(수수료 3% + 배송 3,000원)이고, 화면의 시세는 참고용 정보예요. 실제 거래·결제 금액과 다를 수 있어요.</div>
+</template>
 
 <!-- v27: ≡ 메뉴 드로어 -->
 <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
@@ -1927,7 +1979,7 @@ function shareCard(kid) {
 }
 
 /* =====================  v4: 오늘 매수권(☆☆☆) TOP 5 스트립  ===================== */
-const MOVERS_INLINE = {"date":"2027-01-02","prevDate":"2027-01-01","prevSource":"build_card_web_v3.py v16 · 2027-01-01 22:12 KST · 378종","prevLabel":"1/1","dateLabel":"1/2","period":"1/1 → 1/2","minPct":1.0,"compared":2,"newCount":28,"note":"1/1 → 1/2 실제 변동 · 카드마다 추천가 · 판매 실결제(크림 최저 판매입찰) · 최근 체결 중 변동률이 큰 지표 하나로 비교 · |변동률| 1.0% 이상 · 기간 중 새로 추가된 28종 제외","up":[{"kid":"661022","kind":"rec","pct":4.5,"prev":1770000,"now":1850000,"name":"뮤 1st SR 드림컬렉션","group":"invest30"}],"down":[{"kid":"661841","kind":"rec","pct":-1.5,"prev":4810000,"now":4740000,"name":"M 레쿠쟈 EX SR 1st","group":"invest30"}]};  /* v16: 급등·급락 TOP 10 — 빌드가 직전 스냅샷과 실제 비교해 생성 */
+const MOVERS_INLINE = {"date":"2027-01-02","prevDate":"2026-12-31","prevSource":"git c233702 · 2026-12-31 최종 배포본(정적 웹 v10) · 339종","prevLabel":"12/31","dateLabel":"1/2","period":"12/31 → 1/2","minPct":1.0,"compared":248,"newCount":161,"note":"12/31 → 1/2 실제 변동 · 카드마다 추천가 · 판매 실결제(크림 최저 판매입찰) · 최근 체결 중 변동률이 큰 지표 하나로 비교 · |변동률| 1.0% 이상 · 기간 중 새로 추가된 161종 제외","up":[{"kid":"651533","kind":"rn","pct":59.7,"prev":72000,"now":115000,"name":"뮤츠","group":"mewtwo"},{"kid":"657805","kind":"rec","pct":39.3,"prev":280000,"now":390000,"name":"페로코체＆매시붕 GX","group":"tagteam"},{"kid":"657453","kind":"rec","pct":31.8,"prev":2800000,"now":3690000,"name":"뮤츠＆뮤 GX","group":"tagteam"},{"kid":"1093783","kind":"rec","pct":28.6,"prev":140000,"now":180000,"name":"뮤 ex","group":"mew"},{"kid":"657778","kind":"ask","pct":27.3,"prev":79220,"now":100850,"name":"루카리오＆멜메탈 GX","group":"tagteam"},{"kid":"725225","kind":"rec","pct":27.2,"prev":2320000,"now":2950000,"name":"피카츄 그레이 펠트 햇 (반 고흐 뮤지엄)","group":"pikachu25"},{"kid":"69942","kind":"rec","pct":26.3,"prev":190000,"now":240000,"name":"뮤 VMAX","group":"mew"},{"kid":"662927","kind":"ask","pct":25.9,"prev":1323460,"now":1666450,"name":"루기아-ex (1st)","group":"legacy25"},{"kid":"660666","kind":"rec","pct":23.4,"prev":1450000,"now":1790000,"name":"따라큐 스페셜박스","group":"invest30"},{"kid":"657986","kind":"ask","pct":22.1,"prev":260500,"now":318180,"name":"잉어킹＆고래왕 GX","group":"tagteam"}],"down":[{"kid":"1093792","kind":"ask","pct":-86.9,"prev":97853000,"now":12773970,"name":"뮤","group":"mew"},{"kid":"657843","kind":"rn","pct":-35.9,"prev":117000,"now":75000,"name":"개굴닌자＆조로아크 GX","group":"tagteam"},{"kid":"662757","kind":"ask","pct":-34.4,"prev":5668000,"now":3720270,"name":"지우개굴닌자 EX (지우 로고)","group":"promo"},{"kid":"668152","kind":"rec","pct":-33.3,"prev":60000,"now":40000,"name":"뮤 ex","group":"mew"},{"kid":"657988","kind":"ask","pct":-25.9,"prev":516970,"now":383070,"name":"피카츄＆제크로무 GX","group":"tagteam"},{"kid":"657808","kind":"ask","pct":-25.0,"prev":621000,"now":465470,"name":"루카리오＆멜메탈 GX","group":"tagteam"},{"kid":"661841","kind":"rec","pct":-23.2,"prev":6170000,"now":4740000,"name":"M 레쿠쟈 EX SR 1st","group":"invest30"},{"kid":"662695","kind":"ask","pct":-20.6,"prev":1660270,"now":1318310,"name":"루기아 프로모","group":"promo"},{"kid":"660828","kind":"ask","pct":-20.0,"prev":5153000,"now":4123000,"name":"뮤츠 GX SR 프로모 (재평가)","group":"invest30"},{"kid":"662137","kind":"rec","pct":-18.8,"prev":2400000,"now":1950000,"name":"M 팬텀 EX UR 1st","group":"invest30"}]};  /* v16: 급등·급락 TOP 10 — 빌드가 직전 스냅샷과 실제 비교해 생성 */
 let MOVERS = MOVERS_INLINE;  /* v24: data.json 에 movers 가 있으면 loadCards 에서 교체(없으면 인라인 폴백) */
 let TOP5_CACHE = null;
 function top5List() {
@@ -2009,9 +2061,18 @@ function mvMeta(tab) {
   if (tab === 'down') return { title: '📉 급락 TOP ' + (MOVERS.down || []).length, sub: MOVERS.period + ' 변동률 순', note: MOVERS.note || '' };
   return { title: '🔥 오늘 매수권(☆☆☆) TOP 5', sub: '스니커덩크 대비 할인 폭 순', note: '' };
 }
+function syncMvTabs() {
+  const tabsEl = document.getElementById('mvTabs');
+  if (!tabsEl) return;
+  const upB = tabsEl.querySelector('.mv-tab[data-mv="up"]');
+  const dnB = tabsEl.querySelector('.mv-tab[data-mv="down"]');
+  if (upB) upB.textContent = '📈 급등 ' + ((MOVERS.up || []).length);
+  if (dnB) dnB.textContent = '📉 급락 ' + ((MOVERS.down || []).length);
+}
 function renderMvPanel() {
   const box = document.getElementById('top5Scroll');
   if (!box) return;
+  syncMvTabs();
   const meta = mvMeta(MV_TAB);
   const tEl = document.getElementById('mvTitle');
   if (tEl) tEl.textContent = meta.title;
@@ -2993,9 +3054,30 @@ function loadCards(ed) {
 }
 
 /* =====================  v23: 초보자용 이용 가이드  ===================== */
+/* v32: 현재 판본(JP/KR/EN)에 맞는 가이드 본문으로 교체 — JP 는 기본 guideBody, KR·EN 은 template */
+const GUIDE_TPL = {};
+function initGuideTpl() {
+  const body = document.getElementById('guideBody');
+  if (!body || GUIDE_TPL.jp) return;
+  GUIDE_TPL.jp = body.innerHTML;
+  ['kr', 'en'].forEach(function (k) {
+    const t = document.getElementById('guideTpl' + k.toUpperCase());
+    if (t) GUIDE_TPL[k] = t.innerHTML.trim();
+  });
+}
+function renderGuideBody() {
+  const body = document.getElementById('guideBody');
+  if (!body) return;
+  initGuideTpl();
+  const ed = (EDITION === 'kr' || EDITION === 'en') ? EDITION : 'jp';
+  if (body.dataset.ed === ed) return;
+  const html = GUIDE_TPL[ed] || GUIDE_TPL.jp;
+  if (html) { body.innerHTML = html; body.dataset.ed = ed; }
+}
 function openGuide() {
   const ov = document.getElementById('guideOverlay');
   if (!ov) return;
+  renderGuideBody();
   ov.classList.add('open');
   document.body.classList.add('guide-open');
   const cb = document.getElementById('guideCloseBtn');
@@ -3008,6 +3090,7 @@ function closeGuide() {
   document.body.classList.remove('guide-open');
 }
 function initGuide() {
+  initGuideTpl();
   const ov = document.getElementById('guideOverlay');
   const btn = document.getElementById('guideBtn');
   const cb = document.getElementById('guideCloseBtn');
