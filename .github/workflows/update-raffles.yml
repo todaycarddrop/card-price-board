@@ -1,0 +1,128 @@
+name: update-raffles
+
+# 한·일 포카 시세표 — 일본 응모(raffles.json) 자동 정리·수집
+# 매일 08:30 KST (UTC 23:30) + 수동 실행(workflow_dispatch)
+# ※ 이 파일은 참고용입니다. GitHub App 에 workflows 권한이 없어 웹에서 .github/workflows/update-raffles.yml 로 반영해야 합니다.
+on:
+  schedule:
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: '한 회차에 새로 반영할 최대 후보 수'
+        required: false
+        default: '40'
+      dry_run:
+        description: '파일을 쓰지 않고 점검만 (true/false)'
+        required: false
+        default: 'false'
+
+# 저장소 쓰기 권한만 사용(외부 시크릿·유료 서비스 없음)
+permissions:
+  contents: write
+
+concurrency:
+  group: update-raffles
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run raffles updater
+        id: upd
+        env:
+          IN_MAX_NEW: ${{ inputs.max_new }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          REPORT="$RUNNER_TEMP/raffles_report.json"
+          ARGS=(--report "$REPORT")
+          if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ]; then
+            if [ -n "${IN_MAX_NEW:-}" ]; then ARGS+=(--max-new "$IN_MAX_NEW"); fi
+            if [ "${IN_DRY_RUN:-false}" = "true" ]; then ARGS+=(--dry-run); else ARGS+=(--apply); fi
+          else
+            ARGS+=(--apply)
+          fi
+          echo "python3 scripts/update_raffles.py ${ARGS[*]}"
+          python3 scripts/update_raffles.py "${ARGS[@]}"
+          python3 - "$REPORT" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          try:
+              r = json.load(open(sys.argv[1], encoding='utf-8'))
+          except Exception:
+              r = {}
+          print('safe=%s' % ('true' if r.get('safe') else 'false'))
+          print('changed=%s' % ('true' if (r.get('safe') and r.get('changed')) else 'false'))
+          print('wrote=%s' % ('true' if r.get('wrote') else 'false'))
+          PY
+
+      - name: Write job summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          p = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'raffles_report.json')
+          try:
+              r = json.load(open(p, encoding='utf-8'))
+          except Exception as e:
+              print('## ⚠️ 응모 갱신 리포트 없음\n')
+              print('- 리포트를 읽지 못했습니다: `%s`' % e)
+              raise SystemExit(0)
+          print('## 일본 응모(raffles.json) 자동 갱신 결과\n')
+          print('- 실행: %s `%s`' % (r.get('mode'), r.get('now')))
+          print('- 결과: **safe=%s · changed=%s · wrote=%s** · 가드 `%s`' % (r.get('safe'), r.get('changed'), r.get('wrote'), ', '.join(r.get('guards') or []) or '없음'))
+          print('- 기존 %s건 → 마감 제거 %s건 → 유지 %s건 · 후보 파싱 %s · 검증 %s · 신규 %s · 반영 %s (상한 초과 %s)' % (
+              r.get('existing'), r.get('expiredRemoved'), r.get('kept'), r.get('candidatesParsed'),
+              r.get('candidatesValid'), r.get('candidatesNew'), r.get('added'), r.get('skippedByCap')))
+          print('- 정리 후 총 %s건' % r.get('totalAfter'))
+          for s in r.get('sources') or []:
+              print('- 소스 %s: HTTP %s · %s bytes · 기사 %s · 대상 %s%s' % (
+                  s.get('url'), s.get('status'), s.get('bytes'), s.get('articles'), s.get('matched'),
+                  (' · 오류 ' + str(s.get('error'))) if s.get('error') else ''))
+          print('- 제외 사유: `%s`' % json.dumps(r.get('candidatesFiltered') or {}, ensure_ascii=False, sort_keys=True))
+          print('- 정가 판정: `%s` · null 비율 `%s`' % (json.dumps(r.get('priceReasons') or {}, ensure_ascii=False, sort_keys=True), json.dumps(r.get('nullPriceRatio') or {}, ensure_ascii=False)))
+          if r.get('expired'):
+              print('\n### 마감 지나 제거된 항목 (앞 15건)')
+              for x in r['expired'][:15]:
+                  print('- `%s` %s · %s' % (x.get('id'), x.get('deadline'), x.get('title')))
+          if r.get('addedSample'):
+              print('\n### 새로 반영된 후보 (앞 12건)')
+              for x in r['addedSample']:
+                  print('- `%s` [%s/%s] %s · ¥%s · %s · %s' % (x.get('id'), x.get('game'), x.get('type'), x.get('shop'), x.get('priceJpy'), x.get('deadline'), x.get('url')))
+          if r.get('anomalies'):
+              print('\n### 이상치/검증 로그')
+              for a in r['anomalies'][:15]:
+                  print('- `%s`' % json.dumps(a, ensure_ascii=False))
+          PY
+
+      - name: Commit & push (가드 통과 + 변경 있을 때만)
+        if: steps.upd.outputs.wrote == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raffles.json
+          if git diff --cached --quiet; then
+            echo "스테이징할 변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          MSG="chore(raffles): 일본 응모 자동 정리 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') KST"
+          git commit -m "$MSG"
+          git push
+
+      - name: Skip notice (변경 없음 또는 안전 보류)
+        if: always() && steps.upd.outputs.wrote != 'true'
+        run: |
+          echo "::warning::응모 자동 커밋 생략 — safe=${{ steps.upd.outputs.safe }} changed=${{ steps.upd.outputs.changed }} wrote=${{ steps.upd.outputs.wrote }}"
