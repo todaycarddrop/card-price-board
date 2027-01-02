@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 16:53 KST",
+  "updatedAt": "2027-01-02 20:30 KST",
   "items": [
     {
       "id": "amazon-B0GXCRBL5J",
@@ -7,13 +7,21 @@
       "type": "invite",
       "title": "30th CELEBRATION BOX",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 7200,
+      "priceNote": "1BOX(20팩 · 1팩 6매) · 1팩 360엔(税込)×20팩 = 7,200엔",
+      "amazonPriceJpy": 7216,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0GXCRBL5J",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 1BOX(20팩) 정가 7,200엔(세금 포함) · Amazon 초대 표시가 ¥7,216(定価와 16엔 차이)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.30th.pokemon-card.com/product/m6a",
+      "evidence": [
+        "https://www.30th.pokemon-card.com/product/m6a",
+        "https://www.amazon.co.jp/dp/B0GXCRBL5J",
+        "https://www.c-labo.jp/shop/ikebukuro/blog/635165/"
+      ]
     },
     {
       "id": "amazon-B0GXCYMRGL",
@@ -21,13 +29,20 @@
       "type": "invite",
       "title": "30th 카드세트 フシギダネ/ヒトカゲ/ゼニガメ",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 1200,
+      "priceNote": "1세트(プロモカード フシギダネ·ヒトカゲ·ゼニガメ 각 1장 + 30th CELEBRATION 2팩 + 카드스탠드 1개) — BOX 아님",
+      "amazonPriceJpy": 1200,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0GXCYMRGL",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · BOX가 아닌 1세트(프로모 3장+30th 2팩+카드스탠드) 정가 1,200엔 · Amazon 표시가 ¥1,200",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.30th.pokemon-card.com/product/cardset",
+      "evidence": [
+        "https://www.30th.pokemon-card.com/product/cardset",
+        "https://www.amazon.co.jp/dp/B0GXCYMRGL"
+      ]
     },
     {
       "id": "amazon-B0F18J2CJF",
@@ -35,13 +50,20 @@
       "type": "invite",
       "title": "メガブレイブ BOX",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5400,
+      "priceNote": "1BOX(30팩 · 1팩 5매) · 1팩 180엔(税込)×30팩 = 5,400엔",
+      "amazonPriceJpy": null,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0F18J2CJF",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 정가는 공식 5,400엔(1BOX 30팩) · 현재 Amazon 초대 표시 없음(중고만 노출)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.pokemon-card.com/ex/m1/index.html",
+      "evidence": [
+        "https://www.pokemon-card.com/ex/m1/index.html",
+        "https://www.amazon.co.jp/dp/B0F18J2CJF"
+      ]
     },
     {
       "id": "amazon-B0FLCWJ1VK",
@@ -49,13 +71,20 @@
       "type": "invite",
       "title": "MEGA드림ex BOX (MEGAドリームex)",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5500,
+      "priceNote": "1BOX(10팩 · 1팩 10매) · 1팩 550엔(税込)×10팩 = 5,500엔",
+      "amazonPriceJpy": 5500,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0FLCWJ1VK",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 1BOX(10팩) 정가 5,500엔 · Amazon 표시가 ¥5,500",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.pokemon-card.com/ex/m2a/",
+      "evidence": [
+        "https://www.pokemon-card.com/ex/m2a/",
+        "https://www.amazon.co.jp/dp/B0FLCWJ1VK"
+      ]
     },
     {
       "id": "amazon-B0FSJXSPPX",
@@ -63,13 +92,20 @@
       "type": "invite",
       "title": "무니키스제로 BOX (ムニキスゼロ)",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5400,
+      "priceNote": "1BOX(30팩 · 1팩 5매) · 1팩 180엔(税込)×30팩 = 5,400엔",
+      "amazonPriceJpy": null,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0FSJXSPPX",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 정가는 공식 5,400엔(1BOX 30팩) · 현재 Amazon 초대 표시 없음(중고만 노출)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.pokemon-card.com/ex/m3/",
+      "evidence": [
+        "https://www.pokemon-card.com/ex/m3/",
+        "https://www.amazon.co.jp/dp/B0FSJXSPPX"
+      ]
     },
     {
       "id": "amazon-B0G1XB2STM",
@@ -77,13 +113,21 @@
       "type": "invite",
       "title": "닌자스피너 BOX (ニンジャスピナー)",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5400,
+      "priceNote": "1BOX(30팩 · 1팩 5매) · 1팩 180엔(税込)×30팩 = 5,400엔",
+      "amazonPriceJpy": null,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0G1XB2STM",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 정가는 공식 5,400엔(1BOX 30팩) · 현재 Amazon 초대 표시 없음(중고만 노출)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.pokemon-card.com/ex/m4/",
+      "evidence": [
+        "https://www.pokemon-card.com/ex/m4/",
+        "https://shibuyatsutaya.tsite.jp/article/1883.html",
+        "https://www.amazon.co.jp/dp/B0G1XB2STM"
+      ]
     },
     {
       "id": "amazon-B0HS6HQJSY",
@@ -91,13 +135,21 @@
       "type": "invite",
       "title": "OP-19 応答せよ、世界",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5760,
+      "priceNote": "1BOX(24팩 · 1팩 6매) · 1팩 240엔(税込)×24팩 = 5,760엔",
+      "amazonPriceJpy": 5782,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0HS6HQJSY",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 1BOX(24팩) 정가 5,760엔 · Amazon 초대 표시가 ¥5,782(定価와 22엔 차이)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.onepiece-cardgame.com/products/op19.html",
+      "evidence": [
+        "https://www.onepiece-cardgame.com/products/op19.html",
+        "https://www.yodobashi.com/product/100000001010363011/",
+        "https://www.amazon.co.jp/dp/B0HS6HQJSY"
+      ]
     },
     {
       "id": "amazon-B0HMZ9WLVZ",
@@ -105,13 +157,22 @@
       "type": "invite",
       "title": "EB-06 EAST BLUE",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5760,
+      "priceNote": "1BOX(24팩 · 1팩 6매) · 1BOX 5,760엔(税込)",
+      "amazonPriceJpy": 5782,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0HMZ9WLVZ",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 1BOX(24팩) 정가 5,760엔 · Amazon 초대 표시가 ¥5,782(定価와 22엔 차이)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://www.onepiece-cardgame.com/events/release-event-eb06.html",
+      "evidence": [
+        "https://www.onepiece-cardgame.com/events/release-event-eb06.html",
+        "https://onepiece-cardgame.com/products/eb06.html",
+        "https://www.yodobashi.com/product/100000001010320718/",
+        "https://www.amazon.co.jp/dp/B0HMZ9WLVZ"
+      ]
     },
     {
       "id": "amazon-B0G6J9VPN2",
@@ -133,13 +194,21 @@
       "type": "invite",
       "title": "OP-16 決戦の刻",
       "shop": "Amazon.co.jp",
-      "priceJpy": null,
+      "priceJpy": 5280,
+      "priceNote": "1BOX(24팩 · 1팩 6매) · 1팩 220엔(税込)×24팩 = 5,280엔",
+      "amazonPriceJpy": null,
       "deadline": null,
       "deadlineLabel": "상시 초대 접수",
       "method": "초대 요청",
       "url": "https://www.amazon.co.jp/dp/B0GN5JV7JS",
-      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수",
-      "verifiedAt": "2027-01-02"
+      "note": "당첨 시 메일 안내 · 판매처 Amazon.co.jp 확인 필수 · 정가는 공식 5,280엔(1BOX 24팩) · 현재 Amazon 초대 표시 없음(마켓플레이스만 노출)",
+      "verifiedAt": "2027-01-02",
+      "source": "https://onepiece-cardgame.com/events/product-info.html",
+      "evidence": [
+        "https://onepiece-cardgame.com/events/product-info.html",
+        "https://www.onepiece-cardgame.com/products/op16.html",
+        "https://www.amazon.co.jp/dp/B0GN5JV7JS"
+      ]
     },
     {
       "id": "onepiece-eb06-tsutaya-morimachi",
@@ -190,12 +259,29 @@
       "title": "포켓몬 카드 「30th CELEBRATION」 / 「하도우시커」 1BOX 구매권 추첨 (1/8 재판·둘 중 1종 선택)",
       "shop": "SuperKaBoS 敦賀店 (福井)",
       "priceJpy": null,
+      "priceNote": "2종 택1 — 단일 정가 아님(30th CELEBRATION 1BOX 7,200엔 / ハドウシーカー 1BOX 6,000엔)",
+      "priceVariants": [
+        {
+          "label": "ポケモンカード 拡張パック「30th CELEBRATION」1BOX(20팩)",
+          "jpy": 7200,
+          "basis": "e-starbox 응모 페이지 본문 販売価格"
+        },
+        {
+          "label": "ポケモンカード 拡張パック「ハドウシーカー」1BOX",
+          "jpy": 6000,
+          "basis": "e-starbox 응모 페이지 본문 販売価格"
+        }
+      ],
       "deadline": "2027-01-03T22:00:00+09:00",
       "deadlineLabel": "1/3(일) 22:00",
       "method": "Web",
       "url": "https://shoplottery.e-starbox.com/lottery/entry?code=6L8nYXeTfB",
       "note": "30th CELEBRATION 7,200엔 / 하도우시커 6,000엔 중 1종·1BOX만 선택 · 1인 1회 · 결과 1/6~7 · 점두 수령 1/8~10 21:00까지 · 얼굴사진 신분증·전화 확인 · 敦賀店 방문 구매 가능자만",
-      "verifiedAt": "2027-01-02"
+      "verifiedAt": "2027-01-02",
+      "source": "https://shoplottery.e-starbox.com/lottery/entry?code=6L8nYXeTfB",
+      "evidence": [
+        "https://shoplottery.e-starbox.com/lottery/entry?code=6L8nYXeTfB"
+      ]
     },
     {
       "id": "onepiece-op16-18-otaichi-mie",
@@ -204,12 +290,35 @@
       "title": "ONE PIECE 카드게임 「신의 지배」【OP-18】·「세계 최강의 전사」【OP-17】·「결전의 각」【OP-16】 중 1BOX 추첨 (재입고)",
       "shop": "お宝市番館 三重本店 (오타이치)",
       "priceJpy": null,
+      "priceNote": "3종 택1 · 공지 포스터·앱 모두 가격 미표기 — 단일 정가 아님",
+      "priceVariants": [
+        {
+          "label": "ブースターパック 神の支配【OP-18】1BOX(24팩)",
+          "jpy": 5760,
+          "basis": "공식 정가(점포·공지 미표기)"
+        },
+        {
+          "label": "ブースターパック 世界最強の戦士【OP-17】1BOX(24팩)",
+          "jpy": 5760,
+          "basis": "공식 정가(점포·공지 미표기)"
+        },
+        {
+          "label": "ブースターパック 決戦の刻【OP-16】1BOX(24팩)",
+          "jpy": 5280,
+          "basis": "공식 정가(점포·공지 미표기)"
+        }
+      ],
       "deadline": "2027-01-03T23:00:00+09:00",
       "deadlineLabel": "1/3(일) 23:00",
       "method": "앱",
       "url": "https://x.com/otaichimiecard/status/2138937968077529560",
-      "note": "お宝市番館 앱 회원 전용(앱 '추첨企画'에서 응모) · 3종 중 1종만 · 1인 1회 · 정가 각 5,760엔(상점 페이지 가격 미표기) · 결과 1/15 · 점두 수령 1/16~18 · 공지는 X 포스트",
-      "verifiedAt": "2027-01-02"
+      "note": "お宝市番館 앱 회원 전용(앱 '추첨企画'에서 응모) · 3종 중 1종만 · 1인 1회 · 정가 OP-18·OP-17 5,760엔 / OP-16 5,280엔(공지·앱에 가격 미표기) · 결과 1/15 · 점두 수령 1/16~18 · 공지는 X 포스트",
+      "verifiedAt": "2027-01-02",
+      "source": "https://x.com/otaichimiecard/status/2138937968077529560",
+      "evidence": [
+        "https://x.com/otaichimiecard/status/2138937968077529560",
+        "https://chusen-board.com/lottery/5205/"
+      ]
     },
     {
       "id": "pokemon-30th-kirin-otaroad",
@@ -386,12 +495,29 @@
       "title": "포켓몬 카드 「30th CELEBRATION」 / 「하도우시커」 1BOX 구매권 추첨 (1/8 재판·둘 중 1종 선택)",
       "shop": "KaBoS+GEO 三国店 (福井·게오 그룹)",
       "priceJpy": null,
+      "priceNote": "2종 택1 — 단일 정가 아님(ハドウシーカー 1BOX 6,000엔 / 30th CELEBRATION 1BOX 7,200엔)",
+      "priceVariants": [
+        {
+          "label": "ポケモンカード 拡張パック「ハドウシーカー」1BOX",
+          "jpy": 6000,
+          "basis": "e-starbox 응모 페이지 본문 販売価格"
+        },
+        {
+          "label": "ポケモンカード 拡張パック「30th CELEBRATION」1BOX(20팩)",
+          "jpy": 7200,
+          "basis": "e-starbox 응모 페이지 본문 販売価格"
+        }
+      ],
       "deadline": "2027-01-04T23:59:00+09:00",
       "deadlineLabel": "1/4(월) 23:59",
       "method": "Web",
       "url": "https://shoplottery.e-starbox.com/lottery/entry?code=gtkcnLoAmj",
       "note": "하도우시커 6,000엔 / 30th CELEBRATION 7,200엔 중 1종·1BOX · 1인 1회·본명 · 결과 1/6 저녁(응모결과 페이지) · 점두 수령 1/8~10 · 얼굴사진 신분증",
-      "verifiedAt": "2027-01-02"
+      "verifiedAt": "2027-01-02",
+      "source": "https://shoplottery.e-starbox.com/lottery/entry?code=gtkcnLoAmj",
+      "evidence": [
+        "https://shoplottery.e-starbox.com/lottery/entry?code=gtkcnLoAmj"
+      ]
     },
     {
       "id": "onepiece-premium-kumamoto-strawhat",
@@ -484,12 +610,34 @@
       "title": "ONE PIECE 카드게임 「결전의 각」【OP-16】·「세계 최강의 전사」【OP-17】·「Heroines Edition vol.2」【EB-05】 1BOX 추첨(택1)",
       "shop": "미스터맥스 (ミスターマックス·MrMax)",
       "priceJpy": null,
+      "priceNote": "3종 택1 · 가격 상이 — 단일 정가 아님(OP-16 5,253엔 / OP-17·EB-05 5,755엔, MrMax 표기 税込)",
+      "priceVariants": [
+        {
+          "label": "OP-16 決戦の刻 1BOX(24팩)",
+          "jpy": 5253,
+          "basis": "mrmax.jp 페이지 표시 税込(税抜4,776)"
+        },
+        {
+          "label": "OP-17 世界最強の戦士 1BOX(24팩)",
+          "jpy": 5755,
+          "basis": "mrmax.jp 페이지 표시 税込(税抜5,232)"
+        },
+        {
+          "label": "EB-05 Heroines Edition vol.2 1BOX(24팩)",
+          "jpy": 5755,
+          "basis": "mrmax.jp 페이지 표시 税込(税抜5,232)"
+        }
+      ],
       "deadline": "2027-01-11T23:59:00+09:00",
       "deadlineLabel": "1/11(월) 23:59",
       "method": "앱",
       "url": "https://mrmax.jp/special-campaign/843",
       "note": "OP-16 5,253엔 / OP-17·EB-05 5,755엔(세금 포함) · MrMax 앱 회원 + 기간 중 앱 회원증 제시 세별 3,000엔 이상 구매 + 앱 PUSH 허용 · 1인 1회 · 결과 1/19 9:00頃 · 지정 점포 구매 1/19~31 · 공지에 시각 미기재(집계 23:59)",
-      "verifiedAt": "2027-01-02"
+      "verifiedAt": "2027-01-02",
+      "source": "https://mrmax.jp/special-campaign/843",
+      "evidence": [
+        "https://mrmax.jp/special-campaign/843"
+      ]
     },
     {
       "id": "pokemon-151-luruna",

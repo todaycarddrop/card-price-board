@@ -1,10 +1,10 @@
-/* 한·일 포카 시세표 — Service Worker v34 (network-first, 오프라인 시에만 캐시 폴백)
+/* 한·일 포카 시세표 — Service Worker v35 (network-first, 오프라인 시에만 캐시 폴백)
    원칙: 이 워커 때문에 페이지·이미지가 막히면 안 된다.
    - 썸네일(/thumbs/*)은 가로채지 않고 브라우저 HTTP 캐시에 맡김
    - 카드 데이터(/data.json, ?v= 쿼리 포함)는 network-first + 실패 시 캐시 폴백
    - 일본 응모(/raffles.json)·한글판(/data_kr.json)·북미판(/data_en.json)도 /data.json 과 같은 network-first + 실패 시 캐시 폴백
    - 실패 시 Response.error 를 돌려주지 않음: 캐시 → 없으면 원래 네트워크 오류를 그대로 전달 */
-const CACHE = 'pcb-shell-v34';
+const CACHE = 'pcb-shell-v35';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 const DATA_PATH = '/data.json';
 const RAFFLES_PATH = '/raffles.json';
