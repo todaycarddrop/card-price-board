@@ -802,7 +802,7 @@ body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 .guide-steps li b { color: var(--text); font-weight: 800; }
 .guide-foot-note { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--fill); font-size: 11.5px; line-height: 1.5; color: var(--faint); }
 body.guide-open { overflow: hidden; }
-.toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); max-width: calc(100vw - 32px); background: #14181F; color: #FFFFFF; border-radius: 18px; padding: 11px 18px; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out; z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+.toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); max-width: calc(100vw - 32px); background: #14181F; color: #FFFFFF; border-radius: 18px; padding: 11px 18px; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out; z-index: 150; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-color-scheme: dark) { .toast { background: #F4F5F7; color: #111214; } }
 @media (max-width: 400px) { .tab-btn { font-size: 12.5px; } }
@@ -863,6 +863,27 @@ body.guide-open { overflow: hidden; }
 .coll-sub { margin-top: 9px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--quiet); }
 .coll-sub b { color: var(--text); font-weight: 700; }
 .coll-note { margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: var(--faint); word-break: keep-all; }
+/* ===== v27: ≡ 메뉴 드로어 ===== */
+.hero-menu { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255,255,255,0.14); color: #FFFFFF; font-size: 24px; font-weight: 600; line-height: 1; }
+.hero-menu:active { opacity: 0.8; }
+.hero-menu .mi { display: block; margin-top: -4px; }
+body.menu-open { overflow: hidden; }
+.menu-backdrop { position: fixed; inset: 0; z-index: 140; background: rgba(8, 11, 16, 0.48); opacity: 0; pointer-events: none; transition: opacity 200ms ease-out; }
+.menu-backdrop.open { opacity: 1; pointer-events: auto; }
+.menu-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 141; width: min(310px, 84vw); background: var(--card); color: var(--text); box-shadow: -12px 0 36px rgba(0,0,0,0.22); padding: calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; transform: translateX(104%); transition: transform 240ms cubic-bezier(.22,.8,.3,1); overflow-y: auto; visibility: hidden; }
+.menu-drawer.open { transform: translateX(0); visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .menu-drawer, .menu-backdrop { transition: none; } }
+.menu-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 8px; }
+.menu-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.menu-close { width: 38px; height: 38px; border-radius: 50%; background: var(--fill); color: var(--text); font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.menu-sec { margin-top: 10px; padding: 0 6px 6px; font-size: 11.5px; font-weight: 700; color: var(--faint); }
+.menu-nav { display: flex; flex-direction: column; gap: 3px; }
+.menu-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--text); text-align: left; }
+.menu-item:active { opacity: 0.7; }
+.menu-item.active { background: var(--key); color: var(--on-key); font-weight: 700; }
+.menu-item .q { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--fill); color: var(--text); font-size: 11px; font-weight: 800; }
+.menu-sep { height: 1px; background: var(--fill); margin: 14px 4px 2px; }
+.menu-foot { margin-top: auto; padding: 18px 6px 2px; font-size: 11.5px; line-height: 1.55; color: var(--faint); }
 </style>
 </head>
 <body>
@@ -876,6 +897,7 @@ body.guide-open { overflow: hidden; }
         <div class="hero-meta">일본판 PSA 10 시세 DB 406종 + 전 세계 카드 실시간 검색 · 1JPY = <span id="heroFx">8.17</span>원</div>
       </div>
       <div class="hero-actions">
+        <button class="hero-menu" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="menuDrawer" aria-expanded="false"><span class="mi" aria-hidden="true">≡</span></button>
         <button class="hero-guide" id="guideBtn" type="button" aria-label="이용 가이드 열기"><span class="q" aria-hidden="true">?</span> 이용 가이드</button>
         <a class="hero-yt" href="https://www.youtube.com/@todaycarddrop" target="_blank" rel="noopener noreferrer">▶ 오늘의 카드 드롭</a>
         <button class="hero-share" id="siteShareBtn" type="button" aria-label="시세표 링크 공유">🔗 공유</button>
@@ -1198,6 +1220,31 @@ body.guide-open { overflow: hidden; }
   </div>
 </div>
 
+<!-- v27: ≡ 메뉴 드로어 -->
+<div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+<aside class="menu-drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="메뉴" aria-hidden="true">
+  <div class="menu-head">
+    <div class="menu-title">메뉴</div>
+    <button class="menu-close" id="menuCloseBtn" type="button" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <div class="menu-sec">바로 이동</div>
+  <nav class="menu-nav" aria-label="바로 이동">
+    <button class="menu-item" type="button" data-menu-tab="board">시세표</button>
+    <button class="menu-item" type="button" data-menu-tab="raffles">일본 응모</button>
+    <button class="menu-item" type="button" data-menu-tab="calc">계산기</button>
+    <button class="menu-item" type="button" data-menu-tab="mine">관심·보유</button>
+  </nav>
+  <div class="menu-sep"></div>
+  <div class="menu-sec">도구·안내</div>
+  <nav class="menu-nav" aria-label="도구·안내">
+    <button class="menu-item" id="menuGuideBtn" type="button"><span class="q" aria-hidden="true">?</span> 이용 가이드</button>
+    <button class="menu-item" id="menuShareBtn" type="button">사이트 공유</button>
+    <a class="menu-item" href="https://www.youtube.com/@todaycarddrop" target="_blank" rel="noopener noreferrer">▶ 오늘의 카드 드롭</a>
+    <a class="menu-item" href="https://open.kakao.com/o/sk2oZR3i" target="_blank" rel="noopener noreferrer">제휴·문의</a>
+  </nav>
+  <div class="menu-foot">v27 · 시세 DB <span id="menuCardCount">406종</span><br>매일 09:00 · 21:00 자동 갱신</div>
+</aside>
+
 <!-- DETAIL SHEET -->
 <div class="overlay" id="overlay">
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="카드 상세">
@@ -1407,6 +1454,8 @@ function renderHero() {
     if (isStarred(c.kid)) star++;
   }
   document.getElementById('statTotal').textContent = CARDS.length + '종';
+  const mc = document.getElementById('menuCardCount');
+  if (mc) mc.textContent = CARDS.length + '종';
   document.getElementById('statBuy').textContent = buy;
   document.getElementById('statNear').textContent = near;
   document.getElementById('statStar').textContent = star;
@@ -2102,6 +2151,11 @@ function histReplace(st, hash) {
 }
 function setTabRaw(tab) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.menu-item[data-menu-tab]').forEach(b => {
+    const on = b.dataset.menuTab === tab;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   document.getElementById('tab-board').classList.toggle('hidden', tab !== 'board');
   document.getElementById('tab-raffles').classList.toggle('hidden', tab !== 'raffles');
   document.getElementById('tab-calc').classList.toggle('hidden', tab !== 'calc');
@@ -2159,6 +2213,7 @@ function closeTcg() {
   showTcgSection(false);
 }
 window.addEventListener('popstate', function (e) {
+  closeMenu();
   applyHistory((e && e.state) ? e.state : (history.state || { view: 'board' }));
 });
 
@@ -3142,7 +3197,59 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+/* =====================  v27: ≡ 메뉴 드로어  ===================== */
+function openMenu() {
+  const d = document.getElementById('menuDrawer'), bd = document.getElementById('menuBackdrop'), btn = document.getElementById('menuBtn');
+  if (!d) return;
+  d.classList.add('open'); d.setAttribute('aria-hidden', 'false');
+  if (bd) bd.classList.add('open');
+  document.body.classList.add('menu-open');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+  const cb = document.getElementById('menuCloseBtn');
+  if (cb) { try { cb.focus(); } catch (e) {} }
+}
+function closeMenu() {
+  const d = document.getElementById('menuDrawer');
+  if (!d || !d.classList.contains('open')) return;
+  const bd = document.getElementById('menuBackdrop'), btn = document.getElementById('menuBtn');
+  d.classList.remove('open'); d.setAttribute('aria-hidden', 'true');
+  if (bd) bd.classList.remove('open');
+  document.body.classList.remove('menu-open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function isMenuOpen() {
+  const d = document.getElementById('menuDrawer');
+  return !!(d && d.classList.contains('open'));
+}
+function initMenu() {
+  const d = document.getElementById('menuDrawer');
+  if (!d) return;
+  const btn = document.getElementById('menuBtn'), bd = document.getElementById('menuBackdrop'), cb = document.getElementById('menuCloseBtn');
+  if (btn) btn.addEventListener('click', openMenu);
+  if (bd) bd.addEventListener('click', closeMenu);
+  if (cb) cb.addEventListener('click', function () { closeMenu(); try { if (btn) btn.focus(); } catch (e) {} });
+  d.querySelectorAll('[data-menu-tab]').forEach(b => b.addEventListener('click', function () {
+    const t = b.dataset.menuTab;
+    closeMenu();
+    switchTab(t);
+  }));
+  const mg = document.getElementById('menuGuideBtn');
+  if (mg) mg.addEventListener('click', function () { closeMenu(); openGuide(); });
+  const ms = document.getElementById('menuShareBtn');
+  if (ms) ms.addEventListener('click', function () { closeMenu(); shareSite(); });
+  d.querySelectorAll('a.menu-item').forEach(a => a.addEventListener('click', function () { setTimeout(closeMenu, 80); }));
+  document.addEventListener('keydown', function (e) {
+    if (!isMenuOpen()) return;
+    if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+      e.preventDefault();
+      closeMenu();
+      try { if (btn) btn.focus(); } catch (err) {}
+    }
+  });
+}
+
 initGuide();
+initMenu();
 renderCalc();
 renderDataState();
 loadCards();
