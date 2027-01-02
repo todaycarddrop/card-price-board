@@ -848,6 +848,21 @@ body.guide-open { overflow: hidden; }
 .rf-foot { margin-top: 14px; padding: 0 2px 4px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
 .rf-updated { font-weight: 700; color: var(--text); font-size: 12px; }
 .rf-tip { margin-top: 3px; color: var(--faint); }
+.rf-chips .chip { white-space: nowrap; }
+/* ===== v27: 예산별 빠른 필터 · 내 컬렉션 시세 합계 ===== */
+.budget-seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--card); }
+.budget-seg button { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 0 6px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; letter-spacing: -0.01em; }
+.budget-seg button.active { background: var(--key); color: var(--on-key); font-weight: 700; }
+.coll-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.coll-title { font-size: 13px; font-weight: 700; color: var(--quiet); letter-spacing: -0.01em; }
+.coll-share { flex-shrink: 0; min-height: 34px; padding: 0 13px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.coll-share:disabled { opacity: 0.4; }
+.coll-main { margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.coll-num { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.coll-count { flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
+.coll-sub { margin-top: 9px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--quiet); }
+.coll-sub b { color: var(--text); font-weight: 700; }
+.coll-note { margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: var(--faint); word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -927,6 +942,12 @@ body.guide-open { overflow: hidden; }
           <option value="recAsc">추천가 낮은순</option>
           <option value="popAsc">팝수 적은순</option>
         </select>
+      </div>
+      <div class="budget-seg" id="budgetChips" role="group" aria-label="예산별 빠른 필터">
+        <button type="button" class="active" data-budget="all" aria-pressed="true">예산 전체</button>
+        <button type="button" data-budget="low" aria-pressed="false">~30만</button>
+        <button type="button" data-budget="mid" aria-pressed="false">30~100만</button>
+        <button type="button" data-budget="high" aria-pressed="false">100만+</button>
       </div>
       <div class="chips" id="groupChips">
         <button class="chip active" data-group="all">전체 <span class="cnt">406</span></button>
@@ -1040,6 +1061,18 @@ body.guide-open { overflow: hidden; }
 
   <!-- TAB 3: MINE -->
   <section id="tab-mine" class="hidden">
+    <section class="panel coll-card" id="mineCollection" aria-label="내 컬렉션 시세 합계">
+      <div class="coll-head">
+        <div class="coll-title">내 컬렉션 시세 합계</div>
+        <button class="coll-share" id="collShareBtn" type="button" disabled>합계 공유</button>
+      </div>
+      <div class="coll-main">
+        <div class="coll-num" id="collTotal">—</div>
+        <div class="coll-count" id="collCount">보유 0종</div>
+      </div>
+      <div class="coll-sub"><span>추천 매입가 합계</span><b id="collRec">—</b></div>
+      <div class="coll-note" id="collNote">크림 최저 판매 실결제 기준</div>
+    </section>
     <div class="panel" id="mineSummary">
       <h2>내 관심 · 보유 현황</h2>
       <div class="desc" id="mineDesc">카드 행에서 ★을 누르거나 상세 화면에서 보유 체크를 하면 여기 모여요. 저장은 이 브라우저에만 됩니다.</div>
@@ -1077,6 +1110,8 @@ body.guide-open { overflow: hidden; }
     </div>
     <div class="chips rf-chips" id="raffleChips">
       <button class="chip active" type="button" data-rf="all">전체 <span class="cnt" id="rfCntAll">0</span></button>
+      <button class="chip" type="button" data-rf="online">온라인 <span class="cnt" id="rfCntOnline">0</span></button>
+      <button class="chip" type="button" data-rf="store">점포 방문 <span class="cnt" id="rfCntStore">0</span></button>
       <button class="chip" type="button" data-rf="pokemon">포켓몬 <span class="cnt" id="rfCntPokemon">0</span></button>
       <button class="chip" type="button" data-rf="onepiece">원피스 <span class="cnt" id="rfCntOnepiece">0</span></button>
       <button class="chip" type="button" data-rf="lottery">추첨 <span class="cnt" id="rfCntLottery">0</span></button>
@@ -1377,9 +1412,25 @@ function renderHero() {
   document.getElementById('statStar').textContent = star;
 }
 
+/* v27: 예산별 빠른 필터 — 크림 최저 판매 실결제(askSettle) 우선, 없으면 추천 매입가(rec). 둘 다 없으면 예산 필터에서만 제외. */
+function budgetPrice(c) {
+  const a = Number(c.askSettle), r = Number(c.rec);
+  if (isFinite(a) && a > 0) return a;
+  if (isFinite(r) && r > 0) return r;
+  return null;
+}
+function budgetMatch(c, b) {
+  if (!b || b === 'all') return true;
+  const p = budgetPrice(c);
+  if (p == null) return false;
+  if (b === 'low') return p <= 300000;
+  if (b === 'mid') return p > 300000 && p <= 1000000;
+  if (b === 'high') return p > 1000000;
+  return true;
+}
 const PAGE_SIZE = 20;
 let boardSig = null;
-const state = { group: 'all', grade: 'all', tier: 'all', recOnly: false, sort: 'rank', limit: PAGE_SIZE };
+const state = { group: 'all', grade: 'all', tier: 'all', budget: 'all', recOnly: false, sort: 'rank', limit: PAGE_SIZE };
 
 function cmpCards(a, b) {
   if (state.sort === 'prox') {
@@ -1477,6 +1528,7 @@ function renderBoard() {
     if (state.group !== 'all' && c.group !== state.group) return false;
     if (state.grade !== 'all' && c.gradeGroup !== state.grade) return false;
     if (state.tier !== 'all' && c.tier !== state.tier) return false;
+    if (!budgetMatch(c, state.budget)) return false;
     if (state.recOnly && statusInfo(c).cls !== 'buy') return false;
     if (q && hay(c).indexOf(q) === -1) return false;
     return true;
@@ -1520,7 +1572,7 @@ function renderBoard() {
 /* =====================  v6: 목록 30종 페이지네이션  ===================== */
 function boardSigNow() {
   const inp = document.getElementById('searchInput');
-  return [inp ? inp.value : '', state.group, state.grade, state.tier, state.recOnly, state.sort].join('|');
+  return [inp ? inp.value : '', state.group, state.grade, state.tier, state.budget, state.recOnly, state.sort].join('|');
 }
 function renderBoardMore(shown, total) {
   const row = document.getElementById('boardMore');
@@ -1566,7 +1618,77 @@ function jumpToMenu() {
   try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
 }
 
+/* v27: 내 컬렉션 시세 합계 — 보유 체크한 카드의 크림 최저 판매 실결제 합계(없으면 추천가 대체) + 추천 매입가 합계 */
+function collStats() {
+  const owned = CARDS.filter(function (c) { return isOwned(c.kid); });
+  let askTotal = 0, recTotal = 0, missAsk = 0, missBoth = 0;
+  owned.forEach(function (c) {
+    const a = Number(c.askSettle), r = Number(c.rec);
+    const hasA = isFinite(a) && a > 0;
+    const hasR = isFinite(r) && r > 0;
+    if (hasA) askTotal += a;
+    else if (hasR) { askTotal += r; missAsk++; }
+    else missBoth++;
+    if (hasR) recTotal += r;
+  });
+  return { count: owned.length, askTotal: askTotal, recTotal: recTotal, missAsk: missAsk, missBoth: missBoth };
+}
+function collShareText() {
+  const s = collStats();
+  let amt = nfmt(s.askTotal) + '원';
+  if (s.askTotal >= 10000) amt = '약 ' + nfmt(Math.round(s.askTotal / 10000)) + '만 원';
+  let t = '내 포카 컬렉션 ' + s.count + '종 · 현재 시세 합계 ' + amt;
+  if (s.missAsk) t += ' (실결제 미등록 ' + s.missAsk + '종은 추천가 기준)';
+  return t + '\n한·일 포카 시세표 ' + SITE_URL;
+}
+function collShare() {
+  const s = collStats();
+  if (!s.count) return;
+  const text = collShareText();
+  function fallback() {
+    copyText(text, function (ok) { showToast(ok ? '합계를 복사했어요' : '합계를 복사하지 못했어요.'); });
+  }
+  try {
+    if (navigator.share && typeof navigator.share === 'function') {
+      const res = navigator.share({ title: '내 포카 컬렉션 시세 합계', text: text });
+      if (res && res.then) {
+        res.then(function () {}, function (err) { if (err && err.name === 'AbortError') return; fallback(); });
+        return;
+      }
+      return;
+    }
+  } catch (e) {}
+  fallback();
+}
+function renderMineCollection() {
+  const numEl = document.getElementById('collTotal');
+  if (!numEl) return;
+  const cntEl = document.getElementById('collCount');
+  const recEl = document.getElementById('collRec');
+  const noteEl = document.getElementById('collNote');
+  const btn = document.getElementById('collShareBtn');
+  if (DATA_STATE !== 'ready') {
+    numEl.textContent = '—'; cntEl.textContent = '보유 0종'; recEl.textContent = '—';
+    noteEl.textContent = DATA_STATE === 'error' ? '카드 데이터를 불러오지 못했어요.' : '카드 데이터를 불러오는 중이에요.';
+    if (btn) btn.disabled = true;
+    return;
+  }
+  const s = collStats();
+  let note = '크림 최저 판매 실결제 기준';
+  if (!s.count) note = '아직 보유 체크한 카드가 없어요.';
+  else {
+    if (s.missAsk) note += ' · 실결제 미등록 ' + s.missAsk + '종은 추천가 기준';
+    if (s.missBoth) note += ' · 시세 미등록 ' + s.missBoth + '종 제외';
+  }
+  numEl.textContent = s.count ? nfmt(s.askTotal) + '원' : '0원';
+  cntEl.textContent = '보유 ' + s.count + '종';
+  recEl.textContent = s.count && s.recTotal ? nfmt(s.recTotal) + '원' : '—';
+  noteEl.textContent = note;
+  if (btn) btn.disabled = !s.count;
+}
+
 function renderMine() {
+  renderMineCollection();
   if (DATA_STATE !== 'ready') {
     const mt = document.getElementById('mineTotals');
     const ml = document.getElementById('mineList');
@@ -2604,6 +2726,14 @@ function rfGameOf(it) {
   const g = String(it && it.game || '').toLowerCase();
   return g || '';
 }
+/* v27: 접수 방법 — 점포 방문(현장) 키워드가 제목·방법·비고에 있으면 store, 그 외 온라인 접수는 online.
+   '점두 수령 불가'·'방문 불필요'처럼 방문하지 않는다고 밝힌 문구는 지우고 판별해 통판 전용 응모가 점포로 새지 않게 한다. */
+const RF_STORE_RE = /(점내|QR|방문|점두|店頭|来店|店舗受付|店舗受取)/i;
+const RF_STORE_NEG_RE = /(점두\s*수령\s*불가|점포\s*방문\s*불가|방문\s*불필요|방문\s*없이|점내\s*없음|店頭受取不可|来店不要)/g;
+function rfChannelOf(it) {
+  const s = [it && it.title, it && it.method, it && it.note].filter(Boolean).join(' ').replace(RF_STORE_NEG_RE, ' ');
+  return RF_STORE_RE.test(s) ? 'store' : 'online';
+}
 function rfParseDeadline(s) {
   if (!s) return null;
   let str = String(s).trim();
@@ -2742,11 +2872,12 @@ function renderRaffles() {
   }
   const live = RAFFLES.filter(rfIsLive).slice();
   live.sort(function (a, b) { return rfSortKey(a) - rfSortKey(b); });
-  const counts = { all: live.length, pokemon: 0, onepiece: 0, lottery: 0, invite: 0, preorder: 0 };
+  const counts = { all: live.length, pokemon: 0, onepiece: 0, lottery: 0, invite: 0, preorder: 0, online: 0, store: 0 };
   live.forEach(function (it) {
     const g = rfGameOf(it), t = rfTypeOf(it);
     if (Object.prototype.hasOwnProperty.call(counts, g) && g !== 'all') counts[g]++;
     if (Object.prototype.hasOwnProperty.call(counts, t) && t !== 'all') counts[t]++;
+    counts[rfChannelOf(it)]++;
   });
   rfSetCount('rfCntAll', counts.all);
   rfSetCount('rfCntPokemon', counts.pokemon);
@@ -2754,9 +2885,12 @@ function renderRaffles() {
   rfSetCount('rfCntLottery', counts.lottery);
   rfSetCount('rfCntInvite', counts.invite);
   rfSetCount('rfCntPreorder', counts.preorder);
+  rfSetCount('rfCntOnline', counts.online);
+  rfSetCount('rfCntStore', counts.store);
   const q = RAFFLE_QUERY.trim().toLowerCase();
   const shown = live.filter(function (it) {
-    const chipOk = RAFFLE_FILTER === 'all' || rfGameOf(it) === RAFFLE_FILTER || rfTypeOf(it) === RAFFLE_FILTER;
+    const chipOk = RAFFLE_FILTER === 'all' || rfGameOf(it) === RAFFLE_FILTER || rfTypeOf(it) === RAFFLE_FILTER ||
+      ((RAFFLE_FILTER === 'online' || RAFFLE_FILTER === 'store') && rfChannelOf(it) === RAFFLE_FILTER);
     return chipOk && rfMatchQuery(it, q);
   });
   if (!shown.length) {
@@ -2841,6 +2975,20 @@ if (raffleListEl) {
   });
 }
 const groupChipsEl = document.getElementById('groupChips');
+const budgetChipsEl = document.getElementById('budgetChips');
+if (budgetChipsEl) {
+  budgetChipsEl.querySelectorAll('button').forEach(ch => {
+    ch.addEventListener('click', () => {
+      state.budget = ch.dataset.budget || 'all';
+      budgetChipsEl.querySelectorAll('button').forEach(x => {
+        const on = x === ch;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderBoard();
+    });
+  });
+}
 groupChipsEl.querySelectorAll('.chip').forEach(ch => {
   ch.addEventListener('click', () => {
     state.group = ch.dataset.group;
@@ -2884,10 +3032,11 @@ searchClearEl.addEventListener('click', () => {
 syncSearchClear();
 function resetBoardFilters() {
   searchInputEl.value = '';
-  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.recOnly = false; state.sort = 'rank';
+  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.budget = 'all'; state.recOnly = false; state.sort = 'rank';
   groupChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.group === 'all'));
   gradeChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.grade === 'all'));
   tierChipsEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.tier === 'all'));
+  if (budgetChipsEl) budgetChipsEl.querySelectorAll('button').forEach(x => { const on = (x.dataset.budget || 'all') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.getElementById('recOnly').setAttribute('aria-pressed', 'false');
   document.getElementById('sortSelect').value = 'rank';
   syncSearchClear();
@@ -2911,6 +3060,7 @@ document.getElementById('calcSnkJpy').value = '535000';
 
 // v4: 사이트 공유 · 관심·보유 백업/복원 버튼
 document.getElementById('siteShareBtn').addEventListener('click', shareSite);
+document.getElementById('collShareBtn').addEventListener('click', collShare);
 // v6: 목록 더 보기 · 전체 펼치기 · 플로팅 이동 버튼
 document.getElementById('moreBtn').addEventListener('click', boardMore);
 document.getElementById('moreAllBtn').addEventListener('click', boardShowAll);
