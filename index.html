@@ -909,6 +909,23 @@ body.menu-open { overflow: hidden; }
 .menu-item .q { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--fill); color: var(--text); font-size: 11px; font-weight: 800; }
 .menu-sep { height: 1px; background: var(--fill); margin: 14px 4px 2px; }
 .menu-foot { margin-top: auto; padding: 18px 6px 2px; font-size: 11.5px; line-height: 1.55; color: var(--faint); }
+/* ===== v31: JP | KR | EN 판본 스위치 · 판본별 기준 안내 ===== */
+.lang-switch { margin-top: 8px; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--card); }
+.lang-btn { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 0 4px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; letter-spacing: -0.01em; }
+.lang-btn .lc { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; opacity: 0.72; }
+.lang-btn.active { background: var(--key); color: var(--on-key); font-weight: 700; }
+.lang-btn.active .lc { opacity: 0.95; }
+@media (max-width: 360px) { .lang-btn { font-size: 11.5px; gap: 3px; } .lang-btn .lc { font-size: 10px; } }
+.mkt-guide { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; background: var(--card); border-radius: 14px; padding: 10px 12px; font-size: 11.5px; font-weight: 500; line-height: 1.4; color: var(--quiet); }
+.mkt-guide b { color: var(--text); font-weight: 800; }
+.mkt-guide .gdot { flex: none; width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
+body.ed-kr #top5Strip, body.ed-en #top5Strip,
+body.ed-kr #groupChips, body.ed-en #groupChips,
+body.ed-kr #gradeChips, body.ed-en #gradeChips,
+body.ed-kr #tierChips, body.ed-en #tierChips,
+body.ed-kr #budgetChips, body.ed-en #budgetChips,
+body.ed-kr .tier-help, body.ed-en .tier-help,
+body.ed-kr .hero-more, body.ed-en .hero-more { display: none !important; }
 </style>
 </head>
 <body>
@@ -922,7 +939,7 @@ body.menu-open { overflow: hidden; }
           <button class="hero-menu" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="menuDrawer" aria-expanded="false"><span class="mi" aria-hidden="true">≡</span></button>
           <h1>한·일 포카 시세표</h1>
         </div>
-        <div class="hero-meta">일본판 PSA 10 시세 DB 500종 + 전 세계 카드 실시간 검색 · 1JPY = <span id="heroFx">8.17</span>원</div>
+        <div class="hero-meta"><span id="heroMetaLead">일본판 PSA 10 시세 DB 500종 + 전 세계 카드 실시간 검색</span> · 1JPY = <span id="heroFx">8.17</span>원</div>
       </div>
     </div>
     <div class="hero-quick">
@@ -969,6 +986,14 @@ body.menu-open { overflow: hidden; }
     <button class="tab-btn" data-tab="calc">계산기</button>
     <button class="tab-btn" data-tab="mine">관심·보유</button>
   </nav>
+
+  <!-- v31: JP | KR | EN 판본 스위치 -->
+  <div class="lang-switch" id="langSwitch" role="tablist" aria-label="판본 선택 (일본판·한글판·북미판)">
+    <button type="button" class="lang-btn active" data-lang="jp" role="tab" aria-selected="true">JP 일반 <span class="lc" id="lcJp">500</span></button>
+    <button type="button" class="lang-btn" data-lang="kr" role="tab" aria-selected="false">KR 한글판 <span class="lc" id="lcKr">9</span></button>
+    <button type="button" class="lang-btn" data-lang="en" role="tab" aria-selected="false">EN 북미판 <span class="lc" id="lcEn">9</span></button>
+  </div>
+  <div class="mkt-guide hidden" id="mktGuide"></div>
 
   <!-- TAB 1: BOARD -->
   <section id="tab-board">
@@ -1319,7 +1344,7 @@ const SITE_URL = 'https://card-price-board.todaycarddrop.workers.dev/';
 const TCG_EXTRA_MAP = {"지우개굴닌자":["Greninja","ゲッコウガ"],"고대뮤":["Mew","ミュウ"],"아머드 뮤츠":["Mewtwo","ミュウツー"],"알로라라이츄":["Raichu","ライチュウ"]};
 Object.keys(TCG_EXTRA_MAP).forEach(function(k){ TCG_NAME_MAP[k] = TCG_EXTRA_MAP[k]; });
 
-const GROUP_LABEL = { invest30:'핵심 30', tagteam:'태그팀 GX', cand:'재채점 후보', promo:'프로모·확장', mewtwo:'뮤츠', mew:'뮤', legacy25:'구판 인기 25', trainers:'트레이너즈', popular:'입문·신탄', singles2627:'신탄 인기 20', pikachu25:'피카츄 25', charizard_eevee22:'리자몽·이브이 22', hot30:'인기 30', popular500:'인기 확장 94' };
+const GROUP_LABEL = { invest30:'핵심 30', tagteam:'태그팀 GX', cand:'재채점 후보', promo:'프로모·확장', mewtwo:'뮤츠', mew:'뮤', legacy25:'구판 인기 25', trainers:'트레이너즈', popular:'입문·신탄', singles2627:'신탄 인기 20', pikachu25:'피카츄 25', charizard_eevee22:'리자몽·이브이 22', hot30:'인기 30', popular500:'인기 확장 94', kr:'한글판', en:'북미판' };
 const GROUP_TAG = {
   invest30: { cls:'top22', txt:'핵심 30' },
   tagteam: { cls:'tt', txt:'태그팀' },
@@ -1334,7 +1359,9 @@ const GROUP_TAG = {
   pikachu25: { cls:'ext', txt:'피카츄' },
   charizard_eevee22: { cls:'ext', txt:'이브이' },
   hot30: { cls:'ext', txt:'인기 30' },
-  popular500: { cls:'ext', txt:'인기 확장' }
+  popular500: { cls:'ext', txt:'인기 확장' },
+  kr: { cls:'ext', txt:'한글판' },
+  en: { cls:'ext', txt:'북미판' }
 };
 const GROUP_ORDER = { hot30:0, invest30:1, pikachu25:2, charizard_eevee22:3, tagteam:4, mewtwo:5, mew:6, legacy25:7, trainers:8, popular:9, singles2627:10, promo:11, popular500:12, cand:13 };
 const TIER_LABEL = { A:'A급 −15%', B:'B급 −20%', C:'C급 −30%' };
@@ -1426,7 +1453,7 @@ function hay(c) {
 const thumbSrc = c => (c.thumb ? c.thumb : PLACEHOLDER);
 const tierPill = c => {
   if (!c.tier) return '';
-  const txt = (c.rec != null) ? TIER_LABEL[c.tier] : TIER_SHORT[c.tier];
+  const txt = c.tierLabel ? c.tierLabel : ((c.rec != null) ? TIER_LABEL[c.tier] : TIER_SHORT[c.tier]);
   return '<span class="pill t' + c.tier + '">' + txt + '</span>';
 };
 const groupTag = c => {
@@ -1468,7 +1495,8 @@ function statusInfo(c) {
   if (c.sig === 'bidok') return { cls: 'bidok', label: '구매입찰 ≤ 추천', pct: c.pctBid != null ? c.pctBid : 999 };
   if (c.sig === 'near') return { cls: 'near', label: '근접 ' + pctFmt(c.pctAsk), pct: pAsk };
   if (c.sig === 'caution') return { cls: 'warn', label: '구매입찰 > 추천', pct: c.pctBid != null ? c.pctBid : 999 };
-  return { cls: 'muted', label: c.askSettle && c.pctAsk != null ? pctFmt(c.pctAsk) : '대기', pct: pAsk };
+  if (c.lang === 'en' && !c.askSettle && !c.bid) return { cls: 'muted', label: 'eBay 실착지 기준', pct: pAsk };
+  return { cls: 'muted', label: c.askSettle && c.pctAsk != null ? pctFmt(c.pctAsk) : (c.lang ? '호가 없음' : '대기'), pct: pAsk };
 }
 
 /* 할인율(근접도): 현재 시장을 대표하는 값(판매 실결제 → 최근 체결 → 구매입찰)의 추천가 대비 % */
@@ -1547,6 +1575,23 @@ function discText(c) {
   return c.disc > 0 ? '스니커덩크 −' + c.disc.toFixed(1) + '%' : '스니커덩크 +' + Math.abs(c.disc).toFixed(1) + '%';
 }
 
+function tradeLineHTML(c) {
+  if (c.lang === 'kr') {
+    const parts = [];
+    if (c.rn) parts.push('크림 최근 체결 ' + won(c.rn) + (c.rd ? ' (' + esc(c.rd) + ')' : ''));
+    if (c.ask) parts.push('판매입찰 ' + won(c.ask));
+    else if (c.bid) parts.push('구매입찰 ' + won(c.bid));
+    return parts.length ? '<div class="rtrade">' + parts.join(' · ') + '</div>' : '';
+  }
+  if (c.lang === 'en') {
+    const parts = [];
+    if (c.ebayMinUsd != null) parts.push('eBay $' + nfmt(c.ebayMinUsd) + ' · 실착지 ' + man(c.ebayLandedKrw));
+    if (c.rn) parts.push('크림 체결 ' + man(c.rn));
+    else if (c.ask) parts.push('크림 입찰 ' + man(c.ask));
+    return parts.length ? '<div class="rtrade">' + parts.join(' · ') + '</div>' : '';
+  }
+  return snkTradeOf(c).jpy != null ? '<div class="rtrade">스니커덩크 최근 체결가 ' + jpyFmt(snkTradeOf(c).jpy) + ' (' + esc(snkTradeOf(c).date || '날짜 미확인') + ')</div>' : '';
+}
 function makeRowHTML(c) {
   const s = statusInfo(c);
   const starOn = isStarred(c.kid);
@@ -1561,7 +1606,7 @@ function makeRowHTML(c) {
       <div class="rmain">
         <div class="rname">${esc(c.name)}</div>
         <div class="rcode">${groupTag(c)}${esc(c.grade)} · ${esc(c.set)} · ${esc(c.code)}</div>
-        ${snkTradeOf(c).jpy != null ? `<div class="rtrade">스니커덩크 최근 체결가 ${jpyFmt(snkTradeOf(c).jpy)} (${esc(snkTradeOf(c).date || '날짜 미확인')})</div>` : ''}
+        ${tradeLineHTML(c)}
         <div class="rprices">
           <span class="pill ${s.cls}">${s.label}</span>
           ${tierPill(c)}
@@ -1783,15 +1828,16 @@ function renderMine() {
   }
   const starred = CARDS.filter(c => isStarred(c.kid) || isOwned(c.kid));
   const owned = CARDS.filter(c => isOwned(c.kid));
-  const totalSnk = owned.reduce((sum, c) => sum + (c.snkSettle || 0), 0);
+  const _isJp = EDITION === 'jp';
+  const totalSnk = owned.reduce((sum, c) => sum + (_isJp ? (c.snkSettle || 0) : (c.askSettle || c.rn || c.rec || 0)), 0);
   const totalBuy = owned.reduce((sum, c) => sum + (getBuyPrice(c.kid) || 0), 0);
   const diff = totalBuy > 0 ? totalSnk - totalBuy : 0;
 
   document.getElementById('mineTotals').innerHTML = `
     <div class="rline"><span class="k">관심(★) / 보유 카드</span><span class="v">${CARDS.filter(c => isStarred(c.kid)).length}장 / ${owned.length}장</span></div>
-    <div class="rline"><span class="k">보유 스니커덩크 실착지 합계</span><span class="v">${won(totalSnk)}</span></div>
+    <div class="rline"><span class="k">보유 ${_isJp ? '스니커덩크 실착지' : '시세'} 합계</span><span class="v">${won(totalSnk)}</span></div>
     <div class="rline"><span class="k">입력 매입가 합계</span><span class="v">${totalBuy ? won(totalBuy) : '—'}</span></div>
-    ${totalBuy ? `<div class="rline ${diff >= 0 ? 'pos' : 'neg'}"><span class="k">스니커덩크 기준 차익</span><span class="v">${diff >= 0 ? '+' : ''}${won(diff)}</span></div>` : ''}
+    ${totalBuy ? `<div class="rline ${diff >= 0 ? 'pos' : 'neg'}"><span class="k">${_isJp ? '스니커덩크' : '시세'} 기준 차익</span><span class="v">${diff >= 0 ? '+' : ''}${won(diff)}</span></div>` : ''}
   `;
   const el = document.getElementById('mineList');
   if (!starred.length) {
@@ -1869,7 +1915,10 @@ function shareLink(url, title, text) {
   fallback();
 }
 function shareUrlFor(kid) { return SITE_URL + '?card=' + encodeURIComponent(kid); }
-function shareSite() { shareLink(SITE_URL, '한·일 포카 시세표', '일본판 포켓몬 카드 PSA 10 500종 · 크림·스니커덩크 시세 비교'); }
+function shareSite() {
+  const t = EDITION === 'kr' ? '한글판 포켓몬 카드 PSA 10 · 크림 일반배송 시세' : (EDITION === 'en' ? '북미판 포켓몬 카드 PSA 10 · 크림 + eBay 실착지 시세' : '일본판 포켓몬 카드 PSA 10 500종 · 크림·스니커덩크 시세 비교');
+  shareLink(SITE_URL, '한·일 포카 시세표', t);
+}
 function shareCard(kid) {
   const c = CARDS.find(function (x) { return x.kid === kid; });
   if (!c) return;
@@ -2269,6 +2318,7 @@ function openSheet(kid, opts) {
 function showSheet(kid) {
   const c = CARDS.find(x => x.kid === kid);
   if (!c) return;
+  if (c.lang === 'kr' || c.lang === 'en') { showEditionSheet(c); return; }
   const s = statusInfo(c);
   const own = isOwned(kid);
   const star = isStarred(kid);
@@ -2420,6 +2470,98 @@ function showSheet(kid) {
   document.getElementById('sheetCloseBtn').onclick = () => closeSheet(true);
   document.getElementById('sheetShareBtn').onclick = () => shareCard(kid);
 }
+/* =====================  v31: 한글판(KR) · 북미판(EN) 상세 시트  ===================== */
+function showEditionSheet(c) {
+  const s = statusInfo(c);
+  const own = isOwned(c.kid);
+  const star = isStarred(c.kid);
+  const buy = getBuyPrice(c.kid);
+  const nearCap = c.rec != null ? Math.round(c.rec * 1.15) : null;
+  const p = proxOf(c);
+  const isEn = c.lang === 'en';
+  const kUrl = c.url || ('https://kream.co.kr/products/' + c.kid);
+  const ebaySearch = 'https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent(c.name.replace(/[–]/g, ' ') + ' PSA 10');
+  const tierText = c.tier ? (c.tier + '급 (' + TIER_DESC[c.tier] + ') · ' + (isEn ? 'eBay 실착지' : '크림 최근 체결가') + ' ×' + c.tierPct + '%') : '—';
+  const recBox = `
+    <div class="rec-box">
+      <div class="k">☆☆☆ 추천 매입가 (${c.tier}급 −${100 - c.tierPct}%)</div>
+      <div class="rec-big">${won(c.rec)}</div>
+      <div class="rec-sub">근접 상한(+15%) ${won(nearCap)}</div>
+      <div class="rec-formula">산출: ${esc(c.recBasis || '')}</div>
+    </div>`;
+  const tiles = [];
+  tiles.push(`<div class="s-tile"><div class="k">크림 최저 판매입찰 (PSA 10 · 일반배송)</div><div class="v">${c.ask ? won(c.ask) : '없음'}</div><div class="sub">${c.ask ? ('2호가 ' + (c.ask2 ? won(c.ask2) : '—') + ' · 실결제 ' + won(c.askSettle)) : '판매입찰 없음'}</div></div>`);
+  tiles.push(`<div class="s-tile"><div class="k">크림 최근 일반 체결</div><div class="v">${c.rn ? won(c.rn) : '없음'}</div><div class="sub">${c.rn ? esc(c.rd || '') : '체결 기록 없음'}</div></div>`);
+  tiles.push(`<div class="s-tile"><div class="k">크림 최고 구매입찰</div><div class="v">${c.bid ? won(c.bid) : '없음'}</div><div class="sub">${(c.bid && c.rec) ? '추천 대비 ' + (c.bid / c.rec * 100).toFixed(1) + '%' : '—'}</div></div>`);
+  if (isEn) {
+    tiles.push(`<div class="s-tile"><div class="k">eBay BIN 최저 (PSA 10)</div><div class="v">$${nfmt(c.ebayMinUsd)}</div><div class="sub">미국 배송 ${c.ebayShipUsd ? '$' + Number(c.ebayShipUsd).toFixed(2) : '무료'} · <a href="${esc(c.ebayUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">매물 보기</a></div></div>`);
+    tiles.push(`<div class="s-tile"><div class="k">eBay 실착지 (최종 총액)</div><div class="v">${won(c.ebayLandedKrw)}</div><div class="sub">$${nfmt(c.ebayLandedUsd)} · $200 초과 시 부가세 10% + 해외결제 1% 반영</div></div>`);
+  }
+  const note = isEn
+    ? 'eBay 실착지 = (BIN가 + 미국 배송비) + $200 초과 시 부가세 10% → ×1.01(해외결제 수수료) → 원화(1USD = ' + (ED_FX_USD ? (Math.round(ED_FX_USD * 100) / 100) : '—') + '원). 크림 실결제 = 최저 판매입찰 × 1.03 + 3,000원.'
+    : '크림 실결제 = 최저 판매입찰 × 1.03 + 3,000원(수수료 3% + 배송 3,000원). 추천가는 크림 최근 일반 체결가 기준이에요.';
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="sheet-photo">
+      <a href="${esc(thumbSrc(c))}" target="_blank" rel="noopener" title="원본 이미지 크게 보기">
+        <img class="sheet-img" src="${esc(thumbSrc(c))}" alt="${esc(c.name)}" width="156" height="217">
+      </a>
+    </div>
+    <div class="sheet-hero">
+      <div class="sheet-title">${esc(c.name)}</div>
+      <div class="sheet-code">${esc(c.grade)} · ${esc(c.set)} · ${esc(c.code)}</div>
+      <div class="sheet-badges">
+        <span class="gtag ext">${isEn ? '북미판' : '한글판'}</span>
+        <span class="pill ${s.cls}">${s.label}</span>
+        ${tierPill(c)}
+        ${c.capped ? '<span class="pill muted">크림 체결 상한</span>' : ''}
+        ${p != null ? '<span class="pill muted">근접도 ' + p.toFixed(1) + '%</span>' : ''}
+      </div>
+    </div>
+    <div class="kv-list">
+      <div class="kv"><span class="k">카드명</span><span class="v">${esc(c.name)}</span></div>
+      <div class="kv"><span class="k">판본 / 등급</span><span class="v">${isEn ? '북미판(영문)' : '한글판'} · ${esc(c.grade)}</span></div>
+      <div class="kv"><span class="k">세트명</span><span class="v">${esc(c.set)}</span></div>
+      <div class="kv"><span class="k">번호</span><span class="v">${esc(c.code)}</span></div>
+      <div class="kv"><span class="k">PSA 10 Pop</span><span class="v">${c.pop ? nfmt(c.pop) + '장' : '—'}</span></div>
+      <div class="kv"><span class="k">유동성 등급</span><span class="v">${esc(tierText)}</span></div>
+      <div class="kv"><span class="k">데이터 기준일</span><span class="v">${esc(c.dataDate || '')}</span></div>
+      <div class="kv"><span class="k">크림 ID${isEn ? ' / eBay 상품번호' : ''}</span><span class="v">${esc(c.kid)}${c.ebayItemId ? ' / ' + esc(c.ebayItemId) : ''}</span></div>
+      ${c.note ? `<div class="kv kv-long"><span class="k">참고</span><span class="v">${softNote(c.note)}</span></div>` : ''}
+    </div>
+    ${recBox}
+    <div class="sec-title">시세 비교</div>
+    <div class="s-grid">${tiles.join('')}</div>
+    <div class="snk-note">${esc(note)}</div>
+    <div class="sec-title">바로가기</div>
+    <div class="link-row">
+      <a class="btn soft" href="${esc(kUrl)}" target="_blank" rel="noopener noreferrer">크림 보기</a>
+      ${isEn ? `<a class="btn soft" href="${esc(c.ebayUrl)}" target="_blank" rel="noopener noreferrer">eBay 매물</a>` : `<a class="btn soft" href="${esc(ebaySearch)}" target="_blank" rel="noopener noreferrer">이베이 검색</a>`}
+      ${isEn ? `<a class="btn soft" href="${esc(ebaySearch)}" target="_blank" rel="noopener noreferrer">eBay 검색</a>` : `<a class="btn soft" href="https://kream.co.kr/search?keyword=${encodeURIComponent(c.name)}" target="_blank" rel="noopener noreferrer">크림 검색</a>`}
+    </div>
+    <div class="fgroup" style="margin-top:14px">
+      <label for="sheetBuy">내 매입가 기록 (원 · 보유 시 차익 계산)</label>
+      <input id="sheetBuy" class="field" type="number" step="10000" inputmode="numeric" value="${buy || ''}" placeholder="비워 두면 미입력">
+    </div>
+    <div class="sheet-actions">
+      <div class="btn-row">
+        <button class="btn soft" id="sheetStarBtn">${star ? '★ 관심 해제' : '☆ 관심 등록'}</button>
+        <button class="btn soft" id="sheetOwnBtn">${own ? '✓ 보유 해제' : '보유 체크'}</button>
+      </div>
+      <button class="btn soft" id="sheetShareBtn">🔗 링크 복사/공유</button>
+      <button class="btn soft" id="sheetCloseBtn">닫기</button>
+      <div class="sheet-note">데이터 기준 ${esc(c.dataDate || '')} · 시세 참고용</div>
+    </div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+  ui.sheetKid = c.kid;
+  bindImgFallback(document.getElementById('sheetBody'));
+  document.getElementById('sheetStarBtn').onclick = () => { toggleStar(c.kid); showSheet(c.kid); };
+  document.getElementById('sheetOwnBtn').onclick = () => { toggleOwned(c.kid); showSheet(c.kid); };
+  document.getElementById('sheetBuy').addEventListener('change', e => setBuyPrice(c.kid, e.target.value));
+  document.getElementById('sheetCloseBtn').onclick = () => closeSheet(true);
+  document.getElementById('sheetShareBtn').onclick = () => shareCard(c.kid);
+}
+
 document.getElementById('overlay').addEventListener('click', e => {
   if (e.target && e.target.id === 'overlay') closeSheet(true);
 });
@@ -2710,7 +2852,7 @@ function renderDataState() {
         <button class="btn primary ds-btn" id="dataRetryBtn" type="button">다시 시도</button>
       </div>`;
       const rb = document.getElementById('dataRetryBtn');
-      if (rb) rb.addEventListener('click', loadCards);
+      if (rb) rb.addEventListener('click', function () { loadCards(EDITION); });
     }
     return;
   }
@@ -2741,32 +2883,107 @@ function applyUpdatedStamp(data) {
   }
 }
 
-function loadCards() {
+/* =====================  v31: JP | KR | EN 판본 전환  ===================== */
+const ED_CFG = {
+  jp: { file: './data.json', label: 'JP 일반' },
+  kr: { file: './data_kr.json', label: 'KR 한글판' },
+  en: { file: './data_en.json', label: 'EN 북미판' }
+};
+let EDITION = 'jp';
+let ED_FX_USD = 0;
+const ED_COUNTS = { jp: 500, kr: 9, en: 9 };
+const ED_CACHE = {};
+function heroMetaText(ed) {
+  if (ed === 'kr') return '한글판 PSA 10 시세 DB ' + (ED_COUNTS.kr || 0) + '종 · 크림 일반배송 기준';
+  if (ed === 'en') return '북미판 PSA 10 시세 DB ' + (ED_COUNTS.en || 0) + '종 · 크림 + eBay 실착지 기준';
+  return '일본판 PSA 10 시세 DB ' + (ED_COUNTS.jp || 0) + '종 + 전 세계 카드 실시간 검색';
+}
+const ED_GUIDE = {
+  kr: '<b>크림 기준</b><span class="gdot"></span>크림 최근 일반 체결가 · 구매입찰 · 최저 판매 실결제',
+  en: '<b>크림 + eBay 실착지</b><span class="gdot"></span>eBay $200 이하 면세 / $200 초과 부가세 10% · 해외결제 1%'
+};
+function setLangCounts(map) {
+  Object.keys(map).forEach(function (k) {
+    const el = document.getElementById(k === 'jp' ? 'lcJp' : (k === 'kr' ? 'lcKr' : 'lcEn'));
+    if (el) el.textContent = String(map[k]);
+  });
+}
+function applyEdition(ed, data) {
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
+  if (!list || !list.length) throw new Error('데이터 형식이 올바르지 않아요');
+  CARDS = list.map(localizeCard);
+  ED_COUNTS[ed] = (data && data.count) || list.length;
+  if (ed === 'jp' && data && data.movers && Array.isArray(data.movers.up) && Array.isArray(data.movers.down)) MOVERS = data.movers;
+  else MOVERS = { date: '', prevDate: '', period: '', note: '', up: [], down: [] };
+  if (data && data.fxUsd) ED_FX_USD = Number(data.fxUsd);
+  applyUpdatedStamp(data);
+  if (data && data.fx) { var cfx = document.getElementById('calcFx'); if (cfx && (cfx.value === '8.17' || cfx.value === '')) cfx.value = String(Math.round(Number(data.fx) * 10000) / 10000); }
+  if (data && data.fx && Number(data.fx) > 0) { RF_FX = Number(data.fx); if (RAFFLES_STATE === 'ready') renderRaffles(); }
+  TOP5_CACHE = null;
+  MV_SHOWN = null;
+  boardSig = null;
+  DATA_STATE = 'ready';
+  const lead = document.getElementById('heroMetaLead');
+  if (lead) lead.textContent = heroMetaText(ed);
+  setLangCounts(ED_COUNTS);
+  renderAll();
+  renderCalc();
+  initHistoryOnce();
+}
+function setEdition(ed, opts) {
+  if (!ED_CFG[ed]) return;
+  EDITION = ed;
+  document.body.classList.remove('ed-jp', 'ed-kr', 'ed-en');
+  document.body.classList.add('ed-' + ed);
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    const on = b.dataset.lang === ed;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const g = document.getElementById('mktGuide');
+  if (g) { if (ED_GUIDE[ed]) { g.innerHTML = ED_GUIDE[ed]; g.classList.remove('hidden'); } else { g.innerHTML = ''; g.classList.add('hidden'); } }
+  const lead = document.getElementById('heroMetaLead');
+  if (lead) lead.textContent = heroMetaText(ed);
+  state.group = 'all'; state.grade = 'all'; state.tier = 'all'; state.budget = 'all'; state.recOnly = false; state.limit = PAGE_SIZE;
+  const rc = document.getElementById('recOnly'); if (rc) rc.setAttribute('aria-pressed', 'false');
+  const inp = document.getElementById('searchInput'); if (inp) inp.value = '';
+  if (typeof syncSearchClear === 'function') syncSearchClear();
+  document.querySelectorAll('#groupChips .chip').forEach(function (x) { x.classList.toggle('active', x.dataset.group === 'all'); });
+  document.querySelectorAll('#gradeChips .chip').forEach(function (x) { x.classList.toggle('active', x.dataset.grade === 'all'); });
+  document.querySelectorAll('#tierChips .chip').forEach(function (x) { x.classList.toggle('active', x.dataset.tier === 'all'); });
+  document.querySelectorAll('#budgetChips button').forEach(function (x) { const on = (x.dataset.budget || 'all') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  showTcgSection(false);
+  if (ui.view === 'search') { ui.view = 'board'; histReplace({ view: 'board' }, viewUrl('board')); }
+  try { SS.set('edition', ed); } catch (e) {}
+  boardSig = null;
+  if (opts && opts.noLoad) return;
+  if (ED_CACHE[ed]) { DATA_STATE = 'loading'; applyEdition(ed, ED_CACHE[ed]); return; }
+  loadCards(ed);
+}
+function initLangSwitch() {
+  const box = document.getElementById('langSwitch');
+  if (!box) return;
+  box.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { if (b.dataset.lang !== EDITION) setEdition(b.dataset.lang); });
+  });
+}
+function loadCards(ed) {
+  if (typeof ed !== 'string' || !ED_CFG[ed]) ed = EDITION;
   DATA_STATE = 'loading';
   DATA_ERROR = '';
   renderDataState();
-  fetch('./data.json?v=23')
+  fetch(ED_CFG[ed].file + '?v=31')
     .then(function (res) {
       if (!res.ok) throw new Error('데이터 응답 오류 (' + res.status + ')');
       return res.json();
     })
     .then(function (data) {
-      const list = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
-      if (!list || !list.length) throw new Error('데이터 형식이 올바르지 않아요');
-      CARDS = list.map(localizeCard);
-      if (data && data.movers && Array.isArray(data.movers.up) && Array.isArray(data.movers.down)) MOVERS = data.movers;
-      applyUpdatedStamp(data);
-      if (data && data.fx) { var cfx = document.getElementById('calcFx'); if (cfx && (cfx.value === '8.17' || cfx.value === '')) cfx.value = String(Math.round(Number(data.fx) * 10000) / 10000); }
-      if (data && data.fx && Number(data.fx) > 0) { RF_FX = Number(data.fx); if (RAFFLES_STATE === 'ready') renderRaffles(); }
-      TOP5_CACHE = null;
-      MV_SHOWN = null;
-      boardSig = null;
-      DATA_STATE = 'ready';
-      renderAll();
-      renderCalc();
-      initHistoryOnce();
+      ED_CACHE[ed] = data;
+      if (ed !== EDITION) return;
+      applyEdition(ed, data);
     })
     .catch(function (err) {
+      if (ed !== EDITION) return;
       DATA_STATE = 'error';
       DATA_ERROR = err && err.message ? err.message : String(err || '');
       renderDataState();
@@ -3299,6 +3516,7 @@ function initMenu() {
 initGuide();
 initHeroFirst();
 initMenu();
+initLangSwitch();
 renderCalc();
 renderDataState();
 loadCards();
