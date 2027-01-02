@@ -1043,6 +1043,96 @@ button.xed-row:active { opacity:.72; }
 .coll-save-btn:active { opacity:0.85; }
 .coll-save-sub { margin-top:6px; font-size:11px; line-height:1.4; color:var(--faint); text-align:center; word-break:keep-all; }
 .backup-panel { border:1px solid var(--fill); }
+/* ===== v41: 미니멀 킬러 기능 4종 ===== */
+/* 1) 계산기 탭 — 직구 합산과세 체크 */
+.tax-card { padding:0; overflow:hidden; }
+.tax-card > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:15px 16px; }
+.tax-card > summary::-webkit-details-marker { display:none; }
+.tax-card > summary .tx-ico { font-size:16px; line-height:1; }
+.tax-card > summary .tx-t { font-size:14.5px; font-weight:800; letter-spacing:-0.01em; }
+.tax-card > summary .tx-sub { margin-left:auto; font-size:11.5px; font-weight:600; color:var(--quiet); white-space:nowrap; }
+.tax-card > summary .tx-chev { font-size:11px; color:var(--faint); transition:transform 160ms; }
+.tax-card[open] > summary .tx-chev { transform:rotate(180deg); }
+.tax-card[open] > summary { padding-bottom:10px; }
+.tax-body { padding:0 16px 16px; }
+.tax-origin { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--fill); border-radius:12px; padding:4px; }
+.tax-origin button { min-height:36px; border-radius:9px; font-size:12.5px; font-weight:700; color:var(--quiet); white-space:nowrap; }
+.tax-origin button.active { background:var(--key); color:var(--on-key); }
+.tax-searchwrap { margin-top:10px; }
+.tax-searchwrap .field { background:var(--fill); }
+.tax-suggest { margin-top:6px; background:var(--fill); border-radius:12px; overflow:hidden; }
+.tax-suggest:empty { display:none; }
+.tax-sug { display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:8px 10px; border-bottom:1px solid var(--card); }
+.tax-sug:last-child { border-bottom:0; }
+.tax-sug img { width:26px; height:36px; object-fit:cover; border-radius:4px; background:var(--card); flex-shrink:0; }
+.tax-sug .n { flex:1; min-width:0; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tax-sug .p { font-size:12px; font-weight:800; white-space:nowrap; }
+.tax-quick { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.tax-quick button { min-height:32px; padding:0 10px; border-radius:999px; background:var(--fill); font-size:11.5px; font-weight:700; color:var(--text); }
+.tax-quick button:active { opacity:.7; }
+.tax-cart { margin-top:10px; }
+.tax-empty { padding:8px 2px; font-size:12px; color:var(--quiet); text-align:center; }
+.tax-item { display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--fill); }
+.tax-item:last-child { border-bottom:0; }
+.tax-item img { width:26px; height:36px; object-fit:cover; border-radius:4px; background:var(--fill); flex-shrink:0; }
+.tax-item .n { flex:1; min-width:0; font-size:12px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tax-item .p { font-size:12.5px; font-weight:800; white-space:nowrap; }
+.tax-item .x { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--fill); color:var(--quiet); font-size:12px; font-weight:700; }
+.tax-light { margin-top:10px; border-radius:14px; padding:12px 14px; }
+.tax-light.g { background:var(--green-bg); color:var(--green); }
+.tax-light.y { background:var(--amber-bg); color:var(--amber); }
+.tax-light.r { background:var(--red-bg); color:var(--red); }
+.tax-lt-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.tax-lt-title { font-size:15px; font-weight:800; white-space:nowrap; flex-shrink:0; }
+.tax-lt-pct { font-size:12px; font-weight:700; opacity:.85; white-space:nowrap; }
+.tax-bar { height:6px; border-radius:3px; background:rgba(127,127,127,.22); margin-top:8px; overflow:hidden; }
+.tax-bar > i { display:block; height:100%; border-radius:3px; background:currentColor; max-width:100%; }
+.tax-lt-sub { margin-top:7px; font-size:12px; font-weight:700; line-height:1.45; color:var(--text); }
+.tax-calc { margin-top:4px; font-size:11.5px; font-weight:600; line-height:1.45; color:var(--text); opacity:.85; }
+.tax-note { margin-top:8px; font-size:11px; line-height:1.5; color:var(--faint); }
+/* 3) 관심·보유 탭 변동 배지 · 1줄 요약 */
+.tab-btn { position:relative; }
+.tab-badge { position:absolute; top:4px; right:5px; min-width:16px; height:16px; padding:0 4px; border-radius:999px; background:var(--red); color:#fff; font-size:10px; font-weight:800; line-height:16px; text-align:center; box-shadow:0 0 0 2px var(--card); }
+.tab-btn.active .tab-badge { box-shadow:0 0 0 2px var(--key); }
+.mine-watch { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding:9px 10px 9px 13px; border-radius:14px; background:var(--amber-bg); color:var(--amber); font-size:12.5px; font-weight:800; line-height:1.35; }
+.mine-watch .mw-txt { min-width:0; }
+.mine-watch .mw-btn { flex-shrink:0; min-height:30px; padding:0 12px; border-radius:999px; background:var(--amber); color:#fff; font-size:11.5px; font-weight:800; }
+@media (prefers-color-scheme: dark) { .mine-watch .mw-btn { color:#111214; } }
+/* 4) 10초 시세 퀴즈 모달 */
+.quiz-overlay { position:fixed; inset:0; z-index:160; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.52); padding:14px 12px calc(14px + env(safe-area-inset-bottom)); }
+.quiz-overlay.open { display:flex; }
+@media (min-width:640px) { .quiz-overlay { align-items:center; padding:24px; } }
+.quiz-card { width:100%; max-width:460px; max-height:88vh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--card); color:var(--text); border-radius:22px; padding:16px 16px 18px; box-shadow:0 16px 40px rgba(0,0,0,.28); }
+.quiz-head { display:flex; align-items:center; gap:8px; }
+.quiz-title { font-size:17px; font-weight:800; letter-spacing:-0.01em; }
+.quiz-prog { margin-left:auto; font-size:12px; font-weight:700; color:var(--quiet); white-space:nowrap; }
+.quiz-close { flex-shrink:0; width:34px; height:34px; border-radius:999px; background:var(--fill); color:var(--text); font-size:18px; font-weight:700; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+.quiz-load { padding:26px 0; text-align:center; font-size:13px; color:var(--quiet); font-weight:600; }
+.quiz-thumb { margin:12px auto 0; text-align:center; }
+.quiz-thumb img { width:106px; max-width:32vw; aspect-ratio:72/100; object-fit:cover; border-radius:12px; background:var(--fill); box-shadow:0 6px 16px rgba(0,0,0,.16); }
+.quiz-cname { margin-top:8px; text-align:center; font-size:15px; font-weight:800; line-height:1.3; word-break:keep-all; }
+.quiz-ccode { margin-top:3px; text-align:center; font-size:11.5px; color:var(--quiet); }
+.quiz-q { margin-top:12px; text-align:center; font-size:14px; font-weight:800; line-height:1.4; word-break:keep-all; }
+.quiz-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.quiz-opt { min-height:66px; border-radius:14px; background:var(--fill); font-size:13px; font-weight:800; line-height:1.3; padding:6px 4px; }
+.quiz-opt .em { display:block; font-size:20px; line-height:1.2; margin-bottom:2px; }
+.quiz-opt.right { background:var(--green-bg); color:var(--green); box-shadow:inset 0 0 0 2px var(--green); }
+.quiz-opt.wrong { background:var(--red-bg); color:var(--red); box-shadow:inset 0 0 0 2px var(--red); }
+.quiz-opt:disabled { cursor:default; }
+.quiz-reveal { margin-top:10px; border-radius:14px; background:var(--fill); padding:11px 12px; font-size:12.5px; font-weight:600; line-height:1.5; word-break:keep-all; }
+.quiz-reveal b { font-weight:800; }
+.quiz-reveal .ok { color:var(--green); font-weight:800; }
+.quiz-reveal .no { color:var(--red); font-weight:800; }
+.quiz-score { text-align:center; margin-top:8px; }
+.quiz-score .big { font-size:42px; font-weight:800; letter-spacing:-0.02em; line-height:1.2; }
+.quiz-score .lbl { font-size:12.5px; color:var(--quiet); font-weight:600; }
+.quiz-explain { margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+.quiz-ex { background:var(--fill); border-radius:12px; padding:9px 11px; font-size:12px; line-height:1.45; word-break:keep-all; }
+.quiz-ex b { font-weight:800; }
+.quiz-ex .m { color:var(--quiet); }
+.quiz-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.quiz-actions .btn { min-height:44px; font-size:13px; }
+body.quiz-open { overflow:hidden; }
 </style>
 </head>
 <body>
@@ -1111,7 +1201,7 @@ button.xed-row:active { opacity:.72; }
     <button class="tab-btn active" data-tab="board">시세표</button>
     <button class="tab-btn" data-tab="raffles">일본 응모</button>
     <button class="tab-btn" data-tab="calc">계산기</button>
-    <button class="tab-btn" data-tab="mine">관심·보유</button>
+    <button class="tab-btn" data-tab="mine">관심·보유<span class="tab-badge hidden" id="mineTabBadge" aria-label="관심 카드 변동"></span></button>
   </nav>
 
   <!-- v31: JP | KR | EN 판본 스위치 -->
@@ -1279,6 +1369,32 @@ button.xed-row:active { opacity:.72; }
       </div>
       <div class="result-box" id="revOut"></div>
     </div>
+
+    <details class="panel tax-card" id="taxCard">
+      <summary>
+        <span class="tx-ico" aria-hidden="true">🚨</span>
+        <span class="tx-t">직구 합산과세 체크</span>
+        <span class="tx-sub" id="taxSummarySub">JP $150 · US $200</span>
+        <span class="tx-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="tax-body">
+        <div class="tax-origin" id="taxOrigin" role="tablist" aria-label="직구 국가 선택">
+          <button type="button" class="active" data-tax-ed="jp" role="tab" aria-selected="true">🇯🇵 일본 SNK · $150</button>
+          <button type="button" data-tax-ed="en" role="tab" aria-selected="false">🇺🇸 미국 eBay · $200</button>
+        </div>
+        <div class="tax-searchwrap">
+          <input id="taxSearch" class="field" type="search" placeholder="카드 검색해서 장바구니에 담기" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="tax-suggest" id="taxSuggest"></div>
+        <div class="tax-quick" id="taxQuick">
+          <button type="button" data-tax-q="under" id="taxQuickUnder">＋ $150 이하 카드</button>
+          <button type="button" data-tax-q="over" id="taxQuickOver">＋ $150 초과 카드</button>
+        </div>
+        <div class="tax-cart" id="taxCart"></div>
+        <div class="tax-light g" id="taxLight" role="status" aria-live="polite"></div>
+        <div class="tax-note" id="taxNote">물품가 기준 합산이에요. 같은 날 같은 국가에서 온 여러 건은 합산해 $150(미국 $200)을 넘으면 관세·부가세가 붙어요. (환율에 따라 달라질 수 있음)</div>
+      </div>
+    </details>
     </div>
 
     <div class="panel hidden" id="calcBudget">
@@ -1322,6 +1438,10 @@ button.xed-row:active { opacity:.72; }
 
   <!-- TAB 3: MINE -->
   <section id="tab-mine" class="hidden">
+    <div class="mine-watch hidden" id="mineWatchBanner" role="status">
+      <span class="mw-txt" id="mineWatchText"></span>
+      <button class="mw-btn" id="mineWatchOk" type="button">확인</button>
+    </div>
     <section class="panel coll-card" id="mineCollection" aria-label="내 컬렉션 시세 합계">
       <div class="coll-head">
         <div class="coll-title">내 컬렉션 시세 합계</div>
@@ -1534,12 +1654,13 @@ button.xed-row:active { opacity:.72; }
   <div class="menu-sec">도구·안내</div>
   <nav class="menu-nav" aria-label="도구·안내">
     <button class="menu-item" id="menuGuideBtn" type="button"><span class="q" aria-hidden="true">?</span> 이용 가이드</button>
+    <button class="menu-item" id="menuQuizBtn" type="button">🎮 10초 시세 퀴즈</button>
     <button class="menu-item" id="menuShareBtn" type="button">사이트 공유</button>
     <a class="menu-item" href="https://www.youtube.com/@todaycarddrop" target="_blank" rel="noopener noreferrer">▶ 오늘의 카드 드롭</a>
     <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLScjJnWyvYNoGFZaPSPEBs-SQ9iLYxdKYqjv6ZbDuUA08Bdp8Q/viewform" target="_blank" rel="noopener noreferrer">🙋 카드·시리즈 등록 요청</a>
     <a class="menu-item" href="https://open.kakao.com/o/sk2oZR3i" target="_blank" rel="noopener noreferrer">제휴·문의</a>
   </nav>
-  <div class="menu-foot">v40 · 시세 DB <span id="menuCardCount">521종</span><br>매일 09:00 · 21:00 자동 갱신</div>
+  <div class="menu-foot">v41 · 시세 DB <span id="menuCardCount">521종</span><br>매일 09:00 · 21:00 자동 갱신</div>
 </aside>
 
 <!-- DETAIL SHEET -->
@@ -1549,6 +1670,17 @@ button.xed-row:active { opacity:.72; }
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- v41: 10초 시세 퀴즈 모달 -->
+<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+  <div class="quiz-card">
+    <div class="quiz-head">
+      <div class="quiz-title" id="quizTitle">🎮 10초 시세 퀴즈</div>
+      <div class="quiz-prog" id="quizProg"></div>
+      <button class="quiz-close" id="quizCloseBtn" type="button" aria-label="퀴즈 닫기">✕</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
 <div class="jump-fab" id="jumpFab" aria-label="이동 버튼">
   <button class="jump-btn hidden" id="jumpTopBtn" type="button" aria-label="맨 위로">↑ 맨 위</button>
   <button class="jump-btn" id="jumpBottomBtn" type="button" aria-label="하단 메뉴로 이동">↓ 메뉴</button>
@@ -2433,6 +2565,7 @@ function renderAll() {
   renderMine();
   renderTop5();
   renderBackupPanel();
+  try { watchScan(); } catch (e) {}
 }
 
 /* =====================  v4: 토스트 · 복사 · 공유  ===================== */
@@ -3262,6 +3395,7 @@ function showSheet(kid) {
         <button class="btn soft" id="sheetOwnBtn">${own ? '✓ 보유 해제' : '보유 체크'}</button>
       </div>
       <button class="btn soft" id="sheetShareBtn">🔗 링크 복사/공유</button>
+      <button class="btn soft" id="sheetSummaryBtn" type="button">요약 이미지 저장</button>
       <button class="btn soft" id="sheetCloseBtn">닫기</button>
       <div class="sheet-note">데이터 기준 ${c.dataDate} · 시세 참고용</div>
     </div>
@@ -3272,6 +3406,7 @@ function showSheet(kid) {
   xedShow(kid);
   document.getElementById('sheetStarBtn').onclick = () => { toggleStar(kid); showSheet(kid); };
   document.getElementById('sheetOwnBtn').onclick = () => { toggleOwned(kid); showSheet(kid); };
+  document.getElementById('sheetSummaryBtn').onclick = () => saveCardSummaryImage(c, document.getElementById('sheetSummaryBtn'));
   document.getElementById('sheetBuy').addEventListener('change', e => setBuyPrice(kid, e.target.value));
   document.getElementById('sheetCalcBtn').onclick = () => {
     document.getElementById('calcKreamBid').value = c.ask || c.rn || c.rec || '';
@@ -3380,6 +3515,7 @@ function showEditionSheet(c) {
         <button class="btn soft" id="sheetOwnBtn">${own ? '✓ 보유 해제' : '보유 체크'}</button>
       </div>
       <button class="btn soft" id="sheetShareBtn">🔗 링크 복사/공유</button>
+      <button class="btn soft" id="sheetSummaryBtn" type="button">요약 이미지 저장</button>
       <button class="btn soft" id="sheetCloseBtn">닫기</button>
       <div class="sheet-note">데이터 기준 ${esc(c.dataDate || '')} · 시세 참고용</div>
     </div>
@@ -3390,6 +3526,7 @@ function showEditionSheet(c) {
   xedShow(c.kid);
   document.getElementById('sheetStarBtn').onclick = () => { toggleStar(c.kid); showSheet(c.kid); };
   document.getElementById('sheetOwnBtn').onclick = () => { toggleOwned(c.kid); showSheet(c.kid); };
+  document.getElementById('sheetSummaryBtn').onclick = () => saveCardSummaryImage(c, document.getElementById('sheetSummaryBtn'));
   document.getElementById('sheetBuy').addEventListener('change', e => setBuyPrice(c.kid, e.target.value));
   document.getElementById('sheetCloseBtn').onclick = () => closeSheet(true);
   document.getElementById('sheetShareBtn').onclick = () => shareCard(c.kid);
@@ -3447,6 +3584,7 @@ function renderCalcTools() {
   renderBudget();
   const cmp = document.getElementById('calcCompare');
   if (cmp && !cmp.classList.contains('hidden')) renderCompareOptions();
+  try { renderTaxCart(); } catch (e) {}
 }
 function setCalcTab(tab) {
   if (tab !== 'calc' && tab !== 'budget' && tab !== 'compare') tab = 'calc';
@@ -3913,6 +4051,7 @@ function prefetchEditionCounts() {
       if (!ED_CACHE[ed]) ED_CACHE[ed] = d;
       const n = (d.count != null ? Number(d.count) : (Array.isArray(d.cards) ? d.cards.length : 0));
       if (n > 0) { ED_COUNTS[ed] = n; setLangCounts(ED_COUNTS); updateHeroScale(); }
+      try { watchScan(); } catch (e) {}
     };
     if (ED_CACHE[ed]) { apply(ED_CACHE[ed]); return; }
     fetch(ED_CFG[ed].file + '?v=38')
@@ -4699,6 +4838,735 @@ function loadRaffles(force) {
     });
 }
 
+/* =====================  v41: 미니멀 킬러 기능 4종  ===================== */
+
+/* ---------- 1) 계산기 탭 — 직구 합산과세 체크 (장바구니) ---------- */
+const TAX_KEY = 'pcb_tax_cart_v41';
+const TAX = { ed: 'jp', items: [] };
+function taxSafeParse(s, d) { try { const v = JSON.parse(s); return v || d; } catch (e) { return d; } }
+function taxUsdKrw() {
+  const a = Number(ED_FX_USD) || 0;
+  if (a > 0) return a;
+  if (ED_CACHE.en && Number(ED_CACHE.en.fxUsd) > 0) return Number(ED_CACHE.en.fxUsd);
+  return 1330;
+}
+function taxJpyKrw() {
+  const a = Number(RF_FX) || 0;
+  if (a > 0) return a;
+  if (ED_CACHE.jp && Number(ED_CACHE.jp.fx) > 0) return Number(ED_CACHE.jp.fx);
+  return 8.173239;
+}
+function taxList(ed) {
+  const raw = ED_CACHE[ed];
+  const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.cards) ? raw.cards : null);
+  if (arr) return arr;
+  if (EDITION === ed && CARDS && CARDS.length) return CARDS;
+  return [];
+}
+function taxCardByKid(ed, kid) {
+  const list = taxList(ed);
+  for (let i = 0; i < list.length; i++) { if (String(list[i].kid) === String(kid)) return list[i]; }
+  return null;
+}
+function taxPriceOf(c, ed) {
+  if (!c) return null;
+  if (ed === 'jp') { const v = Number(c.jpy); return (isFinite(v) && v > 0) ? v : null; }
+  if (ed === 'en') { const v = Number(c.ebayMinUsd); return (isFinite(v) && v > 0) ? v : null; }
+  return null;
+}
+function taxThreshold(ed) {
+  if (ed === 'en') return 200;
+  return 150 * taxUsdKrw() / taxJpyKrw();
+}
+function taxFmtUsd(v) { const r = Math.round(v * 100) / 100; return '$' + (Math.abs(r - Math.round(r)) < 1e-9 ? nfmt(Math.round(r)) : r.toFixed(2)); }
+function taxFmtNative(ed, v) { return ed === 'en' ? taxFmtUsd(v) : ('¥' + nfmt(v)); }
+function taxSave() { LS.set(TAX_KEY, JSON.stringify({ ed: TAX.ed, items: TAX.items })); }
+function taxItemsOf(ed) { return TAX.items.filter(function (it) { return it.ed === ed; }); }
+function taxEnsure(ed) {
+  if (ed !== 'jp' && ed !== 'en') return;
+  if (taxList(ed).length) { renderTaxCart(); return; }
+  fetch(ED_CFG[ed].file + '?v=41').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (d && Array.isArray(d.cards)) { if (!ED_CACHE[ed]) ED_CACHE[ed] = d; renderTaxCart(); }
+  }).catch(function () {});
+}
+function syncTaxQuickLabels() {
+  const th = TAX.ed === 'en' ? '$200' : '$150';
+  const u = document.getElementById('taxQuickUnder'), o = document.getElementById('taxQuickOver'), sub = document.getElementById('taxSummarySub');
+  if (u) u.textContent = '＋ ' + th + ' 이하 카드';
+  if (o) o.textContent = '＋ ' + th + ' 초과 카드';
+  if (sub) sub.textContent = TAX.ed === 'en' ? '미국 eBay · $200 면세' : '일본 SNK · $150 면세';
+}
+function renderTaxSuggest() {
+  const box = document.getElementById('taxSuggest'), inp = document.getElementById('taxSearch');
+  if (!box || !inp) return;
+  const q = String(inp.value || '').trim();
+  if (!q) { box.innerHTML = ''; return; }
+  const nq = norm(q), ed = TAX.ed, list = taxList(ed), hits = [];
+  for (let i = 0; i < list.length && hits.length < 6; i++) {
+    const c = list[i];
+    if (c.kid == null || c.kid === '') continue;
+    if (!taxPriceOf(c, ed)) continue;
+    if (hay(c).indexOf(nq) === -1) continue;
+    hits.push(c);
+  }
+  box.innerHTML = hits.map(function (c) {
+    return '<button type="button" class="tax-sug" data-tax-add="' + esc(String(c.kid)) + '">' +
+      '<img src="' + esc(thumbSrc(c)) + '" alt="" loading="lazy">' +
+      '<span class="n">' + esc(c.name) + '</span>' +
+      '<span class="p">' + taxFmtNative(ed, taxPriceOf(c, ed)) + '</span></button>';
+  }).join('') || '<div class="tax-empty">검색 결과가 없어요</div>';
+}
+function taxAdd(kid) {
+  const ed = TAX.ed, c = taxCardByKid(ed, kid);
+  if (!c) return;
+  if (TAX.items.some(function (it) { return it.ed === ed && String(it.kid) === String(kid); })) { showToast('이미 담은 카드예요.'); return; }
+  TAX.items.push({ kid: String(kid), ed: ed });
+  taxSave();
+  const inp = document.getElementById('taxSearch'); if (inp) inp.value = '';
+  const sg = document.getElementById('taxSuggest'); if (sg) sg.innerHTML = '';
+  renderTaxCart();
+}
+function taxRemove(kid) {
+  TAX.items = TAX.items.filter(function (it) { return !(it.ed === TAX.ed && String(it.kid) === String(kid)); });
+  taxSave();
+  renderTaxCart();
+}
+function taxQuickAdd(kind) {
+  const ed = TAX.ed, th = taxThreshold(ed), list = taxList(ed);
+  const inCart = {};
+  TAX.items.forEach(function (it) { if (it.ed === ed) inCart[String(it.kid)] = 1; });
+  const cands = [];
+  list.forEach(function (c) {
+    if (c.kid == null || c.kid === '' || inCart[String(c.kid)]) return;
+    const p = taxPriceOf(c, ed); if (!p) return;
+    cands.push({ c: c, p: p });
+  });
+  if (!cands.length) { showToast('담을 카드가 없어요.'); return; }
+  if (kind === 'over') {
+    const over = cands.filter(function (x) { return x.p > th; }).sort(function (a, b) { return a.p - b.p; });
+    if (!over.length) { showToast('기준을 넘는 카드가 없어요.'); return; }
+    TAX.items.push({ kid: String(over[0].c.kid), ed: ed });
+  } else {
+    const under = cands.filter(function (x) { return x.p <= th; }).sort(function (a, b) { return a.p - b.p; });
+    if (!under.length) { showToast('기준 이하 카드가 없어요.'); return; }
+    let best = null;
+    for (let i = 0; i < under.length; i++) {
+      for (let j = i + 1; j < under.length; j++) {
+        const s = under[i].p + under[j].p;
+        if (s > th * 0.80) break;
+        if (s < th * 0.45) continue;
+        const sc = Math.abs(s - th * 0.64);
+        if (!best || sc < best.sc) best = { i: i, j: j, sc: sc };
+      }
+    }
+    if (best) {
+      TAX.items.push({ kid: String(under[best.i].c.kid), ed: ed });
+      TAX.items.push({ kid: String(under[best.j].c.kid), ed: ed });
+    } else {
+      const single = under.slice().sort(function (x, y) { return Math.abs(x.p - th * 0.6) - Math.abs(y.p - th * 0.6); })[0];
+      TAX.items.push({ kid: String(single.c.kid), ed: ed });
+    }
+  }
+  taxSave();
+  renderTaxCart();
+}
+function renderTaxCart() {
+  const ed = TAX.ed;
+  const cartEl = document.getElementById('taxCart'), light = document.getElementById('taxLight');
+  if (!cartEl || !light) return;
+  const items = taxItemsOf(ed).map(function (it) {
+    const c = taxCardByKid(ed, it.kid); const p = taxPriceOf(c, ed);
+    if (!c || !p) return null;
+    return { it: it, c: c, p: p };
+  }).filter(Boolean);
+  if (!items.length) {
+    cartEl.innerHTML = '<div class="tax-empty">아직 담은 카드가 없어요. 검색하거나 아래 빠른 추가로 담아 보세요.</div>';
+  } else {
+    cartEl.innerHTML = items.map(function (x) {
+      return '<div class="tax-item"><img src="' + esc(thumbSrc(x.c)) + '" alt="" loading="lazy">' +
+        '<span class="n">' + esc(x.c.name) + '</span>' +
+        '<span class="p">' + taxFmtNative(ed, x.p) + '</span>' +
+        '<button type="button" class="x" data-tax-rm="' + esc(String(x.c.kid)) + '" aria-label="' + esc(x.c.name) + ' 빼기">✕</button></div>';
+    }).join('');
+  }
+  const usdKrw = taxUsdKrw(), jpyKrw = taxJpyKrw();
+  const th = taxThreshold(ed);
+  const sum = items.reduce(function (s, x) { return s + x.p; }, 0);
+  const ratio = th > 0 ? sum / th : 0;
+  const usd = ed === 'en' ? sum : sum * jpyKrw / usdKrw;
+  const limitUsd = ed === 'en' ? 200 : 150;
+  const pct = ratio * 100;
+  const barPct = Math.max(0, Math.min(100, Math.round(pct)));
+  const sumTxt = taxFmtNative(ed, sum) + (ed === 'en' ? '' : ' (약 ' + taxFmtUsd(usd) + ')');
+  let cls = 'g', title = '🟢 안전', pctTxt = '', sub = '', calc = '';
+  if (!items.length) {
+    cls = 'g'; title = '🟢 안전'; pctTxt = '한도 ' + taxFmtUsd(limitUsd);
+    sub = '아직 담은 카드가 없어요. 카드를 담으면 합산 금액을 자동으로 계산해요.';
+  } else {
+    const remainUsd = limitUsd - usd;
+    if (ratio < 0.8) {
+      cls = 'g'; title = '🟢 안전';
+      pctTxt = '한도 ' + taxFmtUsd(limitUsd) + '의 ' + Math.round(pct) + '%';
+      sub = '합산 ' + sumTxt + ' · 한도까지 약 ' + taxFmtUsd(Math.max(0, remainUsd)) + ' 남았어요.';
+    } else if (ratio <= 1) {
+      cls = 'y'; title = '🟡 주의';
+      pctTxt = '한도 ' + taxFmtUsd(limitUsd) + '의 ' + Math.round(pct) + '%';
+      sub = '합산 ' + sumTxt + ' · 한도까지 약 ' + taxFmtUsd(Math.max(0, remainUsd)) + ' 남았어요. 한 장만 더 담으면 넘을 수 있어요.';
+    } else {
+      cls = 'r'; title = '🔴 관부가세 발생!';
+      pctTxt = '한도 ' + taxFmtUsd(limitUsd) + '의 ' + Math.round(pct) + '%';
+      sub = '합산 ' + sumTxt + ' — 한도 ' + taxFmtUsd(limitUsd) + '을 ' + taxFmtUsd(usd - limitUsd) + ' 넘었어요.';
+      const totalKrw = usd * usdKrw;
+      const dutyRate = ed === 'en' ? 0 : 0.08;
+      const duty = totalKrw * dutyRate;
+      const vat = (totalKrw + duty) * 0.10;
+      const taxTotal = Math.round((duty + vat) / 1000) * 1000;
+      calc = '예상 관세·부가세 약 ' + nfmt(taxTotal) + '원 (관세 ' + Math.round(dutyRate * 100) + '% 약 ' + nfmt(Math.round(duty / 1000) * 1000) + '원 + 부가세 10% 약 ' + nfmt(Math.round(vat / 1000) * 1000) + '원)<br><b>1장씩 나누거나 크림과 비교해 보세요.</b>';
+    }
+  }
+  light.className = 'tax-light ' + cls;
+  light.innerHTML =
+    '<div class="tax-lt-head"><span class="tax-lt-title">' + title + '</span><span class="tax-lt-pct">' + pctTxt + '</span></div>' +
+    '<div class="tax-bar"><i style="width:' + barPct + '%"></i></div>' +
+    '<div class="tax-lt-sub">' + sub + '</div>' +
+    (calc ? '<div class="tax-calc">' + calc + '</div>' : '');
+  light.setAttribute('data-state', cls);
+  light.setAttribute('data-ratio', ratio.toFixed(3));
+  light.setAttribute('data-sum', String(Math.round(sum)));
+}
+function initTaxCart() {
+  const saved = taxSafeParse(LS.get(TAX_KEY), null);
+  if (saved && typeof saved === 'object') {
+    TAX.ed = saved.ed === 'en' ? 'en' : 'jp';
+    TAX.items = Array.isArray(saved.items) ? saved.items.filter(function (it) { return it && it.kid != null; }).map(function (it) { return { kid: String(it.kid), ed: it.ed === 'en' ? 'en' : 'jp' }; }) : [];
+  }
+  const org = document.getElementById('taxOrigin');
+  if (org) {
+    org.querySelectorAll('button').forEach(function (b) {
+      const on = (b.dataset.taxEd || 'jp') === TAX.ed;
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        TAX.ed = b.dataset.taxEd === 'en' ? 'en' : 'jp';
+        taxSave();
+        org.querySelectorAll('button').forEach(function (x) { const o = x === b; x.classList.toggle('active', o); x.setAttribute('aria-selected', o ? 'true' : 'false'); });
+        const inp = document.getElementById('taxSearch'); if (inp) inp.value = '';
+        const sg = document.getElementById('taxSuggest'); if (sg) sg.innerHTML = '';
+        syncTaxQuickLabels(); renderTaxCart(); taxEnsure(TAX.ed);
+      });
+    });
+  }
+  const details = document.getElementById('taxCard');
+  if (details) details.addEventListener('toggle', function () { if (details.open) { renderTaxCart(); taxEnsure(TAX.ed); } });
+  const si = document.getElementById('taxSearch');
+  if (si) {
+    si.addEventListener('input', renderTaxSuggest);
+    si.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); const first = document.querySelector('#taxSuggest .tax-sug'); if (first) taxAdd(first.getAttribute('data-tax-add')); }
+    });
+  }
+  const sug = document.getElementById('taxSuggest');
+  if (sug) sug.addEventListener('click', function (e) { const b = e.target && e.target.closest ? e.target.closest('[data-tax-add]') : null; if (b) taxAdd(b.getAttribute('data-tax-add')); });
+  const quick = document.getElementById('taxQuick');
+  if (quick) quick.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { taxQuickAdd(b.dataset.taxQ); }); });
+  const cart = document.getElementById('taxCart');
+  if (cart) cart.addEventListener('click', function (e) { const b = e.target && e.target.closest ? e.target.closest('[data-tax-rm]') : null; if (b) taxRemove(b.getAttribute('data-tax-rm')); });
+  syncTaxQuickLabels();
+  renderTaxCart();
+}
+
+/* ---------- 2) 카드별 '시세 근거 짤' PNG 저장 ---------- */
+function loadCanvasImage(src) {
+  return new Promise(function (resolve) {
+    if (!src) return resolve(null);
+    const im = new Image(); let done = false;
+    function fin(v) { if (done) return; done = true; resolve(v); }
+    im.onload = function () { fin(im); };
+    im.onerror = function () { fin(null); };
+    try { im.decoding = 'async'; } catch (e) {}
+    im.src = src;
+    setTimeout(function () { fin(im.complete && im.naturalWidth ? im : null); }, 4000);
+  });
+}
+function canvasSplitLines(ctx, text, maxW) {
+  const chars = Array.from(String(text == null ? '' : text));
+  const lines = []; let line = '';
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ch === '\n') { lines.push(line); line = ''; continue; }
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line.replace(/\s+$/, '')); line = ch === ' ' ? '' : ch; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function canvasDrawWrapped(ctx, text, x, y, maxW, lineH, maxLines) {
+  const lines = canvasSplitLines(ctx, text, maxW);
+  const out = lines.slice(0, maxLines);
+  if (lines.length > maxLines && out.length) out[out.length - 1] = canvasEllipsis(ctx, out[out.length - 1] + '…', maxW);
+  out.forEach(function (ln, i) { ctx.fillText(ln, x, y + i * lineH); });
+  return y + out.length * lineH;
+}
+function summaryPriceRows(c) {
+  const curEd = xedEdOf(c);
+  const rows = [];
+  ['jp', 'kr', 'en'].forEach(function (ed) {
+    let card = (ed === curEd) ? c : (XED.idx ? xedMatch(c, ed) : null);
+    if (!card) return;
+    let price = null, lbl = '';
+    if (ed === 'jp') {
+      if (card.askSettle) { price = card.askSettle; lbl = '크림 실결제'; }
+      else if (card.snkSettle) { price = card.snkSettle; lbl = '스니커덩크 실착지'; }
+      else if (card.rn) { price = card.rn; lbl = '크림 최근 체결'; }
+      else if (card.rec) { price = card.rec; lbl = '추천 매입가'; }
+    } else if (ed === 'kr') {
+      if (card.askSettle) { price = card.askSettle; lbl = '크림 실결제'; }
+      else if (card.rn) { price = card.rn; lbl = '크림 최근 체결'; }
+      else if (card.rec) { price = card.rec; lbl = '추천 매입가'; }
+    } else {
+      if (card.ebayLandedKrw) { price = card.ebayLandedKrw; lbl = 'eBay 실착지'; }
+      else if (card.askSettle) { price = card.askSettle; lbl = '크림 실결제'; }
+      else if (card.rn) { price = card.rn; lbl = '크림 최근 체결'; }
+      else if (card.rec) { price = card.rec; lbl = '추천 매입가'; }
+    }
+    if (!price) return;
+    rows.push({ ed: ed, lbl: lbl, price: Number(price), rec: Number(card.rec) || 0 });
+  });
+  return rows;
+}
+function summaryCoverDraw(ctx, img, x, y, w, h) {
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const ir = iw / ih, br = w / h;
+  let sw, sh, sx, sy;
+  if (ir > br) { sh = ih; sw = ih * br; sx = (iw - sw) / 2; sy = 0; }
+  else { sw = iw; sh = iw / br; sx = 0; sy = (ih - sh) / 2; }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+function buildCardSummaryCanvas(c, img) {
+  const W = 1080, H = 1080;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const FAM = '"Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", system-ui, sans-serif';
+  const GOLD = '#E8C56B', GOLD_LT = '#F5D892';
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0B1120'); bg.addColorStop(0.55, '#111A2C'); bg.addColorStop(1, '#1A2740');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(920, 70, 10, 920, 70, 540);
+  g.addColorStop(0, 'rgba(232,197,107,0.22)'); g.addColorStop(1, 'rgba(232,197,107,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(100, 1020, 10, 100, 1020, 500);
+  g.addColorStop(0, 'rgba(70,130,230,0.18)'); g.addColorStop(1, 'rgba(70,130,230,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.strokeStyle = 'rgba(232,197,107,0.42)'; ctx.lineWidth = 3; canvasRoundRect(ctx, 26, 26, W - 52, H - 52, 44); ctx.stroke(); ctx.restore();
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = GOLD; ctx.font = '800 36px ' + FAM;
+  ctx.fillText('✦ 오늘의 카드 드롭', 80, 106);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.font = '700 26px ' + FAM;
+  ctx.fillText('PSA 10 시세 요약', W - 80, 104);
+  const lg = ctx.createLinearGradient(80, 0, W - 80, 0);
+  lg.addColorStop(0, 'rgba(232,197,107,0.85)'); lg.addColorStop(1, 'rgba(232,197,107,0.05)');
+  ctx.fillStyle = lg; ctx.fillRect(80, 136, W - 160, 2);
+
+  /* 썸네일 (실패 시 텍스트 카드 폴백) */
+  const tx = 80, ty = 186, tw = 384, th = 533;
+  ctx.save();
+  canvasRoundRect(ctx, tx, ty, tw, th, 26); ctx.clip();
+  ctx.fillStyle = '#1B2740'; ctx.fillRect(tx, ty, tw, th);
+  if (img) {
+    summaryCoverDraw(ctx, img, tx, ty, tw, th);
+  } else {
+    const fg = ctx.createLinearGradient(tx, ty, tx + tw, ty + th);
+    fg.addColorStop(0, '#1E2B46'); fg.addColorStop(1, '#131C30');
+    ctx.fillStyle = fg; ctx.fillRect(tx, ty, tw, th);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = GOLD; ctx.font = '800 26px ' + FAM;
+    ctx.fillText('PSA 10', tx + tw / 2, ty + 78);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 38px ' + FAM;
+    const nl = canvasSplitLines(ctx, c.name || '', tw - 56);
+    nl.slice(0, 5).forEach(function (ln, i) { ctx.fillText(ln, tx + tw / 2, ty + 190 + i * 52); });
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 23px ' + FAM;
+    ctx.fillText(canvasEllipsis(ctx, c.code || '', tw - 56), tx + tw / 2, ty + th - 46);
+    ctx.textAlign = 'left';
+  }
+  ctx.restore();
+  ctx.save(); ctx.strokeStyle = 'rgba(232,197,107,0.62)'; ctx.lineWidth = 3; canvasRoundRect(ctx, tx, ty, tw, th, 26); ctx.stroke(); ctx.restore();
+
+  /* 오른쪽: 카드명 · 추천가 · 등급 · Pop */
+  const rx = 512, rw = W - 80 - rx;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px ' + FAM;
+  let y = 238;
+  y = canvasDrawWrapped(ctx, c.name || '', rx, y, rw, 54, 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.font = '600 24px ' + FAM;
+  const codeTxt = [c.grade, c.set, c.code].filter(Boolean).join(' · ');
+  ctx.fillText(canvasEllipsis(ctx, codeTxt, rw), rx, Math.min(y + 22, 346));
+
+  ctx.fillStyle = GOLD; ctx.font = '700 26px ' + FAM;
+  ctx.fillText('☆☆☆ 추천 매입가', rx, 408);
+  ctx.fillStyle = GOLD_LT;
+  const recTxt = c.rec != null ? nfmt(c.rec) + '원' : '—';
+  canvasFitFont(ctx, recTxt, rw, 78, '800', FAM);
+  ctx.fillText(recTxt, rx, 492);
+  ctx.fillStyle = 'rgba(255,255,255,0.72)'; ctx.font = '600 23px ' + FAM;
+  const tierTxt = c.tier ? ('유동성 ' + c.tier + '급' + (c.tierPct ? ' −' + (100 - Number(c.tierPct)) + '%' : '')) : '유동성 등급 —';
+  ctx.fillText(tierTxt, rx, 538);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '700 25px ' + FAM;
+  ctx.fillText('PSA 10 Pop  ' + (c.pop ? nfmt(c.pop) + '장' : '—'), rx, 584);
+
+  /* 판본별 가격 (있는 판본만) */
+  const rows = summaryPriceRows(c);
+  const rowH = 52, panelH = 20 + rows.length * rowH + 6;
+  const px = 80, pw = W - 160, py = 960 - panelH;
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  canvasRoundRect(ctx, px, py, pw, panelH, 22); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2; canvasRoundRect(ctx, px, py, pw, panelH, 22); ctx.stroke();
+  rows.forEach(function (r, i) {
+    const cy = py + 14 + i * rowH;
+    ctx.fillStyle = 'rgba(232,197,107,0.18)';
+    canvasRoundRect(ctx, px + 24, cy + 6, 66, 32, 9); ctx.fill();
+    ctx.fillStyle = GOLD; ctx.font = '800 21px ' + FAM; ctx.textAlign = 'center';
+    ctx.fillText(r.ed.toUpperCase(), px + 24 + 33, cy + 29);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 26px ' + FAM;
+    const leftTxt = canvasEllipsis(ctx, r.lbl + '  ' + nfmt(r.price) + '원', 560);
+    ctx.fillText(leftTxt, px + 108, cy + 30);
+    if (r.rec) {
+      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 20px ' + FAM;
+      ctx.fillText('추천 ' + nfmt(r.rec) + '원', px + pw - 26, cy + 29);
+      ctx.textAlign = 'left';
+    }
+  });
+
+  /* 워터마크 */
+  ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(80, 982, W - 160, 2);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = GOLD; ctx.font = '800 32px ' + FAM;
+  ctx.fillText('todaycarddrop.workers.dev', W / 2, 1022);
+  ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.font = '600 20px ' + FAM;
+  ctx.fillText('오늘의 카드 드롭 · ' + (c.dataDate || '') + ' 기준 · 시세 참고용', W / 2, 1050);
+  ctx.textAlign = 'left';
+  return cv;
+}
+async function saveCardSummaryImage(c, btn) {
+  if (!c) return;
+  const oldTxt = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '요약 이미지 만드는 중…'; }
+  try {
+    if (!XED.idx) { try { await xedEnsure(); } catch (e) {} }
+    const img = c.thumb ? await loadCanvasImage(c.thumb) : null;
+    const cv = buildCardSummaryCanvas(c, img);
+    const fname = 'todaycarddrop_summary_' + String(c.kid).replace(/[^0-9A-Za-z_-]/g, '') + '.png';
+    await new Promise(function (resolve) {
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) {
+          if (blob) downloadBlobFile(blob, fname, '요약 이미지를 저장했어요.');
+          else showToast('이미지를 만들지 못했어요.');
+          resolve();
+        }, 'image/png');
+      } else {
+        try {
+          const a = cv.toDataURL('image/png'); const bin = atob(a.split(',')[1]); const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          downloadBlobFile(new Blob([arr], { type: 'image/png' }), fname, '요약 이미지를 저장했어요.');
+        } catch (e) { showToast('이미지를 만들지 못했어요.'); }
+        resolve();
+      }
+    });
+  } catch (e) {
+    showToast('이미지를 만들지 못했어요.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldTxt || '요약 이미지 저장'; }
+  }
+}
+
+/* ---------- 3) 재방문 '내 관심 카드 변동' 배지 ---------- */
+const WATCH_KEY = 'pcb_watch_prev_prices';
+let WATCH_CHANGES = [];
+const WATCH_SEEN = {};
+let WATCH_ORIG_DAY = null;
+function watchTodayStr(d) {
+  const t = d || new Date();
+  const p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate());
+}
+function watchReadSnap() {
+  const v = taxSafeParse(LS.get(WATCH_KEY), null);
+  if (!v || typeof v !== 'object') return null;
+  return v;
+}
+function watchPriceOf(c) {
+  if (!c) return null;
+  if (c.rec != null && Number(c.rec) > 0) return { p: Number(c.rec), k: 'rec' };
+  if (c.askSettle && Number(c.askSettle) > 0) return { p: Number(c.askSettle), k: 'ask' };
+  if (c.rn && Number(c.rn) > 0) return { p: Number(c.rn), k: 'rn' };
+  if (c.bid && Number(c.bid) > 0) return { p: Number(c.bid), k: 'bid' };
+  return null;
+}
+function watchAllLists() {
+  const order = [];
+  [EDITION, 'jp', 'kr', 'en'].forEach(function (e) { if (order.indexOf(e) === -1) order.push(e); });
+  const out = [];
+  order.forEach(function (ed) {
+    let arr = null;
+    if (ed === EDITION && CARDS && CARDS.length) arr = CARDS;
+    else {
+      const raw = ED_CACHE[ed];
+      arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.cards) ? raw.cards : null);
+    }
+    if (arr && arr.length) out.push({ ed: ed, arr: arr });
+  });
+  return out;
+}
+function watchScan() {
+  if (DATA_STATE !== 'ready' && !(CARDS && CARDS.length)) return;
+  const lists = watchAllLists();
+  if (!lists.length) return;
+  const snap = watchReadSnap();
+  if (WATCH_ORIG_DAY === null) WATCH_ORIG_DAY = (snap && snap.day) ? String(snap.day) : '';
+  const prevPrices = (snap && snap.prices && typeof snap.prices === 'object') ? snap.prices : {};
+  const watched = {};
+  lists.forEach(function (L) {
+    L.arr.forEach(function (c) {
+      if (c.kid == null || c.kid === '') return;
+      const kid = String(c.kid);
+      if (watched[kid]) return;
+      if (isStarred(kid) || isOwned(kid)) watched[kid] = { c: c, ed: L.ed };
+    });
+  });
+  const kids = Object.keys(watched);
+  if (!kids.length) {
+    LS.set(WATCH_KEY, JSON.stringify({ v: 1, day: watchTodayStr(), at: new Date().toISOString(), prices: {} }));
+    if (WATCH_CHANGES.length) { WATCH_CHANGES = []; renderWatchUI(); }
+    return;
+  }
+  const nextPrices = {};
+  kids.forEach(function (kid) {
+    const w = watched[kid];
+    const cur = watchPriceOf(w.c);
+    if (!cur) return;
+    if (!WATCH_SEEN[kid]) {
+      WATCH_SEEN[kid] = 1;
+      const prev = prevPrices[kid];
+      if (prev && Number(prev.p) > 0 && prev.k === cur.k) {
+        const pct = ((cur.p - Number(prev.p)) / Number(prev.p)) * 100;
+        if (Math.abs(pct) >= 5) {
+          if (!WATCH_CHANGES.some(function (x) { return x.kid === kid; })) {
+            WATCH_CHANGES.push({ kid: kid, name: w.c.name || '', ed: w.ed, prev: Number(prev.p), now: cur.p, k: cur.k, pct: pct });
+          }
+        }
+      }
+    }
+    nextPrices[kid] = { p: cur.p, k: cur.k, ed: w.ed };
+  });
+  kids.forEach(function (kid) { if (!nextPrices[kid] && !WATCH_SEEN[kid] && prevPrices[kid]) nextPrices[kid] = prevPrices[kid]; });
+  LS.set(WATCH_KEY, JSON.stringify({ v: 1, day: watchTodayStr(), at: new Date().toISOString(), prices: nextPrices }));
+  renderWatchUI();
+}
+function renderWatchUI() {
+  const badge = document.getElementById('mineTabBadge');
+  const banner = document.getElementById('mineWatchBanner');
+  const txt = document.getElementById('mineWatchText');
+  const n = WATCH_CHANGES.length;
+  if (badge) { badge.textContent = n ? String(n) : ''; badge.classList.toggle('hidden', !n); }
+  if (banner) banner.classList.toggle('hidden', !n);
+  if (txt && n) {
+    const yest = watchTodayStr(new Date(Date.now() - 86400000));
+    const pre = (WATCH_ORIG_DAY && WATCH_ORIG_DAY === yest) ? '어제 대비' : '직전 확인 대비';
+    txt.textContent = pre + ' 변동 ' + n + '장 ·';
+    const names = WATCH_CHANGES.slice(0, 3).map(function (x) { return x.name + ' ' + (x.pct > 0 ? '+' : '−') + Math.abs(x.pct).toFixed(1) + '%'; }).join(', ');
+    if (banner) {
+      banner.title = names;
+      banner.setAttribute('data-prev-day', WATCH_ORIG_DAY || '');
+      banner.setAttribute('data-changes', WATCH_CHANGES.map(function (x) { return x.kid + ':' + x.pct.toFixed(1); }).join(','));
+    }
+  }
+}
+
+/* ---------- 4) '어디가 더 쌀까?' 10초 시세 퀴즈 ---------- */
+const QUIZ = { qs: [], idx: 0, score: 0, answered: false, picked: null, log: [] };
+function quizShuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function quizDiffPct(q) {
+  const hi = Math.max(q.a, q.b), lo = Math.min(q.a, q.b);
+  return hi > 0 ? Math.round((hi - lo) / hi * 1000) / 10 : 0;
+}
+function quizEnsureData() {
+  const need = ['jp', 'kr', 'en'].filter(function (ed) { return !ED_CACHE[ed]; });
+  if (!need.length) return Promise.resolve();
+  return Promise.all(need.map(function (ed) {
+    return fetch(ED_CFG[ed].file + '?v=41').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && Array.isArray(d.cards) && !ED_CACHE[ed]) ED_CACHE[ed] = d;
+    }).catch(function () {});
+  }));
+}
+function quizPools() {
+  const pools = { jp: [], kr: [], en: [] };
+  function listOf(ed) {
+    const raw = ED_CACHE[ed];
+    const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.cards) ? raw.cards : null);
+    if (arr && arr.length) return arr;
+    return (ed === EDITION && CARDS) ? CARDS : [];
+  }
+  listOf('jp').forEach(function (c) {
+    const a = Number(c.askSettle) || 0, b = Number(c.snkSettle) || 0;
+    if (!(a > 0 && b > 0)) return;
+    const hi = Math.max(a, b); if ((hi - Math.min(a, b)) / hi < 0.08) return;
+    pools.jp.push({ ed: 'jp', card: c, q: '이 카드, 한국(크림) vs 일본(스니커덩크) 어디가 더 쌀까요?', optA: { em: '🇰🇷', label: '한국(크림)' }, optB: { em: '🇯🇵', label: '일본(스니커덩크)' }, a: a, b: b, correct: a < b ? 'a' : 'b', srcA: '한국(크림) 실결제', srcB: '일본(스니커덩크) 실착지' });
+  });
+  listOf('en').forEach(function (c) {
+    const a = Number(c.askSettle) || 0, b = Number(c.ebayLandedKrw) || 0;
+    if (!(a > 0 && b > 0)) return;
+    const hi = Math.max(a, b); if ((hi - Math.min(a, b)) / hi < 0.08) return;
+    pools.en.push({ ed: 'en', card: c, q: '이 카드, 한국(크림) vs 미국(eBay) 어디가 더 쌀까요?', optA: { em: '🇰🇷', label: '한국(크림)' }, optB: { em: '🇺🇸', label: '미국(eBay)' }, a: a, b: b, correct: a < b ? 'a' : 'b', srcA: '한국(크림) 실결제', srcB: '미국(eBay) 실착지' });
+  });
+  if (XED.idx) {
+    listOf('kr').forEach(function (kc) {
+      const a = Number(kc.askSettle) || 0; if (!(a > 0)) return;
+      const jc = xedMatch(kc, 'jp'); if (!jc) return;
+      const b = Number(jc.snkSettle) || 0; if (!(b > 0)) return;
+      const hi = Math.max(a, b); if ((hi - Math.min(a, b)) / hi < 0.08) return;
+      pools.kr.push({ ed: 'kr', card: kc, q: '이 카드, 한국(크림) vs 일본(스니커덩크) 어디가 더 쌀까요?', optA: { em: '🇰🇷', label: '한국(크림)' }, optB: { em: '🇯🇵', label: '일본(스니커덩크)' }, a: a, b: b, correct: a < b ? 'a' : 'b', srcA: '한국(크림) 실결제', srcB: '일본(스니커덩크) 실착지' });
+    });
+  }
+  ['jp', 'kr', 'en'].forEach(function (k) { quizShuffle(pools[k]); });
+  return pools;
+}
+function quizPickQuestions(n) {
+  const pools = quizPools();
+  const rest = quizShuffle(['kr', 'en'].filter(function (k) { return pools[k].length; }));
+  const order = (pools.jp.length ? ['jp'] : []).concat(rest);
+  const out = [];
+  let guard = 0;
+  while (out.length < n && guard < 30) {
+    let added = false;
+    for (let i = 0; i < order.length && out.length < n; i++) {
+      const k = order[i];
+      if (pools[k].length) { out.push(pools[k].shift()); added = true; }
+    }
+    if (!added) break;
+    guard++;
+  }
+  return out.slice(0, n);
+}
+async function openQuiz() {
+  const ov = document.getElementById('quizOverlay');
+  if (!ov) return;
+  ov.classList.add('open');
+  document.body.classList.add('quiz-open');
+  const body = document.getElementById('quizBody'), prog = document.getElementById('quizProg');
+  if (prog) prog.textContent = '';
+  if (body) body.innerHTML = '<div class="quiz-load">문제를 준비하는 중…</div>';
+  try { await xedEnsure(); } catch (e) {}
+  try { await quizEnsureData(); } catch (e) {}
+  try { if (!XED.idx && ED_CACHE.jp && ED_CACHE.kr && ED_CACHE.en) xedBuild(); } catch (e) {}
+  const qs = quizPickQuestions(3);
+  if (qs.length < 3) { if (body) body.innerHTML = '<div class="quiz-load">퀴즈를 준비하지 못했어요. 잠시 후 다시 열어 주세요.</div>'; return; }
+  QUIZ.qs = qs; QUIZ.idx = 0; QUIZ.score = 0; QUIZ.answered = false; QUIZ.picked = null; QUIZ.log = [];
+  renderQuiz();
+}
+function closeQuiz() {
+  const ov = document.getElementById('quizOverlay');
+  if (!ov) return;
+  ov.classList.remove('open');
+  document.body.classList.remove('quiz-open');
+}
+function renderQuiz() {
+  const body = document.getElementById('quizBody'), prog = document.getElementById('quizProg');
+  if (!body) return;
+  if (QUIZ.idx >= QUIZ.qs.length) { renderQuizResult(); return; }
+  const q = QUIZ.qs[QUIZ.idx];
+  if (prog) prog.textContent = (QUIZ.idx + 1) + ' / ' + QUIZ.qs.length;
+  const optCls = function (key) {
+    if (!QUIZ.answered) return 'quiz-opt';
+    if (key === q.correct) return 'quiz-opt right';
+    if (key === QUIZ.picked) return 'quiz-opt wrong';
+    return 'quiz-opt';
+  };
+  let html = '<div class="quiz-thumb"><img src="' + esc(thumbSrc(q.card)) + '" alt="' + esc(q.card.name) + '"></div>' +
+    '<div class="quiz-cname">' + esc(q.card.name) + '</div>' +
+    '<div class="quiz-ccode">' + esc([q.card.grade, q.card.code].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="quiz-q">' + esc(q.q) + '</div>' +
+    '<div class="quiz-opts">' +
+      '<button type="button" class="' + optCls('a') + '" data-quiz-opt="a"' + (QUIZ.answered ? ' disabled' : '') + '><span class="em">' + q.optA.em + '</span>' + esc(q.optA.label) + '</button>' +
+      '<button type="button" class="' + optCls('b') + '" data-quiz-opt="b"' + (QUIZ.answered ? ' disabled' : '') + '><span class="em">' + q.optB.em + '</span>' + esc(q.optB.label) + '</button>' +
+    '</div>';
+  if (QUIZ.answered) {
+    const ok = QUIZ.picked === q.correct;
+    const cheap = q.correct === 'a' ? q.optA : q.optB;
+    html += '<div class="quiz-reveal">' + (ok ? '<span class="ok">정답! ✓</span>' : '<span class="no">아쉬워요 ✗</span>') +
+      ' 정답은 <b>' + cheap.em + ' ' + esc(cheap.label) + '</b><br>' +
+      esc(q.srcA) + ' <b>' + won(q.a) + '</b> vs ' + esc(q.srcB) + ' <b>' + won(q.b) + '</b><br>' +
+      '<b>' + esc(cheap.label) + '</b>이(가) <b>' + quizDiffPct(q).toFixed(1) + '%</b> 더 싸요.</div>' +
+      '<button type="button" class="btn primary quiz-next" id="quizNextBtn">' + (QUIZ.idx + 1 === QUIZ.qs.length ? '결과 보기' : '다음 문제') + '</button>';
+  }
+  body.innerHTML = html;
+  body.querySelectorAll('[data-quiz-opt]').forEach(function (b) {
+    b.addEventListener('click', function () { answerQuiz(b.getAttribute('data-quiz-opt')); });
+  });
+  const nb = document.getElementById('quizNextBtn');
+  if (nb) nb.addEventListener('click', function () { QUIZ.idx++; QUIZ.answered = false; QUIZ.picked = null; renderQuiz(); });
+}
+function answerQuiz(pick) {
+  if (QUIZ.answered) return;
+  const q = QUIZ.qs[QUIZ.idx]; if (!q) return;
+  QUIZ.answered = true; QUIZ.picked = pick;
+  const ok = pick === q.correct;
+  if (ok) QUIZ.score++;
+  QUIZ.log.push({ ok: ok, pick: pick, q: q });
+  renderQuiz();
+}
+function quizShareText() {
+  const lines = ['🎮 10초 시세 퀴즈 결과 — ' + QUIZ.score + '/' + QUIZ.qs.length];
+  QUIZ.log.forEach(function (x, i) {
+    const q = x.q;
+    const cheap = q.correct === 'a' ? q.optA : q.optB;
+    lines.push((i + 1) + '. ' + (x.ok ? '✓' : '✗') + ' ' + q.card.name + ' → ' + cheap.label + '이 ' + quizDiffPct(q).toFixed(1) + '% 더 싸요 (' + q.srcA + ' ' + nfmt(q.a) + '원 vs ' + q.srcB + ' ' + nfmt(q.b) + '원)');
+  });
+  lines.push('나도 풀어보기 👉 ' + SITE_URL);
+  return lines.join('\n');
+}
+function renderQuizResult() {
+  const body = document.getElementById('quizBody'), prog = document.getElementById('quizProg');
+  if (!body) return;
+  if (prog) prog.textContent = '완료';
+  const total = QUIZ.qs.length, sc = QUIZ.score;
+  const verdict = sc === total ? '완벽해요! 시세 감각 최고 🔥' : (sc === total - 1 ? '한 문제만 아쉬워요!' : '다시 한 번 풀어보면 감이 잡혀요!');
+  body.innerHTML = '<div class="quiz-score"><div class="big">' + sc + ' / ' + total + '</div><div class="lbl">' + verdict + '</div></div>' +
+    '<div class="quiz-explain">' + QUIZ.log.map(function (x, i) {
+      const q = x.q; const cheap = q.correct === 'a' ? q.optA : q.optB;
+      return '<div class="quiz-ex"><b>' + (i + 1) + '. ' + (x.ok ? '✓' : '✗') + ' ' + esc(q.card.name) + '</b><br>' +
+        esc(cheap.label) + '이 ' + quizDiffPct(q).toFixed(1) + '% 더 싸요 · ' + won(q.a) + ' vs ' + won(q.b) +
+        '<br><span class="m">' + esc(q.srcA) + ' vs ' + esc(q.srcB) + '</span></div>';
+    }).join('') + '</div>' +
+    '<div class="quiz-actions"><button type="button" class="btn primary" id="quizCopyBtn">결과 복사</button>' +
+    '<button type="button" class="btn soft" id="quizRetryBtn">다시 풀기</button></div>';
+  const cb = document.getElementById('quizCopyBtn');
+  if (cb) cb.addEventListener('click', function () {
+    copyText(quizShareText(), function (ok) { showToast(ok ? '퀴즈 결과를 복사했어요!' : '복사하지 못했어요.'); });
+  });
+  const rb = document.getElementById('quizRetryBtn');
+  if (rb) rb.addEventListener('click', function () { openQuiz(); });
+}
+function initV41() {
+  try { initTaxCart(); } catch (e) {}
+  try { renderWatchUI(); } catch (e) {}
+  const ok = document.getElementById('mineWatchOk');
+  if (ok) ok.addEventListener('click', function () { WATCH_CHANGES = []; renderWatchUI(); showToast('변동 확인을 마쳤어요.'); });
+  const qc = document.getElementById('quizCloseBtn');
+  if (qc) qc.addEventListener('click', closeQuiz);
+  const qo = document.getElementById('quizOverlay');
+  if (qo) qo.addEventListener('click', function (e) { if (e.target === qo) closeQuiz(); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) && qo && qo.classList.contains('open')) { e.preventDefault(); closeQuiz(); }
+  });
+}
+
 /* =====================  이벤트 · 초기화  ===================== */
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 const raffleChipsEl = document.getElementById('raffleChips');
@@ -5001,6 +5869,8 @@ function initMenu() {
   if (mg) mg.addEventListener('click', function () { closeMenu(); openGuide(); });
   const ms = document.getElementById('menuShareBtn');
   if (ms) ms.addEventListener('click', function () { closeMenu(); shareSite(); });
+  const mq = document.getElementById('menuQuizBtn');
+  if (mq) mq.addEventListener('click', function () { closeMenu(); openQuiz(); });
   d.querySelectorAll('a.menu-item').forEach(a => a.addEventListener('click', function () { setTimeout(closeMenu, 80); }));
   document.addEventListener('keydown', function (e) {
     if (!isMenuOpen()) return;
@@ -5024,6 +5894,7 @@ renderDataState();
   const r = parseHashRoute(location.hash);
   if (r && r.type === 'lang' && r.lang !== 'jp' && ED_CFG[r.lang]) setEdition(r.lang, { noLoad: true, noHash: true });
 })();
+initV41();
 loadCards();
 loadRaffles();
 prefetchEditionCounts();
