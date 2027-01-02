@@ -989,12 +989,32 @@ button.xed-row:active { opacity:.72; }
 .chip.theme-chip .cnt { opacity:.6; }
 .menu-theme .mt-cnt { margin-left:auto; font-size:10.5px; font-weight:700; color:var(--quiet); white-space:nowrap; }
 .menu-theme.active .mt-cnt { color:inherit; opacity:.85; }
+/* ===== v38: 인앱 브라우저 1줄 안내 바 · 1초 복구 링크 ===== */
+.inapp-bar { display:flex; align-items:center; gap:6px; margin-bottom:10px; padding:7px 7px 7px 11px; border-radius:12px; background:var(--amber-bg); border:1px solid rgba(178,98,0,0.28); }
+.inapp-bar[hidden] { display:none; }
+.inapp-msg { flex:1; min-width:0; font-size:11px; font-weight:700; line-height:1.32; letter-spacing:-0.02em; color:var(--amber); word-break:keep-all; overflow-wrap:anywhere; }
+.inapp-copy { flex-shrink:0; min-height:30px; padding:0 10px; border-radius:8px; background:var(--amber); color:#FFFFFF; font-size:11px; font-weight:800; white-space:nowrap; }
+.inapp-copy:active { opacity:0.8; }
+.inapp-x { flex-shrink:0; width:28px; height:30px; border-radius:8px; color:var(--amber); font-size:17px; font-weight:700; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+.inapp-x:active { opacity:0.6; }
+@media (prefers-color-scheme: dark) { .inapp-copy { color:#111214; } .inapp-bar { border-color:rgba(255,181,71,0.34); } }
+.coll-save { margin-top:12px; padding-top:12px; border-top:1px solid var(--fill); }
+.coll-save-btn { width:100%; min-height:44px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--key); color:var(--on-key); font-size:13.5px; font-weight:800; }
+.coll-save-btn:active { opacity:0.85; }
+.coll-save-sub { margin-top:6px; font-size:11px; line-height:1.4; color:var(--faint); text-align:center; word-break:keep-all; }
+.backup-panel { border:1px solid var(--fill); }
 </style>
 </head>
 <body>
 
 <noscript><div class="wrap"><div class="empty">이 시세표는 JavaScript를 켜야 동작합니다.</div></div></noscript>
 <div class="wrap">
+  <!-- v38: 인앱 브라우저(유튜브·인스타·스레드·카톡 등)에서만 노출되는 1줄 안내 바 -->
+  <div class="inapp-bar" id="inappBar" role="note" hidden>
+    <span class="inapp-msg">⚠️ 인앱 브라우저에서는 관심 카드가 초기화될 수 있어요 · 크롬/사파리로 열기</span>
+    <button class="inapp-copy" id="inappCopyBtn" type="button">링크 복사</button>
+    <button class="inapp-x" id="inappCloseBtn" type="button" aria-label="안내 닫기">×</button>
+  </div>
   <section class="hero">
     <div class="hero-top">
       <div style="min-width:0">
@@ -1272,17 +1292,14 @@ button.xed-row:active { opacity:.72; }
       </div>
       <div class="coll-sub"><span>추천 매입가 합계</span><b id="collRec">—</b></div>
       <div class="coll-note" id="collNote">크림 최저 판매 실결제 기준</div>
+      <div class="coll-save">
+        <button class="coll-save-btn" id="quickRestoreLinkBtn" type="button">🔗 1초 복구 링크 복사</button>
+        <div class="coll-save-sub">복사한 링크를 다른 브라우저·기기에서 열면 관심·보유가 그대로 불러와져요. (링크에만 담기고 서버 저장 없음)</div>
+      </div>
     </section>
-    <div class="panel" id="mineSummary">
-      <h2>내 관심 · 보유 현황</h2>
-      <div class="desc" id="mineDesc">카드 행에서 ★을 누르거나 상세 화면에서 보유 체크를 하면 여기 모여요. 저장은 이 브라우저에만 됩니다.</div>
-      <div class="result-box" id="mineTotals"></div>
-    </div>
-    <div class="list" id="mineList"></div>
-
     <div class="panel backup-panel" id="backupPanel">
-      <h2>데이터 백업 / 복원</h2>
-      <div class="desc">기기를 바꾸거나 브라우저 캐시를 지우기 전에 백업 코드를 따로 저장해 두세요. 모든 데이터는 내 브라우저에만 저장됩니다.</div>
+      <h2>백업 저장 / 불러오기</h2>
+      <div class="desc">기기를 바꾸거나 브라우저 캐시를 지우기 전에 백업해 두세요. 모든 데이터는 내 브라우저에만 저장됩니다.</div>
       <div class="backup-stats" id="backupStats"></div>
       <div class="backup-actions">
         <button class="btn primary" id="backupCopyBtn" type="button">코드 복사</button>
@@ -1297,6 +1314,12 @@ button.xed-row:active { opacity:.72; }
       </div>
       <div class="backup-msg" id="backupMsg" role="status"></div>
     </div>
+    <div class="panel" id="mineSummary">
+      <h2>내 관심 · 보유 현황</h2>
+      <div class="desc" id="mineDesc">카드 행에서 ★을 누르거나 상세 화면에서 보유 체크를 하면 여기 모여요. 저장은 이 브라우저에만 됩니다.</div>
+      <div class="result-box" id="mineTotals"></div>
+    </div>
+    <div class="list" id="mineList"></div>
   </section>
 
   <!-- TAB 4: RAFFLES (v25) -->
@@ -2705,6 +2728,138 @@ function onBackupSave() {
   }
 }
 
+/* =====================  v38: 인앱 브라우저 안내 · 1초 복구 링크  ===================== */
+const INAPP_UA_RE = /FBAN|FBAV|FB_IAB|Instagram|Threads|Barcelona|KAKAOTALK|NAVER|Line\/|; wv\)/i;
+function isInAppBrowser() {
+  try { return INAPP_UA_RE.test(String(navigator.userAgent || '')); } catch (e) { return false; }
+}
+function initInAppBar() {
+  const bar = document.getElementById('inappBar');
+  if (!bar) return;
+  if (!isInAppBrowser() || LS.get('inapp_notice_dismissed') === '1') { bar.hidden = true; return; }
+  bar.hidden = false;
+  const copyBtn = document.getElementById('inappCopyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    const url = String(location.href || '').split('#')[0];
+    copyText(url, function (ok) {
+      showToast(ok ? '링크가 복사됐어요! 크롬·사파리 주소창에 붙여넣어 열어 주세요.' : '링크를 복사하지 못했어요. 주소창의 주소를 직접 복사해 주세요.');
+    });
+  });
+  const xBtn = document.getElementById('inappCloseBtn');
+  if (xBtn) xBtn.addEventListener('click', function () {
+    bar.hidden = true;
+    LS.set('inapp_notice_dismissed', '1');
+  });
+}
+function b64urlEncode(str) { return b64encode(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, ''); }
+function b64urlDecode(s) {
+  let t = String(s).replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+  while (t.length % 4) t += '=';
+  return b64decode(t);
+}
+function compactKid(k) { return /^\d{1,15}$/.test(String(k)) ? Number(k) : String(k); }
+function collectRestoreCompact() {
+  const d = collectBackupData();
+  const s = [], o = [], b = {};
+  for (const k in d) {
+    if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
+    if (k.indexOf('star_') === 0) s.push(compactKid(k.slice(5)));
+    else if (k.indexOf('own_') === 0) o.push(compactKid(k.slice(4)));
+    else if (k.indexOf('buy_') === 0) {
+      const n = parseInt(d[k], 10);
+      if (Number.isFinite(n) && n > 0) b[k.slice(4)] = n;
+    }
+  }
+  return { v: 1, s: s, o: o, b: b };
+}
+function makeRestoreLink() { return SITE_URL + '#restore=' + b64urlEncode(JSON.stringify(collectRestoreCompact())); }
+function onRestoreLinkCopy() {
+  if (!Object.keys(collectBackupData()).length) { showToast('먼저 관심·보유 카드를 담아 주세요.'); return; }
+  const link = makeRestoreLink();
+  copyText(link, function (ok) {
+    showToast(ok ? '1초 복구 링크가 복사됐어요! 다른 브라우저에서 열면 그대로 불러와져요.' : '복사에 실패했어요. 아래 백업 코드를 이용해 주세요.');
+  });
+}
+function parseRestoreToken(tok) {
+  const s = String(tok == null ? '' : tok).trim();
+  if (!s || s.length > 40000) return { ok: false, msg: '복구 링크가 비었거나 너무 길어요.' };
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(s)) return { ok: false, msg: '복구 링크 형식이 올바르지 않아요.' };
+  let obj = null;
+  try { obj = JSON.parse(b64urlDecode(s)); } catch (e) { return { ok: false, msg: '복구 링크를 읽을 수 없어요.' }; }
+  if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]') return { ok: false, msg: '복구 링크를 읽을 수 없어요.' };
+  if (obj.v !== 1) return { ok: false, msg: '지원하지 않는 복구 링크예요.' };
+  const MAXN = 5000;
+  const data = {};
+  let invalid = 0;
+  function normKid(v) {
+    if (typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 9007199254740991) return String(v);
+    if (typeof v === 'string' && /^\d{1,15}$/.test(v)) return v;
+    return null;
+  }
+  if (Array.isArray(obj.s)) obj.s.slice(0, MAXN).forEach(function (v) { const k = normKid(v); if (k) data['star_' + k] = '1'; else invalid++; });
+  if (Array.isArray(obj.o)) obj.o.slice(0, MAXN).forEach(function (v) { const k = normKid(v); if (k) data['own_' + k] = '1'; else invalid++; });
+  if (obj.b && typeof obj.b === 'object' && Object.prototype.toString.call(obj.b) !== '[object Array]') {
+    let n = 0;
+    for (const key in obj.b) {
+      if (!Object.prototype.hasOwnProperty.call(obj.b, key)) continue;
+      if (++n > MAXN) break;
+      const k = /^\d{1,15}$/.test(key) ? key : null;
+      const p = k ? parseInt(obj.b[key], 10) : NaN;
+      if (k && Number.isFinite(p) && p > 0 && p <= 100000000000) data['buy_' + k] = String(p);
+      else invalid++;
+    }
+  }
+  const cnt = countBackupData(data);
+  if (!Object.keys(data).length) return { ok: false, msg: '복구 링크에 관심·보유 데이터가 없어요.' };
+  return { ok: true, data: data, star: cnt.star, own: cnt.own, skipped: invalid };
+}
+function mergeRestoreData(data) {
+  let added = 0;
+  for (const k in data) {
+    if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
+    if (k.indexOf('buy_') === 0) {
+      const cur = parseInt(LS.get(k) || '', 10);
+      if (!(Number.isFinite(cur) && cur > 0)) { LS.set(k, data[k]); added++; }
+    } else if (LS.get(k) !== '1') { LS.set(k, '1'); added++; }
+  }
+  return added;
+}
+let RESTORE_BUSY = false;
+function cleanRestoreHash(view) {
+  const v = (view === 'mine' || view === 'calc' || view === 'raffles' || view === 'board') ? view : 'board';
+  histReplace({ view: v }, viewUrl(v));
+}
+function handleRestoreHash(raw) {
+  if (RESTORE_BUSY) return;
+  RESTORE_BUSY = true;
+  try {
+    const token = String(raw || '').replace(/^#restore=/, '');
+    const r = parseRestoreToken(token);
+    if (!r.ok) {
+      showToast(r.msg + ' 기존 기록은 그대로예요.');
+      cleanRestoreHash(ui.view);
+      return;
+    }
+    const cur = countBackupData(collectBackupData());
+    let yes = false;
+    try {
+      yes = window.confirm('관심 ' + r.star + '장·보유 ' + r.own + '장을 불러올까요?\n\n지금 이 기기의 기록(관심 ' + cur.star + '장·보유 ' + cur.own + '장)은 그대로 두고 합쳐요.');
+    } catch (e) { yes = false; }
+    if (!yes) {
+      showToast('복구를 취소했어요. 기존 기록은 그대로예요.');
+      cleanRestoreHash(ui.view);
+      return;
+    }
+    const added = mergeRestoreData(r.data);
+    renderAll();
+    cleanRestoreHash('mine');
+    applyHistory({ view: 'mine' });
+    showToast('관심 ' + r.star + '장·보유 ' + r.own + '장을 불러왔어요!' + (added ? ' (새로 추가 ' + added + '개)' : ' (이미 모두 있었어요)'));
+  } finally {
+    RESTORE_BUSY = false;
+  }
+}
+
 /* =====================  history (뒤로가기 UX)  =====================
    - 시트 열기: {view:'sheet', kid, under} push → 뒤로가기 시 시트만 닫힘
    - 탭 이동: {view:'calc'|'mine'} + #calc / #mine → 뒤로가기 시 이전 탭(시세표)
@@ -2800,6 +2955,10 @@ function closeTcg() {
 window.addEventListener('popstate', function (e) {
   closeMenu();
   applyHistory((e && e.state) ? e.state : (history.state || { view: 'board' }));
+});
+window.addEventListener('hashchange', function () {
+  const h = location.hash || '';
+  if (h.indexOf('#restore=') === 0) handleRestoreHash(h);
 });
 
 function openSheet(kid, opts) {
@@ -4527,6 +4686,7 @@ document.getElementById('jumpBottomBtn').addEventListener('click', jumpToMenu);
 window.addEventListener('scroll', onJumpScroll, { passive: true });
 window.addEventListener('resize', onJumpScroll);
 syncJumpButtons();
+document.getElementById('quickRestoreLinkBtn').addEventListener('click', onRestoreLinkCopy);
 document.getElementById('backupCopyBtn').addEventListener('click', onBackupCopy);
 document.getElementById('backupSaveBtn').addEventListener('click', onBackupSave);
 document.getElementById('backupRestoreBtn').addEventListener('click', function () {
@@ -4660,6 +4820,7 @@ function initMenu() {
 
 initGuide();
 initHeroFirst();
+initInAppBar();
 initMenu();
 initLangSwitch();
 renderCalc();
@@ -4671,12 +4832,19 @@ function initHistoryOnce() {
   if (HISTORY_INITED) return;
   HISTORY_INITED = true;
   let initView = 'board';
-  const h = (location.hash || '').replace('#', '');
+  const rawHash = location.hash || '';
+  const restoreHash = rawHash.indexOf('#restore=') === 0 ? rawHash : '';
+  const h = rawHash.replace('#', '');
   if (h === 'calc' || h === 'mine' || h === 'raffles') initView = h;
   else if (h === 'search') initView = 'board';
   else {
     const st = SS.get('active_tab');
     if (st === 'calc' || st === 'mine' || st === 'raffles') initView = st;
+  }
+  if (restoreHash) {
+    applyHistory({ view: initView });
+    handleRestoreHash(restoreHash);
+    return;
   }
   const deepKid = cardFromSearch(location.search);
   if (deepKid && CARDS.some(function (c) { return c.kid === deepKid; })) {
