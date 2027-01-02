@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""한·일 포카 시세표 — 자동 시세 갱신기 (GitHub Actions · Python 표준 라이브러리만)
+"""한·일 포카 시세표 — 자동 시세 갱신기 v24.1 (GitHub Actions · Python 표준 라이브러리만)
 
 갱신 항목 (공개 데이터만)
   1) 환율(1JPY→KRW) : 무료 공개 API (open.er-api.com → frankfurter.dev → currency-api 순 폴백)
@@ -28,10 +28,13 @@
 
 안전장치
   · 도메인별 연속 실패 --circuit-fail 회(기본 4) → 그 도메인만 즉시 중단, 나머지 카드는 기존값 유지
+    (SNK sales-history·trading-history 모두 401/403/429 차단 시 즉시 중단, KREAM 동일)
   · 직전값 대비 |변동률| > --anomaly-pct(기본 45%) 은 덮어쓰지 않고 pendingAnomaly 로 격리(리포트)
-  · 이상치(jpy<=0, 비정상 범위) 거부 · 카드 수 감소 금지 · 필수 필드/추천가 공식 406종 전수 검산 · JSON 왕복 검증
-  · 전체 성공률 70% 미만이면 safe=false → 워크플로가 커밋을 건너뜀
+  · pendingAnomaly 해제는 같은 방향·비슷한 수준이 seen>=2 이고 '최초 격리 후 6시간 이상 경과(또는 날짜 변경)'일 때만
+  · 이상치(jpy<=0, 비정상 범위) 거부 · rn·bid 첫 값(old is None) sanity 가드 · 카드 수 감소 금지 · 필수 필드/추천가·snkSettle 공식 전수 검산 · JSON 왕복 검증
+  · 전체 성공률 70% 미만이면 safe=false → 워크플로가 커밋을 건너뜀. changed = wouldChange AND safe
   · 값이 실제로 바뀐 것이 없으면 changed=false → 파일을 쓰지 않음(빈 커밋 방지)
+  · catalogId 캐시(catalog_dirty)는 가격 변동이 없어도 새로 확보했으면 저장
   · movers(급등·락 10)는 snapshots/YYYY-MM-DD.json 의 직전 날짜 스냅샷과 비교, 이상치 격리 카드는 제외
 
 사용 예
@@ -83,6 +86,10 @@ MOVERS_MIN_PCT = 1.0
 SAFE_SUCCESS_RATE = 0.70
 SNAP_FIELDS = ['rn', 'bid', 'jpy', 'rec', 'askSettle']   # snapshots/{date}.json 배열 순서
 CHECKED_KEYS = ('snkCheckedAt', 'kreamCheckedAt')         # 값 변경 판정에서 제외(단순 점검 시각)
+PA_RELEASE_MIN_SEC = 6 * 3600                            # pendingAnomaly 해제 최소 경과(6시간) 또는 날짜 변경
+SNK_SETTLE_TOL_PCT = 0.01                                # snkSettle 공식 검산 허용오차(현재 fx 기준 1% — 과거 환율 배치 ≈0.42% 허용)
+KREAM_FIRST_MAX_KRW = 100000000                          # rn·bid 첫 값 상한 sanity(1억 원)
+KREAM_FIRST_MIN_KRW = 1000                               # rn·bid 첫 값 하한 sanity
 
 
 # ----------------------------------------------------------------------------- 공통 유틸
@@ -116,18 +123,36 @@ def md_label(s):
 
 
 def parse_rd(raw, data_date):
-    """YY/MM/DD(또는 YY/MM) + dataDate(YYYY-MM-DD) → days (merge_data_v23 과 동일)."""
+    """YY/MM/DD(또는 MM/DD) + dataDate(YYYY-MM-DD) → days (merge_data_v23 과 동일).
+    · MM/DD 는 dataDate 의 연도 뒤 2자리를 붙인다(v24.1: '26/' 하드코딩 제거). dataDate 가 없으면 오늘(KST) 연도.
+    · 연도 경계 보정: MM/DD 로 만든 날짜가 dataDate 보다 미래면 1년 앞(예: 2027-01-01 + '12/31' → 2026-12-31)."""
     if not raw:
         return None
     s = str(raw).strip()
-    if re.match(r'^\d{2}/\d{2}$', s):
-        s = '26/' + s
+    md_only = bool(re.match(r'^\d{2}/\d{2}$', s))
+    base = None
+    if data_date:
+        try:
+            base = datetime.date.fromisoformat(str(data_date)[:10])
+        except Exception:
+            base = None
+    if md_only:
+        if base is None:
+            try:
+                base = datetime.date.fromisoformat(kst_today())
+            except Exception:
+                return None
+        s = base.strftime('%y') + '/' + s
     m = re.match(r'^(\d{2})/(\d{2})/(\d{2})$', s)
-    if not m:
+    if not m or base is None:
         return None
     try:
         d = datetime.date(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
-        base = datetime.date.fromisoformat(str(data_date))
+        if md_only and d > base:
+            try:
+                d = d.replace(year=d.year - 1)
+            except ValueError:
+                return None
     except Exception:
         return None
     return (base - d).days
@@ -207,7 +232,7 @@ def fetch_fx(timeout=25):
     return {'ok': False, 'rate': None, 'source': None, 'error': 'all fx sources failed'}
 
 
-KREAM_PSA10_RE = re.compile(r'^PSA\s*10(\s*\(.*\))?$')  # 'PSA 10' · 'PSA 10 (Card Ver.)' 만 허용(부분 문자열 매칭 금지)
+KREAM_PSA10_RE = re.compile(r'^PSA\s*10(\s*\(Card Ver\.\))?$')  # 'PSA 10' · 'PSA 10 (Card Ver.)' 만 허용('PSA 10 (EN)' 등 타언어·변형 거부, 부분 문자열 매칭 금지)
 
 
 def _median(vals):
@@ -221,12 +246,12 @@ def _median(vals):
 # ----------------------------------------------------------------------------- 스니커덩크
 def snk_parse_sales_history(body):
     """sales-history(condition_id=22=PSA10) → PSA10 최저 판매호가(minPrice).
-    history 에 PSA10 이 아닌 등급만 보이면 구조 변경으로 보고 None(호가 없음 0 과 구분)."""
+    history 에 PSA10 만 있지 않으면(다른 등급 혼입 포함) 구조 변경·오염으로 보고 None(호가 없음 0 과 구분)."""
     d = json.loads(body)
     hist = d.get('history')
     if isinstance(hist, list) and hist:
         conds = {str(h.get('condition') or '') for h in hist if isinstance(h, dict)}
-        if 'PSA10' not in conds:
+        if conds != {'PSA10'}:
             return None
     mp = d.get('minPrice')
     if mp is None:
@@ -334,8 +359,8 @@ def kream_parse_page(html):
     if not th:
         return None, 'no_transaction_history'
     out = {'rn': None, 'rd': None, 'bid': None, 'sales_n': 0, 'bids_n': 0, 'variant': None,
-           'variants': [], 'sales_fast_n': 0, 'bids_fast_n': 0}
-    # 옵션 등급 판정: ^PSA\s*10(\s*\(.*\))?$  ('PSA 10' · 'PSA 10 (Card Ver.)' 만, 부분 문자열 매칭 금지)
+           'variants': [], 'sales_fast_n': 0, 'bids_fast_n': 0, 'sales_unknown_n': 0, 'bids_unknown_n': 0}
+    # 옵션 등급 판정: ^PSA\s*10(\s*\(Card Ver\.\))?$  ('PSA 10' · 'PSA 10 (Card Ver.)' 만, 부분 문자열 매칭 금지)
     #  · 'PSA 9' · 'Ungraded A' · 'BRG 9 영문' 등은 제외
     #  · 「95점 새상품(창고보관)」 캐러셀은 transaction_history 와 별개 영역이라 여기서 읽지 않음(asks·rec 에 미사용)
     #  · 목록·상단 '최저 표시가'는 옵션 통합 최저가라 절대 사용하지 않음
@@ -351,13 +376,18 @@ def kream_parse_page(html):
         out['variant'] = None if opt_use == 'PSA 10' else opt_use
     else:
         opt_use = None
-    # 최근 일반 체결: 옵션 일치 & is_immediate_delivery_item == False (빠른배송은 메인 제외)
+    # 최근 일반 체결: 옵션 일치 & is_immediate_delivery_item is False (빠른배송은 메인 제외)
     sales = []
     for s in sales_items:
         if opt_use is None or _opt_name(s) != opt_use:
             continue
-        if s.get('is_immediate_delivery_item'):
-            out['sales_fast_n'] += 1
+        # 빠른배송 플래그는 'False' 명시된 행만 일반배송으로 통과(True=빠른배송, None·누락은 보수적으로 제외)
+        flag = s.get('is_immediate_delivery_item')
+        if flag is not False:
+            if flag is True:
+                out['sales_fast_n'] += 1
+            else:
+                out['sales_unknown_n'] += 1
             continue
         price = s.get('price')
         if not price or price <= 0:
@@ -383,8 +413,12 @@ def kream_parse_page(html):
     for s in bid_items:
         if opt_use is None or _opt_name(s) != opt_use:
             continue
-        if s.get('is_immediate_delivery_item'):
-            out['bids_fast_n'] += 1
+        flag = s.get('is_immediate_delivery_item')
+        if flag is not False:
+            if flag is True:
+                out['bids_fast_n'] += 1
+            else:
+                out['bids_unknown_n'] += 1
             continue
         price = s.get('price')
         if not price or price <= 0:
@@ -461,6 +495,9 @@ def recompute_derived(c, fx, today=None):
     else:
         c['rate'] = None  # jpy 없음 → 기존처럼 비움(merge_data_v23 동일)
     # 체결일 → days/recentOk
+    #  · 기준일은 카드의 dataDate(값이 마지막으로 갱신된 KST 날짜)이고, dataDate 가 없을 때만 today.
+    #  · merge_data_v23 과 동일하게 '체결일 ~ 카드 기준일' 경과일수를 유지한다. 값 변동이 없는 카드는 날짜가
+    #    지나도 recentOk 가 자동으로 늘어나지 않음(의도된 동작 — 시간 경과 반영은 값이 갱신될 때만).
     if c.get('rd'):
         dd = parse_rd(c.get('rd'), c.get('dataDate') or today)
         if dd is not None:
@@ -502,12 +539,33 @@ def recompute_derived(c, fx, today=None):
 
 
 # ----------------------------------------------------------------------------- 이상치 격리
+def _pa_release_ok(prev_pa, now_iso):
+    """pendingAnomaly 해제 가능 시점: 최초 격리 시각(prev_pa['at'])에서 now_iso 까지
+    6시간 이상 경과했거나 UTC 날짜가 바뀌었을 때만 True. (같은 날 재실행 2회로 바로 해제되는 것을 방지)"""
+    prev_at = str((prev_pa or {}).get('at') or '')
+    if not prev_at or not now_iso:
+        return False
+    if prev_at[:10] < str(now_iso)[:10]:
+        return True
+    try:
+        a = datetime.datetime.fromisoformat(prev_at.replace('Z', '+00:00'))
+        b = datetime.datetime.fromisoformat(str(now_iso).replace('Z', '+00:00'))
+        if a.tzinfo is None:
+            a = a.replace(tzinfo=datetime.timezone.utc)
+        if b.tzinfo is None:
+            b = b.replace(tzinfo=datetime.timezone.utc)
+        return (b - a).total_seconds() >= PA_RELEASE_MIN_SEC
+    except Exception:
+        return False
+
+
 def consider_field(card, field, new, src, now_iso, report, anomaly_pct, precheck=None, rule_src=None):
     """새 값 검토 → 'applied' | 'same' | 'isolated' | 'invalid' | 'cleared'
     · 직전값 대비 |변동률| > anomaly_pct 이면 덮어쓰지 않고 pendingAnomaly 로 격리('isolated')
     · precheck(new) 가 규칙명을 돌려주면(예: 'low_lt_half_jpy') 그것도 이상치로 격리
     · 값이 같으면 'same' (이전에 격리된 같은 필드가 정상값으로 돌아왔으면 해제하고 'cleared')
-    · 같은 방향·비슷한 수준(±10%)의 이상치가 다음 실행에서도 또 확인되면(seen>=2) 정상 반영하고 anomalyLog 에 기록"""
+    · 같은 방향·비슷한 수준(±10%)의 이상치가 seen>=2 이고 '최초 격리 후 6시간 이상 경과(또는 날짜 변경)'일 때만
+      정상 반영하고 anomalyLog 에 기록"""
     if new is None:
         return 'invalid'
     try:
@@ -543,6 +601,7 @@ def consider_field(card, field, new, src, now_iso, report, anomaly_pct, precheck
     if rule:
         prev_pa = pa.get(field) if isinstance(pa.get(field), dict) else None
         seen = 1
+        same_prev = False
         if prev_pa:
             prev_new = prev_pa.get('new')
             same_dir = (prev_pa.get('pct') is None and pct is None) or \
@@ -550,8 +609,9 @@ def consider_field(card, field, new, src, now_iso, report, anomaly_pct, precheck
             close = prev_new and abs(new - prev_new) <= max(1, prev_new * 0.10)
             if same_dir and close:
                 seen = int(prev_pa.get('seen', 1)) + 1
-        if seen >= 2:
-            # 같은 방향·비슷한 수준이 2회 연속 확인 → 정상 반영
+                same_prev = True
+        if seen >= 2 and same_prev and _pa_release_ok(prev_pa, now_iso):
+            # 같은 방향·비슷한 수준이 2회 연속 확인 + 최소 6시간 경과(또는 날짜 변경) → 정상 반영
             card[field] = new
             pa.pop(field, None)
             if pa:
@@ -560,13 +620,18 @@ def consider_field(card, field, new, src, now_iso, report, anomaly_pct, precheck
                 card.pop('pendingAnomaly', None)
             report.setdefault('anomalyLog', []).append({'kid': card.get('kid'), 'field': field, 'src': src,
                                                         'prev': old, 'new': new, 'pct': pct, 'rule': rule,
-                                                        'action': 'released(2회 연속 확인)', 'at': now_iso})
+                                                        'action': 'released(2회 연속 확인·최소 경과 충족)', 'at': now_iso})
             return 'applied'
-        pa[field] = {'prev': old, 'new': new, 'pct': pct, 'src': src, 'rule': rule, 'seen': seen, 'at': now_iso}
+        # 최초 격리 시각은 유지(first_at), 같은 이상치가 반복 확인된 마지막 시각은 lastAt
+        first_at = prev_pa.get('at') if (same_prev and prev_pa.get('at')) else now_iso
+        pa[field] = {'prev': old, 'new': new, 'pct': pct, 'src': src, 'rule': rule, 'seen': seen, 'at': first_at}
+        if same_prev:
+            pa[field]['lastAt'] = now_iso
         card['pendingAnomaly'] = pa
         report['anomalies'].append({'kid': card['kid'], 'name': card.get('name'), 'field': field,
                                     'prev': old, 'new': new, 'pct': pct, 'src': src,
-                                    'rule': rule if not rule_src else '%s (%s)' % (rule, rule_src), 'seen': seen})
+                                    'rule': rule if not rule_src else '%s (%s)' % (rule, rule_src), 'seen': seen,
+                                    'heldByTime': bool(seen >= 2 and same_prev)})
         return 'isolated'
     card[field] = new
     if field in pa:
@@ -576,6 +641,35 @@ def consider_field(card, field, new, src, now_iso, report, anomaly_pct, precheck
         else:
             card.pop('pendingAnomaly', None)
     return 'applied'
+
+
+def first_value_precheck(field, card):
+    """old is None 인 첫 값에만 적용하는 sanity precheck(오파싱·과도값 방어).
+    이후 값(old 있음)에는 None 을 돌려 기존 ±45% 이상치 규칙만 따르게 한다."""
+    def _precheck(price):
+        if card.get(field) is not None:
+            return None
+        if price < KREAM_FIRST_MIN_KRW:
+            return 'first_low_lt_%d' % KREAM_FIRST_MIN_KRW
+        if price > KREAM_FIRST_MAX_KRW:
+            return 'first_high_gt_%d' % KREAM_FIRST_MAX_KRW
+        ask = card.get('ask')
+        rn = card.get('rn')
+        snk = card.get('snkSettle')
+        if field == 'rn':
+            if ask and (price > ask * 3 or price < ask * 0.2):
+                return 'first_rn_out_of_3x_ask'
+            if snk and (price > snk * 5 or price < snk * 0.1):
+                return 'first_rn_out_of_5x_snk'
+        elif field == 'bid':
+            if ask and price > ask * 2:
+                return 'first_bid_gt_2x_ask'
+            if rn and price > rn * 3:
+                return 'first_bid_gt_3x_rn'
+            if snk and price > snk * 5:
+                return 'first_bid_gt_5x_snk'
+        return None
+    return _precheck
 
 
 # ----------------------------------------------------------------------------- 스냅샷·movers
@@ -674,8 +768,10 @@ def compute_movers(cards, base, today):
 
 
 # ----------------------------------------------------------------------------- 검산
-def validate_doc(doc, orig_count, orig_jpy_n, orig_null=None):
+def validate_doc(doc, orig_count, orig_jpy_n, orig_null=None, fx=None):
     errs = []
+    if fx is None:
+        fx = doc.get('fx')
     cards = doc.get('cards')
     if not isinstance(cards, list):
         return ['cards 배열 없음']
@@ -708,6 +804,15 @@ def validate_doc(doc, orig_count, orig_jpy_n, orig_null=None):
             if jpy > 50000000:
                 errs.append('%s jpy 범위 초과(>¥50,000,000): %d' % (kid, jpy))
             snk = c.get('snkSettle')
+            if fx:
+                exp_snk = int(round((jpy + 2500) * 1.035 * 1.10 * 1.01 * fx))
+                tol = max(1000, int(round(exp_snk * SNK_SETTLE_TOL_PCT)))
+                try:
+                    snk_ok_val = (snk is not None) and abs(int(snk) - exp_snk) <= tol
+                except Exception:
+                    snk_ok_val = False
+                if not snk_ok_val:
+                    errs.append('%s snkSettle 공식 불일치: %r (fx %s 기대 %d ±%d)' % (kid, snk, fx, exp_snk, tol))
             tier_pct = int(c.get('tierPct') or 0)
             rec_snk = (snk * tier_pct // 100) // 10000 * 10000 if snk else None
             if snk is None or rec_snk != c.get('recSnk'):
@@ -849,7 +954,8 @@ def main():
                   'rnChanged': 0, 'bidChanged': 0, 'viaDirect': 0, 'viaProxy': 0, 'variantCards': 0},
         'priceChanged': False,
         'anomalies': [], 'failures': [], 'changedCards': 0, 'cardsChanged': [], 'movers': None,
-        'sanity': {'ok': False, 'errors': []}, 'safe': True, 'changed': False, 'written': [],
+        'sanity': {'ok': False, 'errors': []}, 'safe': True, 'changed': False, 'wouldChange': False,
+        'snkAborted': False, 'kreamAborted': False, 'written': [],
     }
 
     fx = doc.get('fx')
@@ -894,6 +1000,7 @@ def main():
             catalog = {}
     if 'snk' in sources and window:
         consec_fail = 0
+        consec_trade_fail = 0   # trading-history 전용 연속 실패 카운터(sales-history 와 별개)
         snk = report['snk']
         for pos, i in enumerate(window):
             c = cards[i]
@@ -945,6 +1052,7 @@ def main():
                 elif res == 'cleared':
                     changed_this = True
             c['snkCheckedAt'] = now_iso
+            trade_abort = False
             # (b) 최근 PSA10 · 1枚(단일) 체결가 — /v3/products/{catalogId}/trading-history?range=all
             cat = catalog.get(sid)
             if not cat:
@@ -965,19 +1073,36 @@ def main():
                 sleep_polite()
                 rt = http_get_retry(SNK_TRADES.format(cat=cat), timeout=args.timeout)
                 if rt['status'] != 200 or looks_blocked_page(rt['status'], rt['body']):
+                    blocked_here = bool(is_block_status(rt['status']) or looks_blocked_page(rt['status'], rt['body']))
+                    if blocked_here:
+                        snk['blocked'] += 1
                     report['failures'].append({'kid': c['kid'], 'sid': sid, 'source': 'snk', 'phase': 'trading-history',
                                                'status': rt['status'], 'reason': rt['error'] or 'blocked'})
-                    if is_block_status(rt['status']):
-                        snk['blocked'] += 1
+                    consec_trade_fail += 1
+                    if blocked_here or consec_trade_fail >= args.circuit_fail:
+                        # sales-history 와 동일: 401/403/429 차단 또는 연속 실패 → SNK 도메인 즉시 중단(기존값 보존)
+                        snk['aborted'] = True
+                        report['failures'].append({'source': 'snk',
+                                                   'reason': 'circuit breaker: trading-history %s (%d회 연속 실패)' % (
+                                                       rt['error'] or ('blocked page' if looks_blocked_page(rt['status'], rt['body']) else ('HTTP %s' % rt['status'])),
+                                                       consec_trade_fail)})
+                        trade_abort = True
                 else:
                     try:
                         tr, terr = snk_parse_trades(rt['body'])
                     except Exception as e:
                         tr, terr = None, str(e)[:80]
                     if tr is None:
+                        consec_trade_fail += 1
                         report['failures'].append({'kid': c['kid'], 'sid': sid, 'source': 'snk', 'phase': 'parse-trades',
                                                    'reason': terr or 'parse error'})
+                        if consec_trade_fail >= args.circuit_fail:
+                            snk['aborted'] = True
+                            report['failures'].append({'source': 'snk',
+                                                       'reason': 'circuit breaker: trading-history 파싱 실패 %d회' % consec_trade_fail})
+                            trade_abort = True
                     else:
+                        consec_trade_fail = 0
                         snk['tradeChecked'] += 1
                         lt = tr.get('latest')
                         if lt is None:
@@ -1009,6 +1134,8 @@ def main():
                                         return 'high_gt_3x_jpy'
                                     if _med and price > _med * 3:
                                         return 'high_gt_3x_median'
+                                    if _med and price < _med * 0.5:
+                                        return 'low_lt_half_median'
                                     return None
 
                                 res = consider_field(c, 'snkTradeJpy', lt['price'], 'snk', now_iso, report,
@@ -1023,6 +1150,8 @@ def main():
             if changed_this:
                 c['dataDate'] = today
                 touched_uidx.add(i)
+            if trade_abort:
+                break
 
     # ---------- 3) 크림 (공개 페이지)
     if 'kream' in sources and window:
@@ -1070,7 +1199,8 @@ def main():
                 old_date = c.get('rd')
                 cmpv = rd_cmp(parsed.get('rd'), old_date) if (parsed.get('rd') and old_date) else None
                 if not (old_date and cmpv is not None and cmpv < 0):
-                    res = consider_field(c, 'rn', parsed['rn'], 'kream', now_iso, report, args.anomaly_pct)
+                    res = consider_field(c, 'rn', parsed['rn'], 'kream', now_iso, report, args.anomaly_pct,
+                                         precheck=first_value_precheck('rn', c))
                     if res == 'applied':
                         if parsed.get('rd'):
                             c['rd'] = parsed['rd']
@@ -1079,7 +1209,8 @@ def main():
                     elif res == 'cleared':
                         changed_this = True
             if parsed.get('bid'):
-                res = consider_field(c, 'bid', parsed['bid'], 'kream', now_iso, report, args.anomaly_pct)
+                res = consider_field(c, 'bid', parsed['bid'], 'kream', now_iso, report, args.anomaly_pct,
+                                     precheck=first_value_precheck('bid', c))
                 if res == 'applied':
                     changed_this = True
                     kream['bidChanged'] += 1
@@ -1088,6 +1219,10 @@ def main():
             if changed_this:
                 c['dataDate'] = today
                 touched_uidx.add(i)
+
+    # 회로 차단으로 중단된 소스가 있으면 최상위 요약에도 눈에 띄게 남긴다
+    report['snkAborted'] = bool(report['snk']['aborted'])
+    report['kreamAborted'] = bool(report['kream']['aborted'])
 
     # ---------- 4) 파생값 재계산 (값이 바뀐 카드 + 환율이 바뀌면 406종 전부)
     fx_changed = (fx != fx_prev)
@@ -1142,7 +1277,7 @@ def main():
         doc['fxUpdatedAt'] = now_iso if (fx != fx_prev) else (doc.get('fxUpdatedAt') or now_iso)
         doc['updatedAt'] = iso_z(utc_now())
         stamp = kst_stamp()
-        doc['source'] = '한·일 포카 시세표 v24 · 자동 갱신 update_prices.py · %s KST · %d종' % (stamp, len(cards))
+        doc['source'] = '한·일 포카 시세표 v24.1 · 자동 갱신 update_prices.py · %s KST · %d종' % (stamp, len(cards))
         doc['updater'] = {
             'name': 'update_prices.py', 'lastRunAt': now_iso,
             'snk': {k: report['snk'][k] for k in ('attempted', 'ok', 'failed', 'blocked', 'aborted')},
@@ -1153,7 +1288,7 @@ def main():
 
     orig_null = {'jpy': (orig_count - orig_jpy_n) / orig_count if orig_count else 0.0,
                  'rn': sum(1 for c in orig_cards for _ in [0] if c.get('rn') is None) / orig_count if orig_count else 0.0}
-    errs = validate_doc(doc, orig_count, orig_jpy_n, orig_null=orig_null)
+    errs = validate_doc(doc, orig_count, orig_jpy_n, orig_null=orig_null, fx=fx)
     report['sanity'] = {'ok': not errs, 'errors': errs}
 
     # ---------- 8) 성공률 → safe
@@ -1167,7 +1302,10 @@ def main():
     report['success'] = {'overallRate': round(rate, 3), 'snkRate': None if snk_rate is None else round(snk_rate, 3),
                          'kreamRate': None if kream_rate is None else round(kream_rate, 3), 'minRate': args.min_success_rate}
     report['safe'] = bool(safe)
-    report['changed'] = bool(values_changed and report['sanity']['ok'])
+    # changed(GITHUB_OUTPUT·커밋 조건)는 실제 쓰기 조건과 같아야 한다: safe=False 로 쓰기를 보류하면 changed=False
+    would_change = bool(values_changed and report['sanity']['ok'])
+    report['wouldChange'] = would_change          # 성공률(safe)과 무관한 '값 변경 있음' (참고용)
+    report['changed'] = bool(would_change and safe)
 
     # ---------- 9) 쓰기 (원자적: tmp → os.replace, NaN 금지, 검증 후 교체)
     if (not args.dry_run) and values_changed and report['sanity']['ok'] and safe:
@@ -1200,18 +1338,19 @@ def main():
                         os.remove(path)
             except Exception as e:
                 report['failures'].append({'source': 'snapshot', 'reason': 'rolling cleanup: %s' % str(e)[:80]})
-        # catalog 캐시
-        if catalog_dirty:
-            try:
-                with open(args.catalog_map, 'w', encoding='utf-8') as f:
-                    json.dump(catalog, f, ensure_ascii=False, sort_keys=True, indent=0, allow_nan=False)
-                report['written'].append(args.catalog_map)
-            except Exception as e:
-                report['failures'].append({'source': 'catalog', 'reason': str(e)[:80]})
     elif (not args.dry_run) and values_changed and not safe:
         report['failures'].append({'source': 'commit', 'reason': '성공률 %.1f%% < %.0f%% → 자동 커밋 보류' % (rate * 100, args.min_success_rate * 100)})
     elif (not args.dry_run) and values_changed and not report['sanity']['ok']:
         report['failures'].append({'source': 'commit', 'reason': '검산 실패 → 쓰기 보류'})
+
+    # catalog 캐시는 가격 변동·쓰기 게이트와 무관하게 새로 확보했으면 저장(값 변경 없는 날에도 유지)
+    if (not args.dry_run) and catalog_dirty:
+        try:
+            with open(args.catalog_map, 'w', encoding='utf-8') as f:
+                json.dump(catalog, f, ensure_ascii=False, sort_keys=True, indent=0, allow_nan=False)
+            report['written'].append(args.catalog_map)
+        except Exception as e:
+            report['failures'].append({'source': 'catalog', 'reason': str(e)[:80]})
 
     _finish(report, args, t0, started)
     return 0
@@ -1244,10 +1383,15 @@ def _finish(report, args, t0, started):
     kr = report.get('kream', {})
     print('== update_prices %s %s ==' % ('[dry-run]' if report.get('dryRun') else '', report.get('finishedAt')))
     print('fx: %s (prev %s, src %s)' % (report.get('fx', {}).get('used'), report.get('fx', {}).get('previous'), report.get('fx', {}).get('source')))
-    print('window=%s changedCards=%s priceChangedCards=%s changed=%s priceChanged=%s safe=%s sanity=%s %.1fs' % (
+    print('window=%s changedCards=%s priceChangedCards=%s changed=%s wouldChange=%s priceChanged=%s safe=%s sanity=%s snkAborted=%s kreamAborted=%s %.1fs' % (
         report.get('window'), report.get('changedCards'), report.get('priceChangedCards'), report.get('changed'),
-        report.get('priceChanged'), report.get('safe'),
-        'ok' if report.get('sanity', {}).get('ok') else 'FAIL', report.get('durationSec', 0)))
+        report.get('wouldChange'), report.get('priceChanged'), report.get('safe'),
+        'ok' if report.get('sanity', {}).get('ok') else 'FAIL', report.get('snkAborted'), report.get('kreamAborted'),
+        report.get('durationSec', 0)))
+    if report.get('kreamAborted'):
+        print('⚠ kreamAborted: 크림 회로 차단으로 조회 중단 — 크림 값은 기존값 유지')
+    if report.get('snkAborted'):
+        print('⚠ snkAborted: 스니커덩크 회로 차단으로 조회 중단 — 해당 값은 기존값 유지')
     print('snk: attempted=%s ok=%s noListing=%s failed=%s blocked=%s aborted=%s | jpyChanged=%s tradeChanged=%s tradeChecked=%s (noTrades=%s noPsa10=%s[trunc20=%s] noSingle=%s bundles=%s labelMissing=%s)' % (
         snk.get('attempted'), snk.get('ok'), snk.get('noListing'), snk.get('failed'), snk.get('blocked'),
         snk.get('aborted'), snk.get('jpyChanged'), snk.get('tradeChanged'), snk.get('tradeChecked'),
