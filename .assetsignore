@@ -1,0 +1,16 @@
+# Cloudflare Workers Static Assets (.assetsignore = .gitignore 형식)
+# wrangler.jsonc 의 assets.directory 가 "." (저장소 루트)이므로, 공개 웹에 올리면 안 되는 파일을 여기서 제외한다.
+# _headers 는 플랫폼이 헤더 설정용으로 소비하므로 제외하지 않는다.
+.git
+.git/**
+.github
+.github/**
+scripts
+scripts/**
+snapshots
+snapshots/**
+README.md
+wrangler.jsonc
+.assetsignore
+.nojekyll
+*.tmp

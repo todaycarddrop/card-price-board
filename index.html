@@ -1591,7 +1591,8 @@ function shareCard(kid) {
 }
 
 /* =====================  v4: 오늘 매수권(☆☆☆) TOP 5 스트립  ===================== */
-const MOVERS = {"date":"2027-01-02","prevDate":"2027-01-01","prevSource":"build_card_web_v3.py v16 · 2027-01-01 22:12 KST · 378종","prevLabel":"1/1","dateLabel":"1/2","period":"1/1 → 1/2","minPct":1.0,"compared":2,"newCount":28,"note":"1/1 → 1/2 실제 변동 · 카드마다 추천가 · 판매 실결제(크림 최저 판매입찰) · 최근 체결 중 변동률이 큰 지표 하나로 비교 · |변동률| 1.0% 이상 · 기간 중 새로 추가된 28종 제외","up":[{"kid":"661022","kind":"rec","pct":4.5,"prev":1770000,"now":1850000,"name":"뮤 1st SR 드림컬렉션","group":"invest30"}],"down":[{"kid":"661841","kind":"rec","pct":-1.5,"prev":4810000,"now":4740000,"name":"M 레쿠쟈 EX SR 1st","group":"invest30"}]};  /* v16: 급등·급락 TOP 10 — 빌드가 직전 스냅샷과 실제 비교해 생성 */
+const MOVERS_INLINE = {"date":"2027-01-02","prevDate":"2027-01-01","prevSource":"build_card_web_v3.py v16 · 2027-01-01 22:12 KST · 378종","prevLabel":"1/1","dateLabel":"1/2","period":"1/1 → 1/2","minPct":1.0,"compared":2,"newCount":28,"note":"1/1 → 1/2 실제 변동 · 카드마다 추천가 · 판매 실결제(크림 최저 판매입찰) · 최근 체결 중 변동률이 큰 지표 하나로 비교 · |변동률| 1.0% 이상 · 기간 중 새로 추가된 28종 제외","up":[{"kid":"661022","kind":"rec","pct":4.5,"prev":1770000,"now":1850000,"name":"뮤 1st SR 드림컬렉션","group":"invest30"}],"down":[{"kid":"661841","kind":"rec","pct":-1.5,"prev":4810000,"now":4740000,"name":"M 레쿠쟈 EX SR 1st","group":"invest30"}]};  /* v16: 급등·급락 TOP 10 — 빌드가 직전 스냅샷과 실제 비교해 생성 */
+let MOVERS = MOVERS_INLINE;  /* v24: data.json 에 movers 가 있으면 loadCards 에서 교체(없으면 인라인 폴백) */
 let TOP5_CACHE = null;
 function top5List() {
   const out = [];
@@ -2432,6 +2433,20 @@ function renderDataState() {
   }
 }
 
+/* v24: data.json updatedAt → 히어로·푸터 '최근 업데이트' 표시를 자동 반영 (index.html 재빌드 없이 data.json 만 갱신해도 화면에 반영) */
+function applyUpdatedStamp(data) {
+  if (!data || !data.updatedAt) return;
+  var d = new Date(data.updatedAt);
+  if (isNaN(d.getTime())) return;
+  var k = new Date(d.getTime() + 9 * 3600 * 1000);
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  var s = k.getUTCFullYear() + '-' + p(k.getUTCMonth() + 1) + '-' + p(k.getUTCDate()) + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes()) + ' KST';
+  var els = document.querySelectorAll('.hero-updated, .foot-updated');
+  for (var i = 0; i < els.length; i++) {
+    els[i].textContent = els[i].textContent.replace(/최근 업데이트: \d{4}-\d{2}-\d{2} \d{2}:\d{2} KST/, '최근 업데이트: ' + s);
+  }
+}
+
 function loadCards() {
   DATA_STATE = 'loading';
   DATA_ERROR = '';
@@ -2445,6 +2460,9 @@ function loadCards() {
       const list = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
       if (!list || !list.length) throw new Error('데이터 형식이 올바르지 않아요');
       CARDS = list.map(localizeCard);
+      if (data && data.movers && Array.isArray(data.movers.up) && Array.isArray(data.movers.down)) MOVERS = data.movers;
+      applyUpdatedStamp(data);
+      if (data && data.fx) { var cfx = document.getElementById('calcFx'); if (cfx && (cfx.value === '8.17' || cfx.value === '')) cfx.value = String(Math.round(Number(data.fx) * 10000) / 10000); }
       TOP5_CACHE = null;
       MV_SHOWN = null;
       boardSig = null;
