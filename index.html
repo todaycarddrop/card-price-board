@@ -991,7 +991,7 @@ body.ed-kr .hero-first, body.ed-en .hero-first { display: none !important; }
   <!-- v31: JP | KR | EN 판본 스위치 -->
   <div class="lang-switch" id="langSwitch" role="tablist" aria-label="판본 선택 (일본판·한글판·북미판)">
     <button type="button" class="lang-btn active" data-lang="jp" role="tab" aria-selected="true">JP 일반 <span class="lc" id="lcJp">500</span></button>
-    <button type="button" class="lang-btn" data-lang="kr" role="tab" aria-selected="false">KR 한글판 <span class="lc" id="lcKr">9</span></button>
+    <button type="button" class="lang-btn" data-lang="kr" role="tab" aria-selected="false">KR 한글판 <span class="lc" id="lcKr">27</span></button>
     <button type="button" class="lang-btn" data-lang="en" role="tab" aria-selected="false">EN 북미판 <span class="lc" id="lcEn">9</span></button>
   </div>
   <div class="mkt-guide hidden" id="mktGuide"></div>
@@ -2892,7 +2892,7 @@ const ED_CFG = {
 };
 let EDITION = 'jp';
 let ED_FX_USD = 0;
-const ED_COUNTS = { jp: 500, kr: 9, en: 9 };
+const ED_COUNTS = { jp: 500, kr: 27, en: 9 };
 const ED_CACHE = {};
 function heroMetaText(ed) {
   if (ed === 'kr') return '한글판 PSA 10 ' + (ED_COUNTS.kr || 0) + '종 · 크림 일반배송 기준';
@@ -2973,7 +2973,7 @@ function loadCards(ed) {
   DATA_STATE = 'loading';
   DATA_ERROR = '';
   renderDataState();
-  fetch(ED_CFG[ed].file + '?v=31')
+  fetch(ED_CFG[ed].file + '?v=32')
     .then(function (res) {
       if (!res.ok) throw new Error('데이터 응답 오류 (' + res.status + ')');
       return res.json();
